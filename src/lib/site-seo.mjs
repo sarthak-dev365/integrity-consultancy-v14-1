@@ -1,0 +1,3 @@
+import { getPublishedSite } from './site-store.mjs';
+export function baseURL(){try{return new URL(process.env.APP_URL||'http://localhost:3000');}catch{return new URL('http://localhost:3000');}}
+export async function pageMetadata(key,privatePage=false){const s=await getPublishedSite(),p=s.pages[key];if(!p)return {};const path='/'+key;return {title:p.seoTitle||p.title,description:p.seoDescription||p.description,alternates:{canonical:path},openGraph:{title:p.seoTitle||p.title,description:p.seoDescription||p.description,url:path,images:[p.image||s.seo.socialImage].filter(Boolean)},robots:{index:!privatePage&&s.seo.indexing,follow:!privatePage&&s.seo.indexing}};}

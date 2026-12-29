@@ -1,0 +1,67 @@
+/* dashboard / tables */
+
+.table-scroll {
+  overflow-x: auto;
+  padding: 0;
+}
+
+.table-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+}
+
+.table-title h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+  min-width: 560px;
+}
+
+th,
+td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+th {
+  background: #f7f9fc;
+  color: var(--muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+td strong {
+  color: var(--navy);
+}
+
+td small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 3px;
+  max-width: 350px;
+  overflow-wrap: anywhere;
+}
+
+.table-empty {
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+}
+
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  padding: 13px;
+  gap: 10px;
+}

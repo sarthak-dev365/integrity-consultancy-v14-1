@@ -1,0 +1,16 @@
+/* Recruitment staff workspace visual treatment. */
+.dashboard-admin .portal-label {
+  color: #ffc287;
+}
+.dashboard-admin .stat-card {
+  border-top: 3px solid #d8e6f3;
+}
+.dashboard-admin .stat-card:nth-child(2n) {
+  border-top-color: #ffb774;
+}
+.dashboard-admin .table-scroll {
+  box-shadow: 0 9px 26px #08254d07;
+}
+.dashboard-admin .sidebar nav a.active svg {
+  color: #ffc98e;
+}

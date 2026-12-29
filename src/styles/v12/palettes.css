@@ -1,0 +1,164 @@
+/* V12: two genuinely independent color systems, one shared responsive layout.
+   Palette inputs live on the shell; no color values are copied into content. */
+.public-shell.v12-corporate[data-display-mode=light]{
+ --navy:var(--ic12-light-navy);--blue:var(--ic12-light-blue);--ic12-accent:var(--ic12-light-accent);--orange:var(--ic12-accent);
+ --paper:var(--ic12-light-background);--ink:var(--ic12-light-text);--ic12-card:var(--ic12-light-surface);
+ --ic12-muted:var(--ic12-light-muted);--muted:var(--ic12-muted);--ic12-stroke:var(--ic12-light-border);--ic12-action:var(--ic12-light-button);
+ --ic12-page:color-mix(in srgb,var(--paper) 44%,#f7f6f9);--ic12-tint:color-mix(in srgb,var(--ic12-card) 91%,var(--blue));
+ --ic12-input:var(--ic12-card);--ic12-input-border:#a99bb5;--ic12-hover:#f1edf6;
+ --ic12-chrome:var(--ic12-card);--ic12-chrome-ink:var(--blue);--ic12-chip:#f0eaf7;
+ --ic12-secondary:var(--navy);--ic12-secondary-text:#fff;--ic12-chrome-border:var(--ic12-stroke);
+ color-scheme:light;
+}
+.public-shell.v12-corporate[data-display-mode=dark]{
+ --navy:var(--ic12-dark-navy);--blue:var(--ic12-dark-blue);--ic12-accent:var(--ic12-dark-accent);--orange:var(--ic12-accent);
+ --paper:var(--ic12-dark-background);--ink:var(--ic12-dark-text);--ic12-card:var(--ic12-dark-surface);
+ --ic12-muted:var(--ic12-dark-muted);--muted:var(--ic12-muted);--ic12-stroke:var(--ic12-dark-border);--ic12-action:var(--ic12-dark-button);
+ --ic12-page:var(--paper);--ic12-tint:color-mix(in srgb,var(--paper) 48%,var(--ic12-card));
+ --ic12-input:color-mix(in srgb,var(--ic12-card) 75%,var(--paper));--ic12-input-border:#8d789e;
+ --ic12-hover:color-mix(in srgb,var(--ic12-card) 86%,var(--blue));--ic12-chrome:var(--navy);--ic12-chrome-ink:var(--blue);
+ --ic12-chip:color-mix(in srgb,var(--ic12-card) 83%,var(--blue));--ic12-secondary:var(--blue);--ic12-secondary-text:#211827;
+ --ic12-chrome-border:var(--ic12-stroke);
+ color-scheme:dark;
+}
+.public-shell.v12-corporate[data-display-mode]{
+ --navy-deep:var(--navy);--ic9-accent:var(--ic12-accent);--ic9-rose:var(--orange);
+ --ic9-lavender:var(--blue);--ic9-cream:var(--paper);--ic9-top:var(--navy);--ic9-header:var(--ic12-chrome);
+ --ic8-night:var(--ic12-page);--ic8-raised:var(--ic12-card);--ic8-head:var(--blue);--ic8-soft:var(--muted);
+ --ic8-line:var(--ic12-stroke);--ic8-hero-bg:var(--paper);--ic8-work:var(--ic12-card);--ic8-work-text:var(--ink);--ic8-work-muted:var(--muted);
+ --line:var(--ic12-stroke);--card-line:var(--ic12-stroke);--soft:var(--ic12-tint);--section-tint:var(--ic12-tint);--dark:var(--navy);--white:var(--ic12-card);
+ --orange-dark:color-mix(in srgb,var(--ic12-action) 85%,#000);
+ color:var(--ink);background:var(--ic12-page);
+}
+.public-shell.v12-corporate[data-display-mode] :is(h1,h2,h3,h4,.text-link,.breadcrumb a){color:var(--blue)}
+.public-shell.v12-corporate[data-display-mode] :is(.muted,.small.muted,.prose-copy,.plain-list,.job-meta,.job-benefits,.job-joining,.details-list dt,.consent){color:var(--muted)}
+.public-shell.v12-corporate[data-display-mode] :is(.eyebrow,.required,.step-no,.salary,.ic9-notice){color:var(--orange)}
+.public-shell.v12-corporate[data-display-mode] :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+/* All primary and secondary actions use foregrounds chosen for their fills. */
+.public-shell.v12-corporate[data-display-mode] :is(.btn.orange,.btn.ic8-primary,.btn.ic8-desk-primary),.public-shell.v12-corporate[data-display-mode] .home-block .btn.orange{
+ background:var(--ic12-action);color:#fff;border-color:var(--ic12-action);
+}
+.public-shell.v12-corporate[data-display-mode] :is(.btn.orange,.btn.ic8-primary,.btn.ic8-desk-primary):hover{background:var(--orange-dark);color:#fff;border-color:var(--orange-dark)}
+.public-shell.v12-corporate[data-display-mode] .btn.navy,.public-shell.v12-corporate[data-display-mode] .home-block .btn.navy{
+ background:var(--ic12-secondary);color:var(--ic12-secondary-text);border-color:var(--ic12-secondary)
+}
+.public-shell.v12-corporate[data-display-mode] :is(.btn.outline,.btn.hero-outline,.btn.ic8-secondary),.public-shell.v12-corporate[data-display-mode] .home-block :is(.btn.outline,.btn.hero-outline){
+ background:var(--ic12-card);color:var(--blue);border-color:var(--ic12-input-border)
+}
+.public-shell.v12-corporate[data-display-mode] :is(.btn.outline,.btn.hero-outline,.btn.ic8-secondary):hover{background:var(--ic12-hover);color:var(--blue)}
+/* Sticky navigation and logo; utility bar retains a fixed dark accent in both modes. */
+.public-shell.v12-corporate[data-display-mode] .public-header{
+ --ic8-line:var(--ic12-chrome-border);--ic8-head:var(--ic12-chrome-ink);--ic8-soft:var(--muted);
+ --orange:var(--ic12-accent);background:var(--ic12-chrome);color:var(--ic12-chrome-ink);
+}
+.public-shell.v12-corporate[data-display-mode] .public-header .topline{background:var(--navy);color:#fff;border-color:#ffffff24}
+.public-shell.v12-corporate[data-display-mode] .public-header :is(.top-reach,.top-reach svg,.top-links>a,.ic-india-clock,.ic9-placeholder){color:#f5eff8}
+.public-shell.v12-corporate[data-display-mode] .public-header .header{background:var(--ic12-chrome);color:var(--ic12-chrome-ink);border-color:var(--ic12-chrome-border)}
+.public-shell.v12-corporate[data-display-mode] .public-header :is(.nav>.ic-brand .ic-brand-word,.nav>.ic-brand .ic-brand-word strong,.nav>.ic-brand .ic-brand-word small,.desktop-nav>a,.v7-nav-menu summary,.login-link,.mobile-menu>summary){
+ color:var(--ic12-chrome-ink)
+}
+.public-shell.v12-corporate[data-display-mode] .public-header :is(.desktop-nav>a:hover,.desktop-nav>a.active,.v7-nav-menu[open] summary){color:var(--orange)}
+.public-shell.v12-corporate[data-display-mode] .public-header :is(.v7-nav-menu>div,.mobile-menu nav){background:var(--ic12-card);color:var(--ink);border-color:var(--ic12-stroke);box-shadow:0 12px 30px #0002}
+.public-shell.v12-corporate[data-display-mode] .public-header :is(.v7-nav-menu>div a,.mobile-menu nav>a,.mobile-menu .v7-nav-menu summary){color:var(--blue)}
+.public-shell.v12-corporate[data-display-mode] .public-header :is(.v7-nav-menu>div a,.mobile-menu nav>a:not(.btn)):hover{background:var(--ic12-hover);color:var(--blue)}
+.public-shell.v12-corporate[data-display-mode] .public-header :is(.nav-actions .btn.ic-hire,.mobile-menu nav>.btn.ic-hire){background:var(--ic12-secondary);color:var(--ic12-secondary-text);border-color:var(--ic12-secondary)}
+.public-shell.v12-corporate[data-display-mode] .public-header :is(.nav-actions .btn.orange,.mobile-menu nav>.btn.orange){background:var(--ic12-action);color:#fff;border-color:var(--ic12-action)}
+.public-shell.v12-corporate[data-display-mode] .public-header .ic12-theme-toggle{
+ display:grid;place-items:center;width:38px;height:38px;min-width:38px;padding:0;border:1px solid var(--ic12-input-border);border-radius:50%;
+ background:var(--ic12-card);color:var(--blue);transition:background .15s;
+}
+.public-shell.v12-corporate[data-display-mode] .public-header .ic12-theme-toggle:hover{background:var(--ic12-hover)}
+.public-shell.v12-corporate .public-header .mobile-menu>summary{border-color:var(--ic12-input-border)}
+@media(max-width:1190px){
+ .public-shell.v12-corporate[data-display-mode] .public-header .nav{grid-template-areas:"theme brand mobile"}
+ .public-shell.v12-corporate .public-header .mobile-theme{display:block;grid-area:theme;justify-self:start}
+}
+@media(min-width:1191px){.public-shell.v12-corporate .public-header .mobile-theme{display:none}}
+/* Hero, consultation, live jobs and search: no cream patches in dark mode. */
+.public-shell.v12-corporate[data-display-mode] .home-block .ic8-hero{background:linear-gradient(115deg,var(--paper),var(--ic12-tint));color:var(--ink);border-color:var(--ic12-stroke)}
+.public-shell.v12-corporate[data-display-mode] .home-block .ic8-hero :is(h1,h1 em){color:var(--blue)}
+.public-shell.v12-corporate[data-display-mode] .home-block .ic8-hero :is(.ic8-lead,.ic8-confidential){color:var(--ink)}
+.public-shell.v12-corporate[data-display-mode] .home-block .ic8-hero .ic8-kicker{color:var(--orange)}
+.public-shell.v12-corporate[data-display-mode] :is(.ic9-consult-card,.ic8-desk-jobs,.ic8-search-wrap){background:var(--ic12-card);border-color:var(--ic12-stroke);color:var(--ink)}
+.public-shell.v12-corporate[data-display-mode] .ic9-consult-card{border-left-color:var(--orange)}
+.public-shell.v12-corporate[data-display-mode] .ic8-desk-icon{color:var(--blue);background:var(--ic12-chip)}
+.public-shell.v12-corporate[data-display-mode] .home-block :is(.ic8-desk-intro p,.ic8-desk-empty p,.ic8-desk-job small,.ic8-desk-job,.ic8-confidential){color:var(--muted)}
+.public-shell.v12-corporate[data-display-mode] :is(.ic8-desk-job,.ic8-desk-top,.ic8-search,.ic8-campaign-controls button){border-color:var(--ic12-stroke)}
+.public-shell.v12-corporate[data-display-mode] :is(.ic8-desk-job strong,.ic8-desk-top>a,.ic8-desk-actions>a:not(.btn),.ic8-desk-empty,.ic8-search label,.ic8-search label>span,.ic8-campaign-controls button){color:var(--blue)}
+.public-shell.v12-corporate[data-display-mode] .ic8-desk-top h3{color:var(--orange)}
+.public-shell.v12-corporate[data-display-mode] .ic8-live-list{scrollbar-color:var(--ic12-input-border) var(--ic12-card)}
+.public-shell.v12-corporate[data-display-mode] .ic8-campaign-controls button:hover{background:var(--ic12-chip)}
+/* Homepage section surfaces and content blocks. */
+.public-shell.v12-corporate[data-display-mode] .home-block:not(.block-hero){background:var(--ic12-page);color:var(--ink);border-color:var(--ic12-stroke)}
+.public-shell.v12-corporate[data-display-mode] .home-block:is(.block-audiences,.block-locations,.block-career,.block-demo,.block-questions,.block-community){background:var(--ic12-tint)}
+.public-shell.v12-corporate[data-display-mode] .home-block :is(.enterprise-services,.editorial-categories,.editorial-story,.enterprise-insights,.v7-dark,.ic9-consult-band){background:var(--ic12-tint);color:var(--ink);border-color:var(--ic12-stroke)}
+.public-shell.v12-corporate[data-display-mode] .home-block .enterprise-services{background:var(--ic12-page)}
+.public-shell.v12-corporate[data-display-mode] .home-block :is(h2,h3,.studio-heading h2){color:var(--blue)}
+.public-shell.v12-corporate[data-display-mode] .home-block :is(.studio-heading p:not(.eyebrow),.service-tile p,.editorial-category p,.audience-editorial p,.audience-editorial li,.v7-intelligence-cards p,.editorial-steps p,.enterprise-inline p,.ic9-consult-aside p,.ic11-vacancy-copy p){color:var(--muted)}
+.public-shell.v12-corporate[data-display-mode] .home-block :is(.audience-editorial,.editorial-category,.service-tile,.job-card,.example-role,.v7-intelligence-cards a,.location-grid a,.subject-cloud a,.enterprise-faq details,.enterprise-inline,.home-empty-note,.empty,.ic9-consult-aside,.ic11-vacancy-poster){background:var(--ic12-card);border-color:var(--ic12-stroke);color:var(--ink)}
+.public-shell.v12-corporate[data-display-mode] .home-block :is(.category-disk,.service-tile>svg:first-child){background:var(--ic12-chip);color:var(--orange)}
+.public-shell.v12-corporate[data-display-mode] .home-block .v7-service-list{border-color:var(--ic12-stroke)}
+.public-shell.v12-corporate[data-display-mode] .home-block .v7-service-list .service-tile{background:transparent;color:var(--ink);border-color:var(--ic12-stroke)}
+.public-shell.v12-corporate[data-display-mode] .home-block .v7-service-list .service-tile:hover{background:var(--ic12-hover)}
+.public-shell.v12-corporate[data-display-mode] .home-block .v7-service-list .service-tile>svg:first-child{background:transparent;color:var(--orange)}
+.public-shell.v12-corporate[data-display-mode] .home-block :is(.location-grid a:hover,.subject-cloud a:hover,.editorial-category:hover,.service-tile:hover,.v7-intelligence-cards a:hover){border-color:var(--ic12-input-border)}
+.public-shell.v12-corporate[data-display-mode] .home-block :is(.editorial-trust span,.location-grid a strong,.subject-cloud a,.editorial-category h3){color:var(--blue)}
+.public-shell.v12-corporate[data-display-mode] .home-block .eyebrow{color:var(--orange)}
+.public-shell.v12-corporate[data-display-mode] .home-block .editorial-cta{background:var(--paper);color:var(--ink);border-color:var(--ic12-stroke);border-top-color:var(--orange)}
+.public-shell.v12-corporate[data-display-mode] .home-block .editorial-cta p{color:var(--ink)}
+.public-shell.v12-corporate[data-display-mode] .home-block .ic11-vacancy-poster{background:var(--paper)}
+.public-shell.v12-corporate[data-display-mode] .home-block .v7-live{background:var(--ic12-card);color:var(--ink);--ic8-soft:var(--muted)}
+/* Compact subpages/forms, job lists and faculty sign-in. Admin workspace remains independent. */
+.public-shell.v12-corporate[data-display-mode] :is(.page-intro,.page-intro.compact-intro){background:var(--ic12-tint);color:var(--ink);border-color:var(--ic12-stroke)}
+.public-shell.v12-corporate[data-display-mode] .page-intro :is(h1,p,.breadcrumb,.breadcrumb a){color:var(--blue)}
+.public-shell.v12-corporate[data-display-mode] .page-intro p{color:var(--muted)}
+.public-shell.v12-corporate[data-display-mode] :is(main>.section,main>.section:not(.home-block),.auth-page,.jobs-section){background:var(--ic12-page);color:var(--ink);--muted:var(--ic12-muted)}
+.public-shell.v12-corporate[data-display-mode] :is(.panel,.category-card,.filter-panel,.job-card,.step,.auth-shell,.auth-card,.empty,.faq-accordion details,.contact-directory-page .contact-tile,.upload-box){background:var(--ic12-card);color:var(--ink);border-color:var(--ic12-stroke)}
+.public-shell.v12-corporate[data-display-mode] :is(.panel,.category-card,.filter-panel,.job-card,.step,.auth-card,.compact-page) :is(h1,h2,h3,h4,strong,label,summary){color:var(--blue)}
+.public-shell.v12-corporate[data-display-mode] :is(.panel,.category-card,.job-card,.step,.auth-card,.compact-page) :is(p,li,.details-list dd){color:var(--ink)}
+.public-shell.v12-corporate[data-display-mode] :is(.category-icon,.empty-icon,.contact-tile-icon,.step-counter,.pill:not(.urgent)){background:var(--ic12-chip);color:var(--blue)}
+.public-shell.v12-corporate[data-display-mode] :is(.contact-tile-copy strong,.contact-tile-copy a,.contact-tile-label,.contact-tile-copy span,.faq-accordion summary){color:var(--blue)}
+.public-shell.v12-corporate[data-display-mode] :is(.form-stack label,.field label,.check,.choices,.choice,.form-stack legend){color:var(--ink)}
+.public-shell.v12-corporate[data-display-mode] :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea),
+.public-shell.v12-corporate[data-display-mode] .ic8-search input{
+ background:var(--ic12-input);color:var(--ink);border-color:var(--ic12-input-border);color-scheme:inherit;
+}
+.public-shell.v12-corporate[data-display-mode] :is(input,textarea)::placeholder{color:var(--muted);opacity:1}
+.public-shell.v12-corporate[data-display-mode] .auth-aside{background:var(--navy);color:#e6ddec}
+.public-shell.v12-corporate[data-display-mode] .auth-aside :is(h1,h2,h3,p,span){color:#f4eff8}
+.public-shell.v12-corporate[data-display-mode] .faq-accordion .faq-answer p{color:var(--muted)}
+.public-shell.v12-corporate[data-display-mode=dark] :is(.feedback,.status,.pill){background:var(--ic12-chip);color:var(--blue);border-color:var(--ic12-stroke)}
+.public-shell.v12-corporate[data-display-mode=dark] :is(.feedback.error,.status.bad,.pill.urgent,.ic8-job-urgent,.v7-urgent){background:#4e2738;color:#ffb6c6;border-color:#a65e76}
+.public-shell.v12-corporate[data-display-mode=dark] :is(.feedback.success,.status.good){background:#243c35;color:#b4f0ce;border-color:#648b7b}
+.public-shell.v12-corporate[data-display-mode] .feedback.error{color:#a32b26}
+.public-shell.v12-corporate[data-display-mode=dark] .feedback.error{color:#ffb6c6}
+/* Neutral, icon-only footer connections. Existing platform titles and accessible names remain. */
+.public-shell.v12-corporate[data-display-mode] .prestige-footer{
+ --ic8-head:#f8f1f8;--ic8-soft:#e7ddeb;--ic8-line:#ffffff32;--ic9-lavender:#f8f1f8;--orange:var(--ic12-accent);
+ background:var(--navy);color:#e7ddeb;border-color:var(--ic12-action)
+}
+.public-shell.v12-corporate[data-display-mode] .prestige-footer :is(p,.footer-grid a:not(.brand-logo),.footer-bottom,.footer-bottom a,.ic-brand-word strong,.ic-brand-word small,.ic9-footer-achievements span){color:#e7ddeb}
+.public-shell.v12-corporate[data-display-mode] .prestige-footer :is(h2,h3,.ic9-footer-achievements strong){color:#fff}
+.public-shell.v12-corporate[data-display-mode] .prestige-footer a:hover{color:#fff}
+.public-shell.v12-corporate[data-display-mode] .prestige-footer .btn.orange{background:var(--ic12-action);color:white}
+.public-shell.v12-corporate[data-display-mode] .ic11-connect-strip .social-links :is(a,span){
+ display:grid;place-items:center;min-width:38px;width:38px;height:38px;padding:8px;border-radius:6px;background:#ffffff0d;color:#f3edf7;border:1px solid #ffffff40
+}
+.public-shell.v12-corporate[data-display-mode] .ic11-connect-strip .social-links a:hover{color:#24182e;background:#fff;transform:translateY(-2px)}
+.public-shell.v12-corporate[data-display-mode] .ic11-connect-strip .social-links a[data-platform=whatsapp]{color:#b8efcc;background:#1c543c40;border-color:#76c49b}
+.public-shell.v12-corporate[data-display-mode] .ic11-connect-strip .install-app-button{color:#fff;background:transparent;border-color:#b9abc6}
+.public-shell.v12-corporate[data-display-mode] .prestige-footer .install-dialog{background:var(--ic12-card);color:var(--ink);border-color:var(--ic12-stroke)}
+.public-shell.v12-corporate[data-display-mode] .prestige-footer .install-dialog h2{color:var(--blue)}
+.public-shell.v12-corporate[data-display-mode=dark] .prestige-footer .install-dialog :is(p,li){color:var(--ink)!important}
+.public-shell.v12-corporate[data-display-mode] .prestige-footer .install-dialog .btn{background:var(--ic12-secondary);color:var(--ic12-secondary-text)}
+.public-shell.v12-corporate[data-display-mode] .ic-help-trigger{background:var(--ic12-card);color:var(--blue);border-color:var(--ic12-input-border)}
+.public-shell.v12-corporate[data-display-mode] .ic-help-panel{background:var(--ic12-card);color:var(--ink);border-color:var(--ic12-stroke)}
+.public-shell.v12-corporate[data-display-mode] .ic-help-panel>header{background:var(--navy);color:#fff}
+.public-shell.v12-corporate[data-display-mode] .ic-help-panel>header :is(h2,button){color:#fff}
+.public-shell.v12-corporate[data-display-mode] .ic-help-body p{color:var(--muted)}
+.public-shell.v12-corporate[data-display-mode] .ic-help-body :is(nav a,.ic-help-contacts a){background:var(--ic12-card);color:var(--blue);border-color:var(--ic12-stroke)}
+.public-shell.v12-corporate[data-display-mode] .ic-help-body :is(nav a,.ic-help-contacts a):hover{background:var(--ic12-hover)}
+/* The alternate image-banner layout must also respect both modes. */
+.public-shell.v12-corporate[data-display-mode] :is(.editorial-hero,.banner-carousel,.enterprise-hero){background:var(--paper);color:var(--ink)}
+.public-shell.v12-corporate[data-display-mode] .editorial-hero :is(h1,h1 em,p,.hero-note){color:var(--ink)}
+.public-shell.v12-corporate[data-display-mode] .photo-caption{background:var(--navy);color:#fff}

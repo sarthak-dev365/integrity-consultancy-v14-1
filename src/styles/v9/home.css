@@ -1,0 +1,95 @@
+/* A compact editorial hero with independent recruitment actions and accessible live listings. */
+.public-shell .ic8-hero{background:var(--paper);color:var(--blue);padding:clamp(30px,4.1vw,62px) 0 20px;border-bottom:3px solid var(--orange)}
+.ic8-hero:before{width:600px;height:600px;left:-380px;top:-265px;border:1px solid #8b769f25;box-shadow:0 0 0 45px #8b769f09,0 0 0 95px #8b769f07;opacity:.8}
+.ic8-hero-grid{grid-template-columns:minmax(0,1.24fr) minmax(330px,.76fr);gap:clamp(30px,4.8vw,72px);align-items:start}
+.ic8-hero-copy{padding:12px 0 0}
+.public-shell .home-block .ic8-hero .ic8-kicker{color:var(--orange);font-weight:750;letter-spacing:.12em;margin-bottom:16px}
+.public-shell .home-block .ic8-hero h1{color:var(--blue);font:400 clamp(3rem,5.2vw,5rem)/1.045 Georgia,serif;letter-spacing:-.04em;max-width:720px}
+.ic8-hero h1 em,.public-shell[data-display-mode=light] .ic8-hero h1 em{color:var(--blue);font-style:normal;display:block}
+.public-shell .home-block .ic8-hero .ic8-lead{color:var(--ink);max-width:640px;font-size:clamp(1rem,1.35vw,1.17rem);line-height:1.68;margin:18px 0 24px}
+.public-shell .ic8-hero .ic8-primary{background:var(--orange);color:white;border-color:var(--orange)}
+.public-shell .ic8-hero .ic8-secondary{background:transparent;color:var(--blue);border:1px solid #9b89b4}
+.public-shell .home-block .ic8-hero .ic8-confidential{color:#675773;margin-top:17px}.ic8-confidential svg{color:var(--blue)}
+.ic8-campaign-controls{color:var(--ink)}.ic8-campaign-controls button{color:var(--blue);border-color:#bba8ca}.ic8-campaign-controls button:hover{background:#eee6f2}
+.ic8-recruitment-desk{border:0;background:transparent;box-shadow:none;border-radius:0;display:grid;gap:13px;overflow:visible}
+.ic9-consult-card{background:#fff;border:1px solid #cbbbd7;border-left:4px solid var(--orange);padding:0;box-shadow:0 4px 14px #2c14320b}
+.ic8-desk-intro{padding:19px 20px 4px;align-items:center}
+.ic8-desk-icon{background:#f0e9fc;color:var(--blue);border-radius:50%}
+.public-shell .home-block .ic8-desk-intro h2{color:var(--blue);font-size:clamp(1.25rem,2vw,1.6rem)}
+.public-shell .home-block .ic8-desk-intro p{color:#52435a}
+.ic8-desk-actions{padding:13px 20px 17px;gap:15px}
+.public-shell .ic8-desk-primary{background:var(--orange);color:#fff;border-color:var(--orange)}.ic8-desk-actions>a:not(.btn){color:var(--blue)}
+.ic8-desk-jobs{background:#fff;border:1px solid #cbbbd7;border-top:3px solid var(--blue);padding:16px 19px 10px;min-width:0}
+.public-shell .home-block .ic8-desk-top h3{color:var(--orange);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.ic8-desk-top>a{color:var(--blue);font-size:12px}
+.ic8-live-list{max-height:220px;scrollbar-color:#baacd6 #f5f1f8;scrollbar-width:thin;outline-offset:1px}
+.ic8-desk-job{color:#44374c;border-color:#e5dce8;padding:10px 0;gap:2px}
+.ic8-desk-job strong,.ic8-desk-job:hover strong{color:var(--blue);font-size:14px}
+.ic8-desk-job small,.public-shell .home-block .ic8-desk-empty p{color:#5f5069}.ic8-desk-empty{color:var(--blue)}
+.ic9-notice{color:#7b2140;font-weight:600}
+.ic8-search-wrap{margin-top:22px}.ic8-search{padding:14px 0 0;border-color:#dbd0e1;gap:16px}
+.ic8-search label,.ic8-search label>span{color:var(--blue)}
+.ic8-search input,.public-shell[data-display-mode=light] .ic8-search input{color:var(--ink);border-color:#bba9cd;background:transparent}.ic8-search input::placeholder{color:#746381}
+.public-shell .home-block .section{padding-block:clamp(35px,4.5vw,65px)}
+.public-shell .home-block .studio-heading h2{font-size:clamp(2rem,3.1vw,2.8rem);letter-spacing:-.025em}
+.public-shell .home-block .eyebrow{color:var(--ic9-rose)}
+.public-shell .home-block .btn.orange{background:var(--orange);color:white}
+.public-shell .home-block .btn.outline,.public-shell .home-block .btn.navy{border-color:#bdaae8;color:var(--ic8-head)}
+.public-shell .home-block .audience-editorial.ic8-audience-text{border-top:1px solid var(--ic8-line);border-left:3px solid var(--ic9-rose)}
+.public-shell .home-block .ic8-audience-text .audience-body{padding:25px 28px}
+.public-shell .home-block .v7-service-list .service-tile>svg:first-child{background:transparent;color:var(--ic9-rose)}
+.public-shell .home-block .v7-service-list .service-tile h3{font-size:1.45rem}
+.public-shell .home-block .editorial-steps article{border-top-color:#ac8bc7}
+.public-shell .home-block .editorial-steps .step-no{color:var(--ic9-rose)}
+.public-shell .home-block .location-grid a svg,.public-shell .home-block .subject-cloud a,.public-shell .home-block .text-link,.public-shell .home-block .category-arrow,.public-shell .home-block .editorial-trust svg{color:var(--ic9-lavender)}
+.public-shell .home-block .job-card .salary{color:var(--ic9-rose)}
+.public-shell .home-block .v7-live{background:var(--ic8-raised);border-block:1px solid var(--ic8-line);color:var(--ic8-soft)}
+.public-shell .home-block .v7-live-label,.public-shell .home-block .v7-live-job strong,.public-shell .home-block .v7-live-all{color:var(--ic8-head)}
+.public-shell .home-block .v7-live-job span:not(.v7-urgent){color:var(--ic8-soft)}
+.public-shell .home-block .v7-ticker-controls button{color:var(--ic8-head);border-color:var(--ic8-line)}
+.public-shell .home-block .ic8-story-text{max-width:1320px;grid-template-columns:1.1fr .9fr;text-align:left;align-items:center;gap:clamp(26px,6vw,80px)}
+.public-shell .home-block .ic8-story-text .studio-heading p{margin-inline:0}
+.ic9-history{padding:14px 0 14px 34px;border-left:1px solid var(--ic8-line);display:grid;gap:5px;color:var(--ic8-soft)}
+.ic9-history>strong{font:400 clamp(3rem,5vw,4.7rem)/1 Georgia,serif;color:var(--ic8-head)}
+.ic9-history-count{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--ic8-line);padding-top:16px;margin-top:15px}
+.ic9-history-count strong{font:400 30px Georgia,serif;color:var(--ic8-head)}
+.ic9-consult-band{background:var(--paper);color:var(--blue);padding:clamp(36px,5vw,65px) 0}
+.ic9-consult-inner{display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(25px,5vw,60px);align-items:center}
+.public-shell .home-block .ic9-consult-band h2,.public-shell .home-block .ic9-consult-band h3{color:var(--blue)}
+.public-shell .home-block .ic9-consult-band p:not(.eyebrow){color:var(--ink)}
+.public-shell .home-block .ic9-consult-band .eyebrow{color:var(--orange)}
+.public-shell .home-block .ic9-consult-band .btn.outline{color:var(--blue);border-color:#9b89b4}
+.ic9-consult-aside{padding:25px 27px;background:#fff;border:1px solid #cdbedc;border-left:4px solid var(--orange)}
+.ic9-consult-aside h3{margin:10px 0;font:400 23px Georgia,serif}.ic9-consult-aside p{font-size:14px;line-height:1.65}
+.ic9-demo-band{display:grid;grid-template-columns:60px 1fr auto;gap:24px;align-items:center}.ic9-demo-band>svg{color:var(--ic9-rose)}
+.public-shell .home-block .editorial-cta{color:var(--blue);border-top:2px solid var(--orange)}
+.public-shell .home-block .editorial-cta h2{color:var(--blue)}
+/* All public interior pages: cream content surfaces and readable labels in both display modes. */
+.public-shell main>.section,.public-shell main>.auth-section,.public-shell main>.jobs-section{color:var(--ink);background:var(--paper)}
+.public-shell main>.section.container{width:100%;max-width:none;padding-inline:max(5%,calc((100% - 1320px)/2))}
+.public-shell .page-intro{background:var(--ic8-night);border-color:var(--orange)}
+.public-shell .page-intro h1{color:var(--ic8-head)}
+.public-shell .page-intro p,.public-shell .page-intro .breadcrumb{color:var(--ic8-soft)}
+.public-shell .panel,.public-shell .category-card,.public-shell .filter-panel,.public-shell .auth-card{color:var(--ink);background:#fffdf9;border-color:#d8cadc}
+.public-shell .contact-directory-page .contact-tile{background:#fff;border-color:#d8cadc}
+.public-shell .contact-directory-page .contact-tile-copy strong,.public-shell .contact-directory-page .contact-tile-copy a,.public-shell .contact-directory-page .contact-tile-label,.public-shell .contact-directory-page .contact-tile-icon{color:var(--ink)}
+.public-shell[data-display-mode=light] .home-block .v7-live{background:#f0e9f4;color:var(--ink);--ic8-soft:#493c51}
+.public-shell[data-display-mode=light] .home-block .btn.outline,.public-shell[data-display-mode=light] .home-block .btn.navy{border-color:#a794bb;color:var(--blue)}
+.public-shell[data-display-mode=light] .home-block .eyebrow{color:#a22240}
+.public-shell[data-display-mode=light] .home-block .v7-service-list .service-tile p,.public-shell[data-display-mode=light] .home-block .v7-intelligence-cards h3{color:var(--ink)}
+.public-shell[data-display-mode=light] .home-block .v7-intelligence-cards a{background:#fff}
+@media(max-width:900px){.ic8-hero-grid{grid-template-columns:1fr;gap:25px}.ic8-hero-copy{padding-top:0}.ic8-recruitment-desk{grid-template-columns:1fr 1fr;align-items:start}.ic8-hero h1 em{display:inline}.ic9-consult-inner{grid-template-columns:1fr}.ic9-demo-band{grid-template-columns:48px minmax(0,1fr)}.ic9-demo-band>.btn{grid-column:2;justify-self:start}.public-shell .home-block .ic8-story-text{grid-template-columns:1fr}.ic9-history{border-left:0;padding-left:0;border-top:1px solid var(--ic8-line);padding-top:20px}}
+@media(max-width:620px){.ic8-recruitment-desk{grid-template-columns:1fr}.public-shell .home-block .ic8-hero h1{font-size:clamp(2.55rem,9.3vw,3.6rem)}.ic8-hero h1 em{display:block}.ic8-search{grid-template-columns:1fr}.ic8-desk-intro{padding:16px}.ic8-desk-actions{padding:0 16px 17px}.ic8-desk-jobs{padding:14px}.ic9-demo-band{gap:12px}.ic9-stats{gap:14px}.ic9-history-count{margin-top:4px}}
+.public-shell:not([data-display-mode=light]) main>.section:not(.home-block),.public-shell:not([data-display-mode=light]) .auth-page{background:var(--ic8-night);color:var(--ic8-soft);--muted:#c9bed4}
+.public-shell:not([data-display-mode=light]) main>.section :is(.panel,.category-card,.filter-panel,.job-card,.step,.auth-card),.public-shell:not([data-display-mode=light]) .auth-shell,.public-shell:not([data-display-mode=light]) .auth-card{background:var(--ic8-raised);color:var(--ic8-soft);border-color:var(--ic8-line)}
+.public-shell:not([data-display-mode=light]) main>.section :is(h1,h2,h3,h4),.public-shell:not([data-display-mode=light]) .auth-card :is(h1,h2,h3,p,label){color:var(--ic8-head)}
+.public-shell:not([data-display-mode=light]) main>.section :is(.muted,.job-meta,.job-benefits,.job-joining,.value-row p,.details-list dd){color:var(--ic8-soft)}
+.public-shell:not([data-display-mode=light]) main>.section :is(input,textarea,select),.public-shell:not([data-display-mode=light]) .auth-card :is(input,textarea,select){background:#31243b;color:#f6edf8;border-color:#65516f;color-scheme:dark}
+.public-shell:not([data-display-mode=light]) main>.section :is(input,textarea)::placeholder,.public-shell:not([data-display-mode=light]) .auth-card input::placeholder{color:#c7b9d0}
+.public-shell:not([data-display-mode=light]) main>.section :is(.text-link,.breadcrumb a,.value-row svg,.job-card .salary),.public-shell:not([data-display-mode=light]) .auth-card a{color:var(--ic8-head)}
+.public-shell:not([data-display-mode=light]) main>.section :is(.btn.outline,.btn.hero-outline){color:var(--ic8-head);border-color:#ad9ac8}
+.public-shell:not([data-display-mode=light]) main>.section .contact-tile{background:#31243b;border-color:#65516f}
+.public-shell:not([data-display-mode=light]) main>.section .contact-tile :is(strong,a,span){color:var(--ic8-soft)}
+.public-shell:not([data-display-mode=light]) .page-intro .breadcrumb a{color:var(--ic8-head)}
+.public-shell[data-display-mode=light] .page-intro[style] :is(h1,p,.breadcrumb,.breadcrumb a){color:#fff}
+.public-shell .auth-page{background:var(--paper)}

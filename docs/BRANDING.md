@@ -1,0 +1,2 @@
+# Integrity Consultancy V6
+Client-provided metallic shield original: public/branding/integrity-consultancy-logo.webp. Letterboxed app/header image and icons derive from it. Corporate graphite / slate / silver / muted champagne theme, refined editorial typography, consistent line icons and professional education photography. Use the Website Studio for supported changes. The source image is a photographic mockup, not a transparent vector logo. A client-provided flat vector can be substituted in future.

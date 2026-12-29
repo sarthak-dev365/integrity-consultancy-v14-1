@@ -1,0 +1,25 @@
+/* shared / empty-state */
+
+.empty {
+  text-align: center;
+  padding: 45px 24px;
+  background: white;
+  border: 1px dashed #c8d5e1;
+  border-radius: 14px;
+}
+
+.empty-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 15px;
+  display: grid;
+  place-items: center;
+  background: #edf3f8;
+  color: var(--blue);
+  border-radius: 50%;
+}
+
+.empty p {
+  max-width: 520px;
+  margin: 10px auto 20px;
+}

@@ -1,0 +1,36 @@
+/* Subject navigation and elevated faculty category cards. */
+.category-subjects {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 26px;
+}
+.category-subjects strong {
+  color: var(--navy);
+  font-size: 13px;
+  margin-right: 7px;
+}
+.category-subjects a {
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 600;
+  transition:
+    border 0.2s,
+    background 0.2s;
+}
+.category-subjects a:hover {
+  border-color: #96b4d4;
+  background: #e6eff9;
+}
+.category-subjects .all-subjects {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  border-color: transparent;
+  background: transparent;
+}

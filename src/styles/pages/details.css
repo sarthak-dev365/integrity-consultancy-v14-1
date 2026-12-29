@@ -1,0 +1,24 @@
+/* pages / details */
+
+.details-list {
+  margin: 18px 0;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 9px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.details-list dt {
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.details-list dd {
+  margin: 0;
+}
+
+.detail-row {
+  display: contents;
+}

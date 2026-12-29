@@ -1,0 +1,39 @@
+/* base / typography */
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.15;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  color: var(--navy);
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 4.5vw, 4.7rem);
+}
+
+h2 {
+  font-size: clamp(1.6rem, 2.8vw, 2.65rem);
+}
+
+h3 {
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 12px 0;
+  color: var(--muted);
+}
+
+small,
+.small {
+  font-size: 12px;
+}
+
+.muted {
+  color: var(--muted);
+}

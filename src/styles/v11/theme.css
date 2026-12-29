@@ -1,0 +1,118 @@
+/* One permanent corporate appearance. No runtime theme state; all public pages,
+   including the private Studio preview, use the same light surfaces. */
+.public-shell.v11-corporate[data-display-mode=light] {
+  --ic8-night: #faf8f5;
+  --ic8-raised: #fff;
+  --ic8-head: var(--blue);
+  --ic8-soft: color-mix(in srgb,var(--ink) 86%,#777);
+  --ic8-line: #e0d8e3;
+  --ic8-hero-bg: var(--paper);
+  --ic9-header: #fff;
+  --ic9-top: var(--navy);
+  --ic9-lavender: var(--blue);
+  --ic9-rose: var(--orange);
+  --orange: var(--ic9-accent);
+  --muted: #645c69;
+  color-scheme: light;
+  color: var(--ink);
+  background: #faf8f5;
+}
+.public-shell.v11-corporate[data-display-mode=light] .public-header {
+  --ic8-night: #fff;
+  --ic8-head: var(--blue);
+  --ic8-soft: var(--ink);
+  --ic8-line: #e0d8e3;
+  --orange: var(--ic9-accent);
+  background: #fff;
+}
+.public-shell.v11-corporate[data-display-mode=light] .public-header .topline {
+  background: var(--navy);
+  border-color: #ffffff20;
+}
+.public-shell.v11-corporate[data-display-mode=light] .public-header :is(.top-reach,.top-reach svg,.top-links>a,.ic-india-clock,.ic9-placeholder) {
+  color: #f8f5fb;
+}
+.public-shell.v11-corporate[data-display-mode=light] .public-header .header {
+  background: #fff;
+  border-color: #e0d8e3;
+  box-shadow: 0 3px 12px #25173108;
+}
+.public-shell.v11-corporate[data-display-mode=light] .public-header .nav-actions .btn.ic-hire,
+.public-shell.v11-corporate[data-display-mode=light] .public-header .mobile-menu nav>.btn.ic-hire {
+  color:#fff;background:var(--navy);border-color:var(--navy);
+}
+.public-shell.v11-corporate[data-display-mode=light] .public-header .v7-nav-menu>div {
+  background:#fff;color:var(--blue);border-color:var(--ic8-line);box-shadow:0 12px 25px #27142e12;
+}
+.public-shell.v11-corporate[data-display-mode=light] .public-header .v7-nav-menu>div a:hover {
+ background:#f6f1f7;color:var(--orange);
+}
+.public-shell.v11-corporate[data-display-mode=light] .public-header .mobile-menu nav {
+ background:#fff;color:var(--blue);
+}
+.public-shell.v11-corporate .home-block .ic8-hero {
+  background:linear-gradient(100deg,var(--paper),#fff);
+  border-color:#ded3e0;
+}
+.public-shell.v11-corporate .ic8-search-wrap {background: #fff;border:1px solid #e0d8e3;border-radius:6px;padding:12px 18px;margin-top:20px}
+.public-shell.v11-corporate .ic8-search {padding-top:0;border:0}
+.public-shell.v11-corporate .ic8-search input {background:#faf8fb;border:1px solid #e0d8e3;border-radius:4px;padding:7px 10px}
+.public-shell.v11-corporate .home-block:not(.block-hero) {background:#fff}
+.public-shell.v11-corporate .home-block:is(.block-audiences,.block-locations,.block-career,.block-demo,.block-questions,.block-community) {background:#faf8f5}
+.public-shell.v11-corporate .home-block :is(.enterprise-services,.editorial-categories,.editorial-story,.enterprise-insights,.v7-dark) {
+ background:#f6f3f8;color:var(--ink);border-color:var(--ic8-line);
+}
+.public-shell.v11-corporate .home-block .enterprise-services {background:#fff}
+.public-shell.v11-corporate .home-block :is(.enterprise-services,.v7-dark,.editorial-categories) .studio-heading h2 {
+ color:var(--blue);
+}
+.public-shell.v11-corporate .home-block :is(.enterprise-services,.v7-dark,.editorial-categories,.enterprise-insights) .studio-heading p:not(.eyebrow),
+.public-shell.v11-corporate .home-block :is(.service-tile,.editorial-category,.audience-editorial,.v7-intelligence-cards,.editorial-steps,.enterprise-inline) p {
+ color:var(--ic8-soft);
+}
+.public-shell.v11-corporate .home-block .eyebrow {color:var(--orange)}
+.public-shell.v11-corporate .home-block .btn.navy {background:var(--navy);color:#fff;border-color:var(--navy)}
+.public-shell.v11-corporate .home-block .btn.outline {background:#fff;color:var(--blue);border-color:#ae9cbd}
+.public-shell.v11-corporate .home-block .btn.outline:hover {background:#f1ebf5;color:var(--blue)}
+.public-shell.v11-corporate .home-block .btn.orange {background:var(--orange);color:#fff;border-color:var(--orange)}
+.public-shell.v11-corporate .home-block .btn.orange:hover {background:#a72241}
+.public-shell.v11-corporate .home-block :is(.category-disk,.service-tile>svg:first-child) {background:#f3eaf2;color:var(--orange)}
+.public-shell.v11-corporate .home-block .v7-service-list .service-tile>svg:first-child {background:transparent}
+.public-shell.v11-corporate .home-block .v7-service-list .service-tile:hover {background:#f8f4f9}
+.public-shell.v11-corporate .home-block .v7-service-list .service-tile:last-child {border-bottom:0}
+.public-shell.v11-corporate .home-block :is(.location-grid a,.subject-cloud a,.editorial-category,.service-tile):hover {border-color:#ad96b8}
+.public-shell.v11-corporate .home-block .editorial-cta {background:var(--paper);border:1px solid var(--ic8-line);border-top:3px solid var(--orange)}
+.public-shell.v11-corporate .home-block .editorial-cta p {color:var(--ink)}
+.public-shell.v11-corporate .home-block .editorial-cta .hero-outline {color:var(--blue);background:#fff;border-color:#ae9cbd}
+.public-shell.v11-corporate .home-block .editorial-trust {background:transparent}
+.public-shell.v11-corporate .page-intro.compact-intro {background:#f6f3f8;color:var(--ink)}
+.public-shell.v11-corporate main>.section,.public-shell.v11-corporate .auth-page {background:#faf8f5}
+.public-shell.v11-corporate :is(.panel,.category-card,.filter-panel,.auth-card) {background:#fff;border-color:var(--ic8-line)}
+.public-shell.v11-corporate :focus-visible {outline:2px solid var(--orange);outline-offset:3px}
+/* The deep-plum footer is a fixed brand accent, not a separate display mode. */
+.public-shell.v11-corporate[data-display-mode=light] .prestige-footer {
+ --ic8-head:#f8f1f8;--ic8-soft:#e3dce9;--ic8-line:#ffffff24;--ic9-lavender:#f8f1f8;--orange:var(--ic9-accent);
+ background:var(--navy);color:#e3dce9;border-top:3px solid var(--orange);
+}
+.public-shell.v11-corporate[data-display-mode=light] .prestige-footer :is(p,.footer-grid a:not(.brand-logo),.footer-bottom,.footer-bottom a,.ic-brand-word strong,.ic-brand-word small,.ic9-footer-achievements span) {color:#e4dce9}
+.public-shell.v11-corporate[data-display-mode=light] .prestige-footer :is(h2,h3,.ic9-footer-achievements strong) {color:#fff}
+.public-shell.v11-corporate[data-display-mode=light] .prestige-footer a:hover {color:#fff}
+.public-shell.v11-corporate[data-display-mode=light] .prestige-footer .btn.orange {color:#fff}
+.public-shell.v11-corporate .ic11-connect-strip {display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border-top:1px solid var(--ic8-line);margin-top:24px;padding-top:20px}
+.public-shell.v11-corporate .ic11-connect-strip h3 {font:600 14px/1.3 'Segoe UI',Arial,sans-serif;margin:0 0 12px}
+.public-shell.v11-corporate .ic11-connect-strip .social-directory {margin:0}
+.public-shell.v11-corporate[data-display-mode=light] .ic11-connect-strip .social-links a {display:inline-flex;align-items:center;gap:7px;width:auto;height:36px;padding:7px 10px;color:#f5eff9;background:#ffffff0d;border:1px solid #ffffff30}
+.public-shell.v11-corporate[data-display-mode=light] .ic11-connect-strip .social-links a:hover {color:var(--navy);background:#fff;transform:translateY(-1px)}
+.public-shell.v11-corporate .ic11-connect-strip .social-links a[data-platform=whatsapp] {border-color:#6ccf9e;color:#b5f0cf;background:#1b74572a}
+.public-shell.v11-corporate .ic11-social-label {font-size:11px;font-weight:600;line-height:1.2;white-space:nowrap}
+.public-shell.v11-corporate .public-header .ic11-social-label {display:none}
+.public-shell.v11-corporate .ic11-connect-strip .ic11-social-note {font-size:11px;margin:9px 0 0;opacity:.85}
+.public-shell.v11-corporate .ic11-connect-strip .install-app-button {color:#fff;border-color:#b9abc6;background:transparent}
+@media(max-width:1190px){.public-shell.v11-corporate .public-header .nav{grid-template-areas:"blank brand mobile"}}
+@media(max-width:620px){.public-shell.v11-corporate .ic8-search-wrap {padding:12px}.public-shell.v11-corporate .ic11-connect-strip .social-links a{height:38px;padding:8px}}
+/* Link captions are text inside the social link, not individual icon tiles. */
+.public-shell.v11-corporate[data-display-mode=light] .ic11-connect-strip .social-links .ic11-social-label {
+  background:transparent;border:0;box-shadow:none;padding:0;width:auto;height:auto;min-width:0;color:inherit;
+}
+.public-shell.v11-corporate[data-display-mode=light] .prestige-footer .install-dialog h2 {color:#30263b}
+.public-shell.v11-corporate .ic11-connect-strip .ic11-social-note {max-width:none}

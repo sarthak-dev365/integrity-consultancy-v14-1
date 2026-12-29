@@ -1,0 +1,82 @@
+/* Global stylesheet entry point. All custom CSS is organised by section. */
+@import '../styles/base/tokens.css';
+@import '../styles/base/reset.css';
+@import '../styles/base/typography.css';
+@import '../styles/shared/layout.css';
+@import '../styles/shared/buttons.css';
+@import '../styles/layout/topbar.css';
+@import '../styles/layout/navbar.css';
+@import '../styles/home/hero.css';
+@import '../styles/home/trust.css';
+@import '../styles/home/audiences.css';
+@import '../styles/home/categories.css';
+@import '../styles/shared/cards.css';
+@import '../styles/jobs/job-card.css';
+@import '../styles/shared/empty-state.css';
+@import '../styles/home/process.css';
+@import '../styles/home/cta.css';
+@import '../styles/layout/footer.css';
+@import '../styles/pages/interior.css';
+@import '../styles/jobs/job-listing.css';
+@import '../styles/pages/content.css';
+@import '../styles/auth/auth.css';
+@import '../styles/admin/login.css';
+@import '../styles/forms/forms.css';
+@import '../styles/pages/details.css';
+@import '../styles/dashboard/shell.css';
+@import '../styles/dashboard/widgets.css';
+@import '../styles/dashboard/tables.css';
+@import '../styles/admin/workbench.css';
+@import '../styles/dashboard/widgets-more.css';
+@import '../styles/admin/portal.css';
+@import '../styles/faculty/portal.css';
+@import '../styles/base/motion.css';
+@import '../styles/layout/editorial-chrome.css';
+@import '../styles/home/editorial.css';
+@import '../styles/pages/editorial-interior.css';
+@import '../styles/admin/studio.css';
+@import '../styles/admin/elite.css';
+@import '../styles/home/elite.css';
+@import '../styles/home/enterprise.css';
+@import '../styles/layout/enterprise-chrome.css';
+@import '../styles/admin/enterprise-portal.css';
+@import '../styles/home/prestige.css';
+@import '../styles/layout/prestige-chrome.css';
+@import '../styles/pages/prestige-interior.css';
+@import '../styles/admin/prestige-workspace.css';
+@import '../styles/v6/corporate.css';
+@import '../styles/v6/workspace.css';
+@import '../styles/v7/editorial.css';
+@import '../styles/v7/admin.css';
+@import '../styles/v8/chrome.css';
+@import '../styles/v8/home.css';
+
+@import '../styles/v9/chrome.css';
+@import '../styles/v9/home.css';
+@import '../styles/v9/admin.css';
+
+@import "../styles/v10/chrome.css";
+@import "../styles/v10/content.css";
+@import "../styles/v10/workspace.css";
+
+@import "../styles/v11/theme.css";
+@import "../styles/v11/imagery.css";
+
+@import "../styles/v12/palettes.css";
+@import "../styles/v12/institutions.css";
+
+@import "../styles/v13/public.css";
+@import "../styles/v13/workspace.css";
+
+/* V13 visual refresh: section-specific design and responsive portal improvements. */
+@import "../styles/refresh/public.css";
+@import "../styles/refresh/workspace.css";
+@import "../styles/refresh/notifications.css";
+
+/* V14: independent public chrome, complete responsive homepage and accessible workspace. */
+@import '../styles/v14/chrome.css';
+@import '../styles/v14/home.css';
+@import '../styles/v14/workspace.css';
+
+/* V14.1 complete content edition. */
+@import '../styles/v14/complete.css';

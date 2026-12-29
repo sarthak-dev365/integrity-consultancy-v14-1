@@ -1,0 +1,2 @@
+import { query } from '@/lib/db.mjs';
+export async function GET(_req,{params}){const {id}=await params;if(!/^[a-f0-9-]{36}$/.test(id))return new Response('Not found',{status:404});const [row]=await query('SELECT data FROM ic_site_media WHERE id=?',[id]);if(!row)return new Response('Not found',{status:404});return new Response(Buffer.from(row.data,'base64'),{headers:{'Content-Type':'image/webp','Cache-Control':'public, max-age=31536000, immutable','X-Content-Type-Options':'nosniff'}});}

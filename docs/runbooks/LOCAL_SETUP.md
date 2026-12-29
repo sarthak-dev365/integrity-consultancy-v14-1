@@ -1,0 +1,2 @@
+# Local setup
+Node.js 24 + npm. From extracted project root run npm ci, npm run setup, npm run admin:create, npm run dev. Local SQLite and files remain in .private. The setup script creates .env.local only if missing; never replace an existing production configuration accidentally. Public homepage is http://localhost:3000 and admin is /admin. Test in a disposable local DB using node --env-file=.env.local tests/smoke.mjs while server is running. The smoke test writes synthetic accounts and records: never run against production.

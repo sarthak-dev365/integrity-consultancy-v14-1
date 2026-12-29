@@ -1,0 +1,75 @@
+/* Two distinct recruitment journeys. */
+.audience-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.audience-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  border: 1px solid #dce7f1;
+  border-radius: 16px;
+  padding: clamp(25px, 4vw, 36px);
+  background: #f2f7fc;
+}
+.audience-card.institute {
+  background: #fff8ee;
+  border-color: #f1dfc8;
+}
+.audience-icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 13px;
+  background: #dceaf8;
+  color: var(--blue);
+  margin-bottom: 20px;
+}
+.institute .audience-icon {
+  background: #ffe6c7;
+  color: var(--orange-dark);
+}
+.audience-card h3 {
+  font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+}
+.audience-card p {
+  max-width: 510px;
+  margin: 15px 0;
+}
+.audience-card ul {
+  list-style: none;
+  margin: 4px 0 25px;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.audience-card li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--ink);
+  font-size: 14px;
+}
+.audience-card li svg {
+  color: var(--blue);
+  flex: none;
+}
+.institute li svg {
+  color: var(--orange-dark);
+}
+.audience-card .btn {
+  margin-top: auto;
+}
+@media (max-width: 700px) {
+  .audience-grid {
+    grid-template-columns: 1fr;
+  }
+  .audience-card .btn {
+    width: 100%;
+    white-space: normal;
+  }
+}

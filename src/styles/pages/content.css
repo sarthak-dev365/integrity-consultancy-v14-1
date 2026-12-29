@@ -1,0 +1,76 @@
+/* pages / content */
+
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.panel h2 {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+
+.panel h3 {
+  margin-bottom: 12px;
+}
+
+.prose-copy {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #3c5066;
+  margin: 18px 0;
+  line-height: 1.8;
+}
+
+.prose h3 {
+  margin-top: 22px;
+}
+
+.prose p {
+  line-height: 1.8;
+}
+
+.plain-list {
+  padding-left: 20px;
+  list-style: disc;
+  color: var(--muted);
+}
+
+.value-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+
+.value-row svg {
+  color: var(--blue);
+  flex: none;
+}
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.faq-list details summary {
+  font-weight: 750;
+  cursor: pointer;
+  color: var(--navy);
+}
+
+.community {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 850px) {
+  .jobs-layout,
+  .jobs-layout.detail,
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}

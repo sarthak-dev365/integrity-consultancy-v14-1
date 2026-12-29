@@ -1,0 +1,27 @@
+/* Enterprise workspace modules */
+.elite-callout{display:flex;align-items:center;gap:22px;padding:28px 30px;background:linear-gradient(120deg,#102b46,#1e536a);color:#fff;border-radius:18px;margin-bottom:20px;box-shadow:0 12px 34px #102b4618;}
+.elite-callout>svg{flex:none;color:#ffbe89}
+.elite-callout h2{color:white;font-size:1.5rem;margin:0 0 7px}
+.elite-callout p{color:#d7e7ee;line-height:1.6;margin:0;max-width:760px}
+.elite-callout>.btn{flex-shrink:0;margin-left:auto}
+.elite-inline{display:flex;align-items:end;gap:14px;margin-bottom:20px}
+.elite-inline>label{flex:1;min-width:0}
+.elite-stack{display:flex;flex-direction:column;align-items:stretch;gap:14px;margin-bottom:20px}
+.elite-stack>.btn{align-self:flex-start}
+.elite-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #e2e8ed;padding:13px 0;overflow-wrap:anywhere}
+.elite-row>span{color:#506575}
+.elite-bar{width:100%;min-width:80px;background:#e6edf1;height:7px;border-radius:8px;overflow:hidden;margin:5px 0}
+.elite-bar i{display:block;height:100%;background:#217a71}
+.match-criteria{display:flex;gap:5px;flex-wrap:wrap;max-width:350px}
+.criterion{display:inline-flex;align-items:center;gap:3px;background:#fff1db;color:#84510d;font-size:11px;padding:4px 7px;border-radius:20px}
+.criterion.met{background:#e0f2eb;color:#176349}
+.elite-chart{display:flex;align-items:end;justify-content:space-between;gap:3px;min-height:160px;overflow-x:auto}
+.chart-col{display:flex;flex-direction:column;align-items:center;justify-content:end;flex:1;min-width:15px;gap:4px}
+.chart-col i{width:75%;background:linear-gradient(#ed792d,#c05c2a);border-radius:5px 5px 0 0}
+.chart-col small{font-size:9px;color:#597387;white-space:nowrap;writing-mode:vertical-rl}
+.chart-col strong{font-size:11px}
+.dashboard-top-actions .install-area{position:relative;align-self:center}
+.dashboard-top-actions .install-area .btn{color:#193b55;border-color:#a3bbc9;background:white}
+.dashboard-top-actions .install-area p{position:absolute;right:0;top:100%;width:260px;background:white;border:1px solid #ccd8e2;box-shadow:0 10px 36px #142b4130;padding:12px;border-radius:10px;color:#203948;z-index:90}
+.dashboard-top-actions{flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:750px){.elite-callout{align-items:start;flex-direction:column;padding:22px}.elite-callout>.btn{margin:0}.elite-inline{flex-direction:column;align-items:stretch}.elite-row{align-items:start;flex-direction:column}.dashboard-top-actions .install-area .btn{font-size:0;padding:10px;min-height:40px}.dashboard-top-actions .install-area p{width:215px;right:-50px}}

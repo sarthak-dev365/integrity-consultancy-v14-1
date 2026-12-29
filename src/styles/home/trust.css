@@ -1,0 +1,42 @@
+/* home / trust */
+
+.trust-strip {
+  border-bottom: 1px solid var(--line);
+  background: white;
+}
+
+.trust-inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 22px 0;
+}
+
+.trust-inner span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 650;
+  font-size: 13px;
+  color: #526579;
+}
+
+.trust-inner svg {
+  color: var(--blue);
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+@media (max-width: 850px) {
+  .trust-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+  }
+}
+
+@media (max-width: 520px) {
+  .trust-inner span {
+    font-size: 11px;
+  }
+}

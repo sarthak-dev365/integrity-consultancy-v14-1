@@ -1,0 +1,56 @@
+/* Unified admin workbench and visual Studio; do not alter private form semantics. */
+.ic13-admin-command{padding:24px;border:1px solid #ddd6e5;background:linear-gradient(115deg,#261b32,#3b2a4a);color:#fff;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.ic13-admin-command h2{color:#fff;font-size:clamp(1.25rem,2vw,1.7rem);margin:5px 0}
+.ic13-admin-command p{margin:0;color:#e7ddeb;max-width:620px}
+.ic13-admin-command .eyebrow{color:#ffbacd}
+.ic13-admin-command .btn.outline{border-color:#a99bb7;color:#fff;background:#ffffff08}
+.ic13-workspace-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ic13-workspace-heading h2{display:flex;align-items:center;gap:8px;margin:0;font-size:1.15rem}
+.ic13-workspace-heading p{margin:6px 0 0;color:#647083;font-size:13px}
+.ic13-queue-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:49px;padding:9px 0;border-top:1px solid #e7e1eb;font-size:13px}
+.ic13-queue-row strong{overflow-wrap:anywhere;color:#2e2147}.ic13-queue-row span{color:#647083;font-size:12px}
+.ic13-record-tools{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 16px;padding:12px;background:#f8f6fa;border:1px solid #e4dce8;border-radius:7px}
+.ic13-record-tools.panel{display:block}.ic13-record-tools h3{margin:0 0 6px}.ic13-record-tools p{font-size:13px;color:#62697a}
+.ic13-faculty-feed{margin:22px 0}.ic13-faculty-feed .ic13-feed-status{margin-bottom:12px;color:#4e406a}
+.ic13-faculty-feed .ic13-empty-feed{text-align:center;padding:25px}
+.ic13-faculty-feed .cards.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:13px}
+.ic13-studio-launchers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.ic13-studio-launchers :is(a,button){display:grid;grid-template-columns:30px 1fr;gap:4px 10px;text-align:left;align-items:center;border:1px solid #ddd6e5;padding:15px;background:white;color:#312442;border-radius:8px;font-family:inherit;cursor:pointer;text-decoration:none}
+.ic13-studio-launchers svg{grid-row:span 2;color:#9c2a4b;width:22px;height:22px}
+.ic13-studio-launchers strong{font-size:14px}.ic13-studio-launchers small{font-size:11px;color:#62697a;line-height:1.4}
+.ic13-studio-launchers :is(a,button):hover{border-color:#9c789e;background:#faf7fb}
+.ic13-visual-panel{margin:16px 0 22px;border:1px solid #ded6e4;border-radius:10px;overflow:hidden;background:#eeebf2}
+.ic13-visual-toolbar{padding:12px 15px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:white;border-bottom:1px solid #ded6e4}
+.ic13-visual-toolbar strong,.ic13-visual-toolbar small{display:block}.ic13-visual-toolbar small{color:#62697a;font-size:12px;margin-top:4px}
+.ic13-preview-frame{margin:12px auto;background:white;border-radius:5px;overflow:hidden;box-shadow:0 6px 22px #251a321a;width:calc(100% - 24px);max-width:1500px}
+.ic13-preview-frame.mobile{max-width:390px}
+.ic13-preview-frame iframe{width:100%;height: min(650px,70vh);min-height:390px;display:block;border:0}
+.ic13-studio-search{display:flex;gap:6px;align-items:center;border:1px solid #ded8e5;background:#fff;border-radius:6px;padding:7px;margin-bottom:8px}
+.ic13-studio-search input{min-width:0;width:100%;border:0;background:transparent;padding:3px;font-size:12px;color:#2c2140}
+.ic13-studio-data-note{border:1px solid #ddd6e5;border-left:3px solid #b52b4e;background:#f7f4f9;padding:12px;margin:12px 0;border-radius:5px}
+.ic13-studio-data-note p{margin:0 0 9px}
+.ic13-draft-preview .studio-preview-banner{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:10px;background:#251b31;color:#fff;font-size:12px;position:relative;z-index:30}
+.ic13-draft-preview .studio-preview-banner>a:not(.ic13-preview-edit){color:#fff;text-decoration:underline}
+.ic13-preview-edit-row{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:6px;padding:7px max(12px,calc((100% - 1200px)/2));background:#f1e9f6;border-block:1px dashed #b5a2c4}
+.ic13-preview-edit{display:inline-flex;align-items:center;gap:5px;background:#fff;color:#37234e!important;border:1px solid #b5a2c4;padding:5px 9px;border-radius:5px;font:600 12px/1.2 system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.ic13-preview-edit:hover{background:#e8dff2}
+.ic13-draft-preview .public-header{position:relative!important;top:auto!important}
+.ic13-guide{display:grid;gap:16px}
+.ic13-guide-hero{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;background:#2b1d37;color:white;padding:25px;border-radius:10px}
+.ic13-guide-hero h1{color:#fff;margin:8px 0;font-size:clamp(1.6rem,2.7vw,2.2rem)}
+.ic13-guide-hero p{color:#e5dce9;max-width:650px;margin:0}
+.ic13-guide-quick{display:grid;gap:8px;min-width:200px}
+.ic13-guide-quick a{display:flex;align-items:center;gap:10px;color:#fff;padding:9px;border:1px solid #ffffff50;border-radius:5px;background:#ffffff0b}
+.ic13-guide-quick svg{width:17px;height:17px}
+.ic13-guide-filter{background:white;border:1px solid #ddd6e5;border-radius:8px;padding:15px;display:grid;gap:10px}
+.ic13-guide-filter>label{display:flex;align-items:center;gap:10px;border:1px solid #ddd6e5;border-radius:5px;padding:4px 10px}
+.ic13-guide-filter>label input{flex:1;min-width:0;border:0;background:white;padding:10px}
+.ic13-guide-filter>span{font-size:12px;color:#62697a}
+.ic13-guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+.ic13-guide-grid article{display:flex;flex-direction:column;gap:10px;padding:18px}
+.ic13-guide-grid article h3,.ic13-guide-grid article p{margin:0}
+.ic13-guide-grid article p{font-size:13px;line-height:1.5;color:#536074}
+.ic13-guide-source{margin-top:auto;display:grid;gap:3px;font-size:12px;border-top:1px solid #e7e1eb;padding-top:10px;color:#4e3967}
+.ic13-guide-source span{color:#647083}
+@media(max-width:950px){.ic13-studio-launchers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.ic13-studio-launchers{grid-template-columns:1fr}.ic13-visual-toolbar .button-row{flex-wrap:wrap}.ic13-guide-hero,.ic13-admin-command{padding:18px}.ic13-queue-row{align-items:start;flex-direction:column;gap:4px}}

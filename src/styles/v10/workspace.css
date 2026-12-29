@@ -1,0 +1,55 @@
+/* Compact operations workspace and explicit, functional app installation. */
+.install-area{position:relative;min-width:0}
+.install-app-button{display:inline-flex;align-items:center;gap:7px;background:transparent;color:inherit;border:1px solid currentColor;min-height:36px;border-radius:5px;padding:7px 11px;font-size:12px;white-space:nowrap}
+.install-app-button:disabled{cursor:default;opacity:.7}
+.install-dialog{background:#fff;color:#30263b;border:1px solid #d2c4dd;border-radius:10px;width:min(440px,calc(100% - 36px));padding:20px;box-shadow:0 20px 70px #20152c50}
+.install-dialog::backdrop{background:#21172bbb}
+.install-dialog-heading{display:flex;align-items:center;gap:10px;color:#4d386f}
+.install-dialog-heading h2{font:600 19px/1.3 'Segoe UI',sans-serif;color:#30263b;margin:0;flex:1}
+.install-dialog-heading button{display:grid;place-items:center;padding:5px;border:0;color:inherit}
+.install-dialog :is(p,li){color:#51465b!important;font-size:14px;line-height:1.55}
+.install-dialog ul{padding-left:21px}
+.install-dialog .btn{margin-top:8px;color:#fff;background:#352549}
+.dashboard-admin .dashboard-top{min-height:62px;padding:10px 22px;gap:12px}
+.dashboard-admin .dashboard-top-actions{gap:8px;flex-wrap:wrap}
+.dashboard-admin .dashboard-content{padding:clamp(16px,2.2vw,29px)}
+.dashboard-admin .dashboard-content h1{font-size:clamp(23px,2.8vw,32px);font-weight:650;letter-spacing:-.025em}
+.dashboard-admin .dashboard-content h2{font-size:21px;font-weight:650}
+.dashboard-admin .dashboard-content h3{font-size:16px;font-weight:600}
+.dashboard-admin .sidebar nav a{padding:8px 11px;min-height:36px}
+.dashboard-admin .sidebar-group-title{padding-block:9px}
+.dashboard-admin .install-area .install-app-button{border-color:#baa9cf;color:#4d376f;background:#f6f1fb}
+.dashboard-admin .dashboard-top-actions .btn{min-height:36px;padding:7px 10px;font-size:12px}
+.dashboard-admin .portal-user-name{max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.public-shell .install-area .install-app-button{margin-top:8px;color:var(--ic8-head);border-color:var(--ic8-line)}
+@media(max-width:850px){
+ .dashboard-admin .dashboard-top{padding:9px 13px;flex-wrap:wrap}
+ .dashboard-admin .dashboard-top-actions{max-width:100%;gap:6px}
+ .dashboard-admin .dashboard-top-actions .portal-user{display:none}
+ .dashboard-admin .dashboard-top-actions .btn{min-height:35px}
+ .dashboard-admin .install-area{display:block}
+}
+@media(max-width:500px){.dashboard-admin .dashboard-top-actions{width:100%;justify-content:space-between}.dashboard-admin .dashboard-top-actions .btn{font-size:11px;padding:6px 8px}}
+.dashboard .dashboard-top-actions .install-dialog p,.public-shell .footer .install-dialog p{position:static;width:auto;max-width:none;background:transparent;border:0;box-shadow:none;padding:0;border-radius:0;color:#51465b!important;margin:10px 0}
+.dashboard .dashboard-top-actions .install-area .install-app-button{font-size:12px;min-height:36px;padding:7px 10px}
+.dashboard .dashboard-top-actions .install-dialog .btn{font-size:12px;background:#352549;color:#fff;border-color:#352549}
+@media(max-width:500px){.dashboard .dashboard-top-actions .install-area .install-app-button{font-size:11px;padding:6px 8px}}
+.admin-login-page{--navy:#261b35;--navy-deep:#21172b;--blue:#574481;--orange:#b3274b;--line:#ddd4e5;background:#f6f3f8;min-height:100dvh;padding:24px}
+.admin-login-page .auth-shell{max-width:820px;grid-template-columns:.85fr 1fr;border:1px solid #ddd4e5;border-radius:12px;box-shadow:0 12px 42px #271b3512}
+.admin-login-page .admin-login-aside{background:#261b35;padding:32px;gap:12px;color:#eee7f6}
+.admin-login-page .admin-logo{display:flex;align-items:center;gap:11px;background:transparent;width:auto;padding:0;margin:0 0 14px}
+.admin-login-page .admin-logo img{width:57px;height:57px;object-fit:contain;border-radius:5px}
+.admin-login-page .admin-logo>div{display:grid;line-height:1.2}
+.admin-login-page .admin-logo strong{font-size:24px;color:#fff}
+.admin-login-page .admin-logo small{font-size:11px;letter-spacing:.12em;color:#d6c7eb;text-transform:uppercase}
+.admin-login-page .admin-login-aside h2{font:400 31px/1.2 Georgia,serif;color:#d9c9ff}
+.admin-login-page .admin-login-aside p{font-size:14px;color:#ede4f5;margin:0}
+.admin-login-page .admin-login-aside svg{color:#e5c7ec}
+.admin-login-page .auth-trust{margin-top:9px}
+.admin-login-page .auth-card{padding:32px}
+.admin-login-page .auth-card h1{font-size:26px;line-height:1.25;color:#261b35}
+.admin-login-page .auth-card p{font-size:14px}
+.admin-login-page .auth-card .install-area{margin-top:17px;border-top:1px solid var(--line);padding-top:15px}
+.admin-login-page .install-app-button{color:#574481;border-color:#baa9cf;background:#f6f1fb}
+@media(max-width:700px){.admin-login-page{padding:18px}.admin-login-page .auth-shell{grid-template-columns:1fr}.admin-login-page .admin-login-aside,.admin-login-page .auth-card{padding:23px}.admin-login-page .admin-login-aside h2{font-size:25px}.admin-login-page .admin-logo{margin-bottom:0}.admin-login-page .auth-card h1{font-size:24px}}
+.dashboard .ic-brand img[src*="logo-display.webp"],.admin-login-page .admin-logo img[src*="logo-display.webp"]{transform:scale(1.42);clip-path:inset(15% round 4px)}

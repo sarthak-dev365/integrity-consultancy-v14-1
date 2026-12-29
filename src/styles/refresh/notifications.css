@@ -1,0 +1,25 @@
+/* Red motion is reserved for meaningful announcements, urgent jobs and pending uploads.
+   Static readable labels remain visible; never flash the full background. */
+@keyframes ic-attention-pulse{0%,100%{box-shadow:0 0 0 0 #dc264b45}50%{box-shadow:0 0 0 5px #dc264b0a}}
+.ic-live-pulse{display:inline-block;flex:none;vertical-align:middle;border-radius:50%;background:#d82348;width:9px;height:9px;box-shadow:0 0 0 3px #dc264b26;animation:ic-attention-pulse 1.8s ease-in-out infinite}
+.public-header .header-announcement .ic-live-pulse{background:#ffccd6;margin-right:6px}
+:is(.pill.urgent,.ic8-job-urgent,.v7-urgent)::before{content:'';display:inline-block;width:7px;height:7px;background:#e12649;border-radius:50%;margin-right:5px;vertical-align:middle;animation:ic-attention-pulse 1.8s ease-in-out infinite}
+.public-shell[data-display-mode=light] :is(.pill.urgent,.ic8-job-urgent,.v7-urgent){color:#9b1b35;background:#fff0f2;border-color:#f4c0ca}
+.v7-live-label strong .ic-live-pulse{margin-right:8px}
+@media(prefers-reduced-motion:reduce){.ic-live-pulse,:is(.pill.urgent,.ic8-job-urgent,.v7-urgent)::before{animation:none!important}}
+.motion-off .ic-live-pulse,.motion-off :is(.pill.urgent,.ic8-job-urgent,.v7-urgent)::before{animation:none!important}
+.ic-scan-panel{border:1px solid #ded8e4;background:#fcfafc;padding:16px;border-radius:12px;display:grid;gap:10px;min-width:0}
+.ic-scan-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ic-scan-header strong{display:inline-flex;gap:8px;align-items:center;color:#382345;font-size:15px}
+.ic-scan-panel p{margin:0;font-size:13px;line-height:1.5}
+.ic-scan-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;padding:11px 0;border-top:1px solid #e6e0e9;align-items:center}
+.ic-scan-row strong{display:block;overflow-wrap:anywhere;font-size:13px;color:#30263c}
+.ic-scan-row small{display:block;color:#656073;overflow-wrap:anywhere}
+.ic-scan-badge{font-size:12px;font-weight:650;padding:5px 9px;border:1px solid #ddd6e3;border-radius:7px;display:inline-flex;align-items:center;gap:7px;background:white;color:#4b3b5c}
+.ic-scan-badge[data-state=queued],.ic-scan-badge[data-state=processing-offline]{border-color:#f3b9c5;color:#9c1736;background:#fff0f3}
+.ic-scan-badge[data-state=complete]{border-color:#b7ddcb;color:#125f40;background:#edf9f2}
+.ic-scan-badge:is([data-state=failed],[data-state=expired]){border-color:#e9bac1;color:#9b2735;background:#fff3f4}
+@media(max-width:500px){.ic-scan-panel{padding:13px}.ic-scan-row{grid-template-columns:1fr}.ic-scan-badge{justify-self:start}}
+.ic8-desk-job .ic9-notice::before{content:'';display:inline-block;vertical-align:middle;width:7px;height:7px;margin-right:6px;border-radius:50%;background:#d82348;animation:ic-attention-pulse 1.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.ic8-desk-job .ic9-notice::before{animation:none!important}}
+.motion-off .ic8-desk-job .ic9-notice::before{animation:none!important}

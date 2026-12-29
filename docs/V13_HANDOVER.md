@@ -1,0 +1,26 @@
+# V13 — Recruitment and Website Studio handover
+
+## Fresh installation
+Keep V12 and its local database intact. Extract the archive as a separate V13 directory. Install Node 24, then run npm ci, npm run setup, npm run admin:create, npm run dev. See START-HERE.txt. Fresh setup is intentionally empty of real job records, faculty, passwords and private uploads.
+
+## Upgrading an existing installation
+Stop the old application and back up its database, private documents and environment settings. V13 does not introduce a new database schema; use a staged copy of your existing database, preserve the storage configuration and authentication secrets and run the documented migrations/checks against that copy before production. Never overwrite active data with an empty development database. Existing custom CMS text and non-default logo choices are preserved by hydration. The former default metallic-logo path upgrades to the new IC shield; select the legacy asset in Studio if preferred. Local credentials/database are not shipped.
+
+## Recruitment data
+Admin → Job vacancy management → Add vacancy. Choose category, subject, city, experience, salary if applicable, joining (immediate, within one week, within ten days, etc.) and any expiry. Save as Draft for internal preparation; set Published for public display. The open /jobs page and homepage hiring box use the same published, unexpired records. Faculty → Live vacancies is also the same catalogue; users can browse before completing a profile. Applications still require a faculty account and applicable consent/profile checks. Edit a vacancy, close it or let its date expire to update public visibility. Publishing does not require publishing the CMS draft.
+
+The hero feed shows a scrollable list of the latest selected jobs, public browse link, active count and manual refresh; a visible browser checks revision metadata periodically, default 20 seconds. Studio → Homepage → Live controls 10–60 second homepage polling, urgent-only ticker and autoplay; other job pages and faculty use 20 seconds. The jobs API returns only revision and total, not private data. After a failed network check it retries; the UI retains its most recent results. This is polling, not instantaneous push.
+
+Admin job details → Duplicate as draft creates an editable private copy. Hiring enquiry details → Create vacancy draft creates a confidential draft using selected job fields, not personal contacts or private free-text notes; it does not publish automatically. One draft per inquiry is used. Review salary, employer identity, requirements and expiry before publishing. Use Applications, Smart Matching, Candidate Sharing, Interviews, Offers and Placements for the remaining workflow. Sharing requires explicit candidate consent. Matching is rule-based, with human review.
+
+## Unified Website Studio
+/admin/studio: six launcher areas, tab search, selected section deep links. Website Studio edits structured CMS content (not arbitrary website code). Scroll to private visual preview, use Desktop or Mobile toggle, and click the Edit controls on the homepage sections to jump to the appropriate editor. Save changes as a draft, then refresh the preview. Publish explicitly after review. Separate public pages can be edited in Page Content and opened through the published-page link; visual on-page Edit anchors are specific to the homepage. All preview content is protected by admin authorization and embeds only from the same origin. History can restore earlier CMS snapshots.
+
+## Control Centre Guide
+/admin/guide is a searchable, categorized map of the data and editor routes: Website, Recruitment, Catalogue and Operations. Search terms like logo, Live Hiring, phone, WhatsApp, teaching jobs, demo, hiring enquiry, matching or backup. Each entry names the source and opens the appropriate editor, and opens the public page where applicable. CMS text/appearance is separate from recruitment records. Sensitive resume, video and employer data are not public media. Guide links provide navigation; permissions and field validation still apply.
+
+## Brand and themes
+An original modernized shield was generated from the supplied older IC mark. New public install icons are based on it. The old metallic shield remains a selectable built-in asset. Both light and dark palettes remain editable separately; visitors may select their preferred theme, unless disabled by admin. Keep the accessible contrast feedback in mind. Existing imagery and approved coaching-logo assets are retained. Unknown Pulson, ATC, KAS and MOSA brand marks remain text references until authorized images are supplied. Directory entries are neutral career-exploration listings, not evidence of affiliation or actual vacancies. Use Media plus Homepage → Institutions to add, edit or remove them. Verify client-supplied Since 2010 and 15+ Jobs text separately from live counts.
+
+## Production acceptance
+See current TEST_RESULTS.md and existing runbooks. Confirm actual desktop/mobile browser interactions, both themes, scrolling/pausing, draft editing, forms, PWA installation on HTTPS, production storage/scanner, SMTP, real vacancy data and security/backup settings in staging. No production deployment or external service setup is performed by this archive.

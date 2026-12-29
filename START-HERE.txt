@@ -1,0 +1,8 @@
+INTEGRITY CONSULTANCY V14.1 — COMPLETE PROFESSIONAL EDITION
+
+1. Keep V13 and V14, including their backups. Extract this ZIP to E:\Project; the new folder is E:\Project\Integrity-Consultancy-V14.1. Do not replace the older directories.
+2. Stop the old localhost:3000 application (Ctrl+C in its own terminal). Do not terminate unknown programs.
+3. Double-click START-LOCAL.cmd (Node 24 required). It installs dependencies if missing, generates a private local .env.local and creates a NEW local SQLite demo only. Do not copy old .env.local or .private into V14.1.
+4. Open http://localhost:3000. In another CMD window run CREATE-LOCAL-ADMIN.cmd to create a demo admin, then visit http://localhost:3000/admin/login.
+5. Review all 22 CMS sections (testimonials appear when published), three carousel slides, light/dark navigation, jobs, enquiry, registration, resumes and master admin. RUN-ALL-CHECKS.cmd runs lint, types, tests and build. RESPONSIVE-REVIEW.cmd reviews localhost with installed Edge or Chrome.
+6. Read docs/runbooks/V14.1_RELEASE.md before staged deployment. Current V13/V14, live domain, databases, GitHub, Netlify and Vercel remain untouched. No production secrets, data or automatic deployment actions are in the ZIP.

@@ -1,0 +1,20 @@
+/* Admin remains a distinct, light operations workspace with independently scrolling navigation. */
+.dashboard-admin{--navy:#261b35;--blue:#574481;--orange:#b3274b;--line:#e0d8e7;--muted:#665d70;background:#f6f3f8;min-height:100dvh;align-items:start}
+.dashboard-admin .sidebar{background:#261b35;color:#ebe5f2;height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.dashboard-admin .sidebar nav{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#75618e transparent;padding-bottom:18px}
+.dashboard-admin .sidebar nav a.active{background:#4b3666;color:#fff;box-shadow:inset 3px 0 #d5b5f5}
+.dashboard-admin .sidebar nav a.active svg,.dashboard-admin .sidebar nav a svg{color:#d9c6f1}
+.dashboard-admin .sidebar-group-title{color:#cbb9e3}.dashboard-admin .portal-label{color:#d8c5eb}
+.dashboard-admin .sidebar-bottom{flex:none;border-top:1px solid #ffffff20}
+.dashboard-admin .dashboard-main{min-width:0;min-height:100dvh;background:#f6f3f8}
+.dashboard-admin .dashboard-content{min-height:calc(100dvh - 72px);background:#f6f3f8;padding:clamp(16px,2.7vw,36px)}
+.dashboard-admin .dashboard-top{border-color:var(--line);background:#fff}
+.dashboard-admin .stat-icon{background:#eee7fa;color:#574481}
+.dashboard-admin .stat-card{border-color:var(--line);background:#fff}
+.dashboard-admin .btn.orange{background:#b3274b;color:#fff}
+.dashboard-admin .studio-nav button.active{background:#eee7fa;color:#4c3678}
+.dashboard-admin .panel{border-color:var(--line);background:#fff}
+.dashboard-admin .table-scroll{max-width:100%;overflow:auto}
+.dashboard-admin .form-stack input,.dashboard-admin .form-stack textarea,.dashboard-admin .form-stack select{border-color:#d8cfdf}
+.dashboard-admin .sidebar-logo{flex:none}
+.dashboard-admin .status.good{color:#245d40;background:#e7f6ec}

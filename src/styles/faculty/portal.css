@@ -1,0 +1,15 @@
+/* Faculty-only portal styling. Shared tables and forms remain reusable. */
+.dashboard-faculty .profile-banner {
+  background: linear-gradient(115deg, #fff, #eef5fc);
+  border-color: #cadbed;
+}
+.dashboard-faculty .stat-card {
+  border-top: 3px solid #d7e6f5;
+}
+.dashboard-faculty .sidebar nav a.active {
+  background: #174b85;
+}
+.profile-steps{display:flex;gap:12px;list-style:none;margin:0 0 25px;padding:0;flex-wrap:wrap}
+.profile-steps li{display:flex;gap:6px;align-items:center;color:#7e8fa0;font-size:13px;font-weight:600}
+.profile-steps li span{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#edf1f6}
+.profile-steps li.current{color:#123c60}.profile-steps li.current span{background:#1c5479;color:white}

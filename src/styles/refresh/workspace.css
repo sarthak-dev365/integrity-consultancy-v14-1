@@ -1,0 +1,63 @@
+/* Consistent public-facing auth and all three private workspaces. */
+.dashboard{--navy:#291d37;--blue:#483668;--orange:#b5274a;--line:#e2dce8;--ink:#29243a;--muted:#655d71;background:#f5f4f8}
+.dashboard .dashboard-main{min-width:0}
+.dashboard .sidebar{background:#261c35;border-right:1px solid #3c2e4b}
+.dashboard .sidebar-logo{margin:15px 12px;border-radius:10px;overflow:hidden}
+.dashboard .sidebar nav a{min-height:42px;border-radius:8px;color:#e8e0ef}
+.dashboard .sidebar nav a.active{background:#4b365d;box-shadow:inset 3px 0 #eb7790}
+.dashboard .sidebar nav a:hover{background:#402f52}
+.dashboard .sidebar nav a svg{color:#c7b5d9}
+.dashboard .dashboard-top{background:white;min-height:66px;border-bottom:1px solid #e0dce6}
+.dashboard .dashboard-top-actions,.dashboard .dashboard-identity{min-width:0;gap:8px}
+.dashboard .dashboard-content{padding:clamp(17px,2.6vw,36px);min-width:0}
+.dashboard .dashboard-content :is(.panel,.metric,.stat-card,.workbench-card,.ic13-admin-command,.ic13-visual-panel,.ic13-guide-grid article){border-radius:13px;border-color:#e0dce6;min-width:0}
+.dashboard .dashboard-content .panel{padding:clamp(16px,2.1vw,27px);box-shadow:0 3px 15px #261c3507}
+.dashboard .dashboard-content h1{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.18;overflow-wrap:anywhere}
+.dashboard .dashboard-content h2{font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.3;overflow-wrap:anywhere}
+.dashboard .dashboard-content .btn{min-height:42px;border-radius:8px;white-space:normal}
+.dashboard .dashboard-content :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea){min-width:0;max-width:100%;min-height:42px;border-radius:8px}
+.dashboard .dashboard-content .table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+.dashboard .table-scroll table{min-width:600px}
+.dashboard .dashboard-content :is(.form-grid,.form-stack,.elite-stack,.resume-tools,.cards,.panel,.studio-layout,.studio-preview-frame){min-width:0;max-width:100%}
+.dashboard .dashboard-content :is(td,th,.elite-row,.portal-breadcrumb,.feedback,.resume-drop){overflow-wrap:anywhere}
+.dashboard .dashboard-content .resume-drop{border-radius:11px;background:#f9f6fb;border:1px dashed #bcb0cc;padding:18px}
+.dashboard .dashboard-content .button-row{flex-wrap:wrap}
+.admin-login-page .auth-shell{border-radius:15px}
+.admin-login-page .auth-card :is(input,button){border-radius:8px}
+@media(max-width:950px){
+ .dashboard .dashboard-top{padding:10px 13px;gap:8px;flex-wrap:wrap}
+ .dashboard .dashboard-content{padding:16px}
+ .dashboard .sidebar{height:100dvh;max-width:min(310px,88vw);overscroll-behavior:contain}
+ .dashboard .sidebar nav a{min-height:45px}
+ .dashboard .sidebar-toggle{min-width:44px;min-height:44px}
+ .dashboard .dashboard-content :is(.cards.three,.cards.four){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+ .dashboard .dashboard-top-actions{width:100%;max-width:100%;justify-content:flex-start;flex-wrap:wrap}
+ .dashboard .portal-user{display:none}
+ .dashboard .dashboard-top-actions .btn{min-height:38px;font-size:12px;max-width:100%}
+ .dashboard .dashboard-content{padding:12px}
+ .dashboard .dashboard-content .panel{padding:15px}
+ .dashboard .dashboard-content :is(.cards.three,.cards.four,.cards.two,.form-grid,.resume-tools){grid-template-columns:minmax(0,1fr)}
+ .dashboard .dashboard-content :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea){font-size:16px}
+ .dashboard .dashboard-content .button-row .btn{flex:1 1 auto}
+ .dashboard .dashboard-content .ic13-studio-launchers{grid-template-columns:1fr}
+ .dashboard .dashboard-content .elite-row{flex-wrap:wrap;gap:5px}
+ .dashboard .dashboard-content .ic13-admin-command{padding:17px}
+ .dashboard .dashboard-content .ic13-visual-toolbar{padding:10px}
+}
+.ic-refresh-close-sidebar{display:none}
+@media(max-width:950px){
+ .dashboard,.dashboard.sidebar-collapsed{display:block;grid-template-columns:1fr}
+ .dashboard .sidebar{position:fixed;top:0;bottom:0;left:0;width:min(310px,88vw);z-index:101;transform:translateX(-110%);visibility:hidden;transition:transform .25s,visibility .25s}
+ .dashboard.sidebar-open .sidebar{visibility:visible;transform:translateX(0)}
+ .dashboard.sidebar-open .sidebar-backdrop{position:fixed;display:block;inset:0;z-index:100;background:#17112288;border:0}
+ .dashboard .mobile-toggle{display:grid;place-items:center}
+ .dashboard .desktop-toggle{display:none}
+ .dashboard .sidebar-logo{justify-content:space-between;align-items:center}
+ .dashboard .ic-refresh-close-sidebar{display:grid;place-items:center;flex:none;color:white;width:40px;height:40px;border-radius:8px;border:1px solid #ffffff42}
+ .dashboard.sidebar-collapsed .sidebar .ic-brand-word,.dashboard.sidebar-collapsed .sidebar nav span,.dashboard.sidebar-collapsed .sidebar .portal-label,.dashboard.sidebar-collapsed .sidebar .sidebar-group-title,.dashboard.sidebar-collapsed .sidebar .portal-nav-search,.dashboard.sidebar-collapsed .sidebar .sidebar-bottom span{display:initial}
+ .dashboard.sidebar-collapsed .sidebar .portal-nav-search,.dashboard.sidebar-collapsed .sidebar .sidebar-group-title{display:flex}
+ .dashboard.sidebar-collapsed .sidebar nav a{justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.dashboard .sidebar{transition:none}}

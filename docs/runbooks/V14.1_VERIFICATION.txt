@@ -1,0 +1,22 @@
+INTEGRITY CONSULTANCY V14.1 — LOCAL RELEASE VERIFICATION
+Reviewed official live V13 homepage (read-only) and compared complete V13/V14.1 static site configuration.
+The only static configuration differences from V13: modern theme colors, new full section sequence, 45-second live polling, approved three-institution default directory, and nonconfigured generic social links disabled.
+All 22 CMS sections enabled; 21 rendered on a clean disposable database (success stories require real published feedback).
+Original content, three campaign slides, hero consultation desk, live hiring count and refresh, categories, locations, services, steps, guidance, demo, partnerships, insights, FAQ, community, footer, and all role workflows retained.
+
+npm ci: PASS
+npm run lint: PASS
+npm run typecheck: PASS
+npm test: 76 passed, 0 failed
+npm run setup: PASS (disposable SQLite; no production credentials)
+npm run build: PASS
+Local full integration smoke suite: PASS (all 11 logged feature groups, including DB health, public routes, CMS, job publication, faculty/profile/resume, admin role isolation, employers, matching, exports, candidate sharing, demo and consultation)
+Browser QA (Chromium, local production build): 31 page/viewport checks passed; no horizontal overflow or browser page errors detected.
+- Homepage widths: 320, 360, 390, 430, 768, 1024, 1100, 1280, 1440.
+- Mobile + desktop: jobs, about, contact, register, hire faculty, consultation, categories, career services, demo lectures, admin login, FAQ.
+- All visible default main images decoded on mobile and desktop; original three carousel messages navigated; FAQ expanded.
+- Native mobile menu: light contrast 15.53:1; dark contrast 12.19:1; submenu controls and Escape close passed.
+- Footer exactly one direct WhatsApp contact link; no duplicate before legal links.
+- Visually reviewed captured mobile and desktop homepage including images, and both theme menu screenshots.
+
+No hosted/production database, B2, SMTP, scanner, DNS, billing, GitHub, Netlify or Vercel changes made. Live hosted deployment and actual candidate data are NOT part of this local verification. The long complete homepage is intentional; optional CMS visibility remains configurable.

@@ -1,0 +1,75 @@
+/* home / cta */
+
+.cta-section {
+  padding: 0 0 75px;
+}
+
+.cta-band {
+  background: var(--navy);
+  border-radius: 16px;
+  padding: 38px 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 38px;
+}
+
+.cta-band h2 {
+  color: white;
+}
+
+.cta-band p {
+  color: #c4d1e0;
+  margin-bottom: 0;
+  max-width: 630px;
+}
+
+@media (max-width: 850px) {
+  .cta-band {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 28px;
+  }
+}
+
+@media (max-width: 520px) {
+  .cta-section {
+    padding-bottom: 42px;
+  }
+
+  .cta-band .btn {
+    width: 100%;
+    white-space: normal;
+  }
+}
+
+.cta-section {
+  padding-top: 65px;
+}
+.cta-band {
+  background: radial-gradient(ellipse at 95% 10%, #235180, transparent 62%), var(--navy-deep);
+  padding: clamp(27px, 4vw, 51px);
+  border-radius: 19px;
+}
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  flex: none;
+}
+@media (max-width: 1050px) {
+  .cta-actions {
+    flex-direction: column;
+  }
+}
+@media (max-width: 700px) {
+  .cta-actions {
+    width: 100%;
+  }
+  .cta-band {
+    align-items: flex-start;
+  }
+  .cta-section {
+    padding-top: 38px;
+  }
+}

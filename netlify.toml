@@ -1,0 +1,14 @@
+[build]
+  command = "node scripts/netlify-build-check.mjs && npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Avoid using Free Plan credits for every pull request. Also disable Deploy Previews
+# and branch deploys in the dashboard; secrets must be scoped to Production only.
+[context.deploy-preview]
+  ignore = "exit 0"
+
+[context.branch-deploy]
+  ignore = "exit 0"

@@ -1,0 +1,15 @@
+/* Central design tokens. Edit this file to change the brand palette. */
+:root {
+  --navy: #08254d;
+  --navy-deep: #071a36;
+  --blue: #174b85;
+  --orange: #ff881e;
+  --orange-dark: #ab4c00;
+  --soft: #f3f6fa;
+  --ink: #172b42;
+  --muted: #54677b;
+  --line: #dce4ee;
+  --white: #fff;
+  --radius: 14px;
+  --shadow: 0 14px 40px rgba(8, 37, 77, 0.08);
+}

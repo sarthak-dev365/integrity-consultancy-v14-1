@@ -1,0 +1,123 @@
+/* V8 editorial home: a real recruitment desk instead of a large stock photo. */
+.ic8-hero{padding:clamp(35px,5vw,74px) 0 32px;background:var(--ic8-hero-bg);position:relative;color:var(--ic8-head);overflow:hidden;border-bottom:1px solid var(--ic8-line)}
+.ic8-hero:before{position:absolute;content:'';width:600px;height:600px;left:-180px;top:-240px;border:1px solid #ffffff10;border-radius:50%;box-shadow:0 0 0 65px #ffffff04,0 0 0 140px #ffffff03;pointer-events:none}
+.ic8-hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(330px,.82fr);gap:clamp(28px,5.5vw,78px);align-items:center}
+.ic8-hero-copy{min-width:0;padding:16px 0 12px}
+.ic8-kicker{display:flex;align-items:center;gap:12px;letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:700;color:var(--orange);margin:0 0 20px}
+.ic8-kicker:before{content:'';height:1px;width:29px;background:var(--orange)}
+.ic8-hero h1{font:400 clamp(3.25rem,5.6vw,5.4rem)/1.025 Georgia,'Times New Roman',serif;letter-spacing:-.052em;color:var(--ic8-head);max-width:760px;overflow-wrap:anywhere}
+.ic8-hero h1 em{font-weight:400;color:var(--orange)}
+.ic8-lead{font-size:clamp(1rem,1.3vw,1.18rem);line-height:1.75;color:var(--ic8-soft);max-width:580px;margin:22px 0 26px}
+.ic8-hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.public-shell .ic8-primary{background:var(--orange);border:1px solid var(--orange);color:#172c33;box-shadow:none}
+.public-shell .ic8-secondary{background:transparent;color:var(--ic8-head);border:1px solid #ffffff52;box-shadow:none}
+.ic8-confidential{display:flex;align-items:center;gap:9px;color:var(--ic8-soft);font-size:13px;margin-top:24px}.ic8-confidential svg{color:var(--orange);flex:none}
+.ic8-campaign-controls{display:flex;align-items:center;gap:8px;color:var(--ic8-soft);font-size:12px;margin-top:20px}
+.ic8-campaign-controls button{display:grid;place-items:center;min-width:34px;min-height:34px;border:1px solid #ffffff36;color:var(--ic8-head);background:transparent;border-radius:3px}
+.ic8-campaign-controls button:hover{background:#ffffff14}
+.ic8-campaign-controls span{padding-inline:4px;font-variant-numeric:tabular-nums}
+.ic8-recruitment-desk{background:var(--ic8-work);color:var(--ic8-work-text);border-radius:6px;overflow:hidden;box-shadow:0 20px 60px #08121832;border-top:4px solid var(--orange);min-width:0}
+.ic8-desk-intro{display:flex;align-items:flex-start;gap:13px;padding:24px 24px 4px}
+.ic8-desk-icon{width:46px;height:46px;display:grid;place-items:center;background:#e5ede7;color:#40756e;flex:none;border-radius:4px}
+.ic8-desk-intro h2{font:400 clamp(1.3rem,2vw,1.65rem)/1.2 Georgia,serif;letter-spacing:-.015em;color:var(--ic8-work-text);margin:0}
+.ic8-desk-intro p{font-size:13px;color:var(--ic8-work-muted);margin:7px 0 0;line-height:1.5}
+.ic8-desk-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:15px 24px 23px}
+.public-shell .ic8-desk-primary{background:var(--navy);color:#fff;min-height:39px;padding:10px 13px;border-radius:3px;font-size:13px}
+.ic8-desk-actions>a:not(.btn){display:flex;align-items:center;gap:4px;font-size:13px;font-weight:650;color:var(--blue)}
+.ic8-desk-jobs{border-top:1px solid #d2dcd5;background:#f3f6f1;padding:16px 24px 20px}
+.ic8-desk-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.ic8-desk-top h3{font:700 12px Arial,sans-serif;letter-spacing:.04em;color:#375d58;display:flex;align-items:center;gap:7px}
+.ic8-desk-top>a{font-size:12px;color:#315c58;font-weight:650;display:flex;gap:4px;align-items:center}
+.ic8-live-list{max-height:230px;overflow-y:auto;scrollbar-color:#92a59a #e7ece6;scrollbar-width:thin;overscroll-behavior:contain}
+.ic8-desk-job{display:grid;gap:3px;padding:12px 0 13px;border-top:1px solid #dbe1db;font-size:12px;color:#354b49;line-height:1.45}
+.ic8-desk-job>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ic8-desk-job strong{font-size:14px;color:#253d3b}
+.ic8-desk-job:hover strong{text-decoration:underline;color:#40756e}
+.ic8-job-urgent{background:#f9ded7;color:#884837;padding:2px 6px;border-radius:3px;font-size:10px;font-weight:700}
+.ic8-desk-job small{font-size:11px;color:#566966}
+.ic8-desk-empty{display:flex;align-items:center;gap:10px;min-height:94px;color:#40756e}
+.ic8-desk-empty svg{flex:none}
+.ic8-desk-empty p{font-size:13px;line-height:1.55;color:#4d6260;margin:0}
+.ic8-search-wrap{margin-top:30px;position:relative}
+.ic8-search{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:18px;border-top:1px solid #ffffff27;padding:22px 0 0}
+.ic8-search label{min-width:0;display:flex;align-items:center;gap:12px;color:var(--orange)}
+.ic8-search label>span{width:100%;color:var(--ic8-soft);font-weight:650;font-size:12px}
+.ic8-search input{display:block;width:100%;min-height:42px;padding:7px 0;border:0;border-bottom:1px solid #ffffff38;background:transparent;color:var(--ic8-head);font-size:15px;border-radius:0}
+.ic8-search input::placeholder{color:#b6c5bf}
+.ic8-search .btn{min-height:47px}
+/* Continuous editorial body, restrained contrast bands and borders. */
+.public-shell .home-block:not(.block-hero){background:var(--ic8-night);color:var(--ic8-head)}
+.public-shell .home-block{--muted:var(--ic8-soft)}
+.public-shell .home-block .studio-heading h2,.public-shell .home-block h2,.public-shell .home-block h3{color:var(--ic8-head)}
+.public-shell .home-block .studio-heading h2{font:400 clamp(2rem,3.6vw,3.15rem)/1.12 Georgia,serif;letter-spacing:-.035em}
+.public-shell .home-block .studio-heading p:not(.eyebrow),.public-shell .home-block p{color:var(--ic8-soft)}
+.public-shell .home-block .eyebrow{color:var(--orange);letter-spacing:.13em}
+.public-shell .home-block .ic8-desk-intro h2,.public-shell .home-block .ic8-desk-top h3{color:var(--ic8-work-text)}
+.public-shell .home-block .ic8-desk-intro p,.public-shell .home-block .ic8-desk-empty p{color:var(--ic8-work-muted)}
+.public-shell .home-block .btn.outline,.public-shell .home-block .btn.navy{color:var(--ic8-head);border-color:#ffffff45;background:transparent}
+.public-shell .home-block .btn.outline:hover,.public-shell .home-block .btn.navy:hover{background:#ffffff0e}
+.public-shell .home-block .btn.orange{background:var(--orange);color:#192c32}
+.public-shell .home-block .section{padding-block:clamp(42px,5vw,72px)}
+.public-shell .home-block .editorial-audiences{padding-block:36px}
+.public-shell .home-block .audience-editorial,.public-shell .home-block .service-tile,.public-shell .home-block .editorial-category,.public-shell .home-block .job-card,.public-shell .home-block .example-role{background:var(--ic8-raised);border:1px solid var(--ic8-line);border-radius:4px;box-shadow:none;color:var(--ic8-head)}
+.public-shell .home-block .service-tile>svg:first-child,.public-shell .home-block .category-disk,.public-shell .home-block .role-icon{background:#ffffff0c;color:var(--orange)}
+.public-shell .home-block .audience-editorial.ic8-audience-text{display:block;min-height:0;border-top:2px solid var(--orange)}
+.public-shell .home-block .ic8-audience-text .audience-body{padding:27px 32px}
+.public-shell .home-block .ic8-audience-text .audience-body ul{display:grid;gap:6px;color:var(--ic8-soft);padding-inline-start:20px}
+.public-shell .home-block .audience-body h3{font:400 1.8rem Georgia,serif;margin-bottom:10px}
+.public-shell .home-block .v7-service-list .service-tile{background:transparent;border:0;border-bottom:1px solid var(--ic8-line);padding-block:19px;color:var(--ic8-head)}
+.public-shell .home-block .v7-service-list{border-top:1px solid var(--ic8-line)}
+.public-shell .home-block .v7-service-list .service-tile h3{font:400 1.5rem Georgia,serif;color:var(--ic8-head)}
+.public-shell .home-block .v7-service-list .service-tile:hover{background:#ffffff0b}
+.public-shell .home-block .editorial-categories,.public-shell .home-block .editorial-story,.public-shell .home-block .enterprise-insights,.public-shell .home-block .v7-dark{background:var(--ic8-raised);color:var(--ic8-head)}
+.public-shell .home-block .ic8-story-text{grid-template-columns:1fr;max-width:810px;margin-inline:auto;text-align:center}
+.public-shell .home-block .ic8-story-text .studio-heading p{margin-inline:auto}
+.public-shell .home-block .ic8-outcome-commitments{display:grid;gap:14px}
+.ic8-outcome-commitments span{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--ic8-line);color:var(--ic8-soft)}
+.ic8-outcome-commitments svg{color:var(--orange);flex:none}
+.public-shell .home-block .location-grid a,.public-shell .home-block .subject-cloud a{background:var(--ic8-raised);border:1px solid var(--ic8-line);color:var(--ic8-head)}
+.public-shell .home-block .location-grid a svg,.public-shell .home-block .editorial-trust svg,.public-shell .home-block .text-link,.public-shell .home-block .category-arrow{color:var(--orange)}
+.public-shell .home-block .editorial-trust span{color:var(--ic8-soft)}
+.public-shell .home-block .editorial-steps article{border-top-color:var(--orange);background:none}
+.public-shell .home-block .editorial-steps .step-no{color:var(--orange)}
+.public-shell .home-block .enterprise-faq details{background:var(--ic8-raised);border:1px solid var(--ic8-line);color:var(--ic8-head)}
+.public-shell .home-block .enterprise-faq summary{color:var(--ic8-head)}
+.public-shell .home-block .v7-live{background:color-mix(in srgb,var(--navy) 86%,black)}
+.public-shell .home-block .editorial-cta{background:var(--paper);color:var(--ink);padding:32px 36px;margin-inline:auto;width:100%;max-width:none;border-radius:0}
+.public-shell .home-block .editorial-cta h2,.public-shell .home-block .editorial-cta p{color:var(--ink)}
+.public-shell .home-block .editorial-cta .btn.hero-outline{color:var(--navy);border-color:var(--navy)}
+.public-shell .home-block .enterprise-inline,.public-shell .home-block .home-empty-note,.public-shell .home-block .vacancy-feature{background:var(--ic8-raised);border-color:var(--ic8-line);color:var(--ic8-head)}
+.public-shell .home-block .demo-section-note{color:#edc088;background:#ffffff0a;border-color:var(--ic8-line)}
+.public-shell .home-block .example-role-tag,.public-shell .home-block .example-role-meta span{background:#ffffff10;color:var(--ic8-soft);border-color:var(--ic8-line)}
+.public-shell .home-block .job-benefits,.public-shell .home-block .job-card span,.public-shell .home-block .job-card .job-meta{color:var(--ic8-soft)}
+.public-shell .home-block .vacancy-symbol,.public-shell .home-block .empty-icon{background:#ffffff14;color:var(--orange)}
+/* User-selected lighter editorial appearance. Public interior forms remain readable in both modes. */
+.public-shell[data-display-mode=light]{--ic8-night:var(--paper);--ic8-raised:#fffdf8;--ic8-head:var(--ink);--ic8-soft:#536663;--ic8-line:#d5dfd6;--ic8-hero-bg:#e6eee7;--orange:#ad7840}
+.public-shell[data-display-mode=light] .public-header,.public-shell[data-display-mode=light] .prestige-footer{--ic8-night:var(--navy);--ic8-head:#f8f5ec;--ic8-soft:#c5d0cb;--ic8-line:#ffffff25;--orange:#e2be87}
+.public-shell[data-display-mode=light] .ic8-hero h1 em{color:var(--blue)}
+.public-shell[data-display-mode=light] .ic8-kicker,.public-shell[data-display-mode=light] .home-block .eyebrow{color:#6d5539}
+.public-shell[data-display-mode=light] .ic8-secondary,.public-shell[data-display-mode=light] .home-block .btn.outline,.public-shell[data-display-mode=light] .home-block .btn.navy{border-color:#85978d;color:var(--ink)}
+.public-shell[data-display-mode=light] .ic8-search input{border-color:#a4b6ab;color:var(--ink)}
+.public-shell[data-display-mode=light] .ic8-search input::placeholder{color:#576861}
+.public-shell[data-display-mode=light] .ic8-campaign-controls button{border-color:#a4b6ab;color:var(--ink)}
+.public-shell[data-display-mode=light] .home-block .v7-dark .studio-heading p,.public-shell[data-display-mode=light] .home-block .v7-intelligence-cards p{color:var(--ic8-soft)}
+.public-shell[data-display-mode=light] .home-block .v7-intelligence-cards a{background:var(--ic8-raised);border:1px solid var(--ic8-line)}
+.public-shell[data-display-mode=light] .home-block .v7-service-list .service-tile{color:var(--ink)}
+.public-shell[data-display-mode=light] .home-block .v7-service-list .service-tile p,.public-shell[data-display-mode=light] .home-block .v7-intelligence-cards h3{color:var(--ink)}
+.public-shell[data-display-mode=light] .home-block .v7-live{--ic8-soft:#d6ded9;background:var(--navy);color:#f6f4ec}
+.public-shell[data-display-mode=light] .home-block .v7-live p{color:var(--ic8-soft)}
+.public-shell[data-display-mode=light] .home-block .demo-section-note{color:#715027;background:#f4e5ce}
+@media(max-width:900px){.ic8-hero-grid{grid-template-columns:1fr;gap:28px}.ic8-hero-copy{padding-top:0}.ic8-hero h1{font-size:clamp(3.15rem,7.5vw,4.6rem)}.ic8-recruitment-desk{max-width:100%}.ic8-live-list{max-height:200px}}
+@media(max-width:620px){.ic8-hero h1{font-size:clamp(2.6rem,10vw,3.85rem)}.ic8-lead{margin:17px 0 23px}.ic8-search{grid-template-columns:1fr;gap:13px}.ic8-search-wrap{margin-top:22px}.ic8-search label>span{font-size:12px}.ic8-desk-intro{padding:19px 17px 4px}.ic8-desk-jobs{padding:13px 17px 17px}.ic8-desk-actions{padding:12px 17px 20px}.ic8-desk-top{flex-wrap:wrap}.public-shell .home-block .ic8-audience-text .audience-body{padding:23px}.public-shell .home-block .editorial-cta{padding:28px 18px}.ic8-hero-actions .btn{white-space:normal;text-align:center}.ic8-hero-actions{align-items:stretch}}
+/* Keep optional image-banner layout legible independently of the dark editorial body. */
+.public-shell .home-block .enterprise-hero .enterprise-lead,.public-shell .home-block .enterprise-hero .enterprise-note{color:var(--ink)}
+.public-shell .home-block .enterprise-hero .enterprise-copy .eyebrow{color:var(--blue)}
+.public-shell .home-block .enterprise-hero .enterprise-copy .btn.outline{color:var(--navy);border-color:#8b9298}
+.public-shell .home-block .job-card .pill{color:#315c58;background:#e4eee8}
+.public-shell .home-block .job-card .pill.urgent{color:#884837;background:#f9ded7}
+.public-shell .home-block .job-card .salary{color:var(--orange)}
+.public-shell .home-block .job-card .jobicon{background:#ffffff17;color:var(--orange)}
+.public-shell .home-block .v7-intelligence-cards a{background:color-mix(in srgb,var(--ic8-raised) 94%,white);border-color:var(--ic8-line)}
+.public-shell .home-block .v7-intelligence-cards h3{color:var(--ic8-head)}
+.public-shell .home-block .v7-intelligence-cards p{color:var(--ic8-soft)}
+.public-shell .home-block .enterprise-community-photo img{object-fit:cover}

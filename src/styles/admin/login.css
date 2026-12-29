@@ -1,0 +1,24 @@
+/* Direct URL administrator sign-in page. */
+.admin-login-page {
+  min-height: 100dvh;
+  display: grid;
+  align-items: center;
+  padding: 40px 24px;
+  background: radial-gradient(ellipse at 10% 8%, #dce9f7, #f6f8fc 70%);
+}
+.admin-logo {
+  width: min(245px, 100%);
+  padding: 9px 13px;
+  background: white;
+  border-radius: 9px;
+}
+.admin-logo img {
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 850px) {
+  .admin-login-aside .admin-logo {
+    display: block;
+    max-width: 220px;
+  }
+}

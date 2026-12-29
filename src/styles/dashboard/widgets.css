@@ -1,0 +1,46 @@
+/* dashboard / widgets */
+
+.stats {
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+}
+
+.stat-card span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stat-card strong {
+  color: var(--navy);
+  font-size: 29px;
+  line-height: 1.2;
+}
+
+.stat-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 9px;
+  background: #edf3f9;
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+}
+
+.profile-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.dash-subheading {
+  font-size: 1.3rem;
+  margin: 22px 0 14px;
+}

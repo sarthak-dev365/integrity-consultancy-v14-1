@@ -1,0 +1,61 @@
+/* V5.1 — uniform staff, faculty and employer workspace */
+.dashboard{--navy:#09243d;--blue:#1c5479;--orange:#f58b40;--ink:#1c3046;--line:#dce5ee;--muted:#526b82;--shadow:0 6px 18px #102b4608;background:#f4f7fb;font-family:Arial,Helvetica,sans-serif}
+.dashboard .sidebar{background:linear-gradient(180deg,#0a233c,#0b2944);scrollbar-width:thin;scrollbar-color:#496a86 transparent}
+.dashboard .sidebar-logo{padding:5px 0;margin:15px 13px 8px;border-radius:10px}
+.dashboard .portal-label{padding:12px 18px 8px;color:#c1d5e8;font-weight:750;letter-spacing:.065em}
+.dashboard .sidebar-group-title{font-size:10px;letter-spacing:.08em;color:#a3bdd3}
+.dashboard .sidebar nav a{min-height:41px;font-size:13px;font-weight:550;gap:12px;border-radius:8px}
+.dashboard .sidebar nav a svg{width:18px;height:18px;stroke-width:1.8}
+.dashboard .sidebar nav a.active{background:#214e73;color:white;box-shadow:inset 3px 0 var(--orange)}
+.dashboard .sidebar nav a.active svg{color:#ffbe8e}
+.dashboard .dashboard-top{padding:13px clamp(16px,2.4vw,30px);min-height:74px;background:#fffffffa;backdrop-filter:blur(12px)}
+.portal-breadcrumb strong{font-size:16px;line-height:1.35}
+.portal-breadcrumb span{font-size:11px;letter-spacing:.03em}
+.portal-user{display:flex;gap:9px;align-items:center;max-width:180px;min-width:0;color:var(--navy);font-size:13px;font-weight:650}
+.portal-avatar{height:36px;width:36px;display:grid;place-items:center;background:#e6eef7;color:#245476;border:1px solid #d6e2ee;border-radius:50%;flex:none;font-size:12px;font-weight:800}
+.portal-user-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dashboard .dashboard-content{padding:clamp(17px,2.7vw,36px);max-width:1580px}
+.dashboard .dash-heading{margin-bottom:22px;align-items:flex-start}
+.dashboard .dash-heading h1{font-size:clamp(1.65rem,2.75vw,2.45rem);font-weight:750;letter-spacing:-.035em;line-height:1.17}
+.dashboard .dash-heading p{color:var(--muted);font-size:14px}
+.dashboard .panel,.dashboard .stat-card{border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.dashboard .panel:not(.table-scroll){padding:clamp(16px,2.4vw,26px)}
+.dashboard .panel h2{font-size:1.35rem;line-height:1.2;letter-spacing:-.025em;margin-bottom:15px}
+.dashboard .stat-card{padding:20px;gap:9px}
+.dashboard .stat-icon{width:44px;height:44px;background:#e7eff7;border-radius:11px;color:var(--blue)}
+.dashboard .stat-card span{font-size:13px}
+.dashboard .stat-card strong{font-size:32px}
+.dashboard .table-scroll{max-width:100%;border-radius:12px;overflow:auto}
+.dashboard table{font-size:13px}
+.dashboard th{color:#435c73;background:#eef3f8;font-size:12px;text-transform:uppercase;letter-spacing:.035em}
+.dashboard th,.dashboard td{padding:14px 17px;border-color:#e5ebf2}
+.dashboard tbody tr:hover{background:#f7fafe}
+.dashboard tbody tr:last-child td{border-bottom:0}
+.dashboard .status{border-radius:20px;padding:4px 10px}
+.dashboard .admin-toolbar{background:white;padding:14px;border:1px solid var(--line);border-radius:12px;margin-bottom:17px;box-shadow:var(--shadow)}
+.dashboard .table-search{flex:1;gap:8px}
+.dashboard .table-search>div{border-radius:8px;border-color:#d3dfeb}
+.dashboard .table-search input,.dashboard .table-search select{min-height:39px;border-radius:8px}
+.dashboard .icon-btn{border-radius:8px;width:36px;height:36px}
+.dashboard .btn{border-radius:8px;font-weight:700}
+.dashboard .form-stack input,.dashboard .form-stack textarea,.dashboard .form-stack select,.dashboard .studio-field input:not([type=color]):not([type=range]),.dashboard .studio-field textarea,.dashboard .studio-field select{border-radius:8px;background:#f8fafc;border:1px solid #d2dfea}
+.dashboard .form-stack label,.dashboard .studio-field{font-size:13px;font-weight:650}
+.dashboard .studio-command{border:1px solid var(--line);background:#fff;border-radius:12px;padding:clamp(15px,2.2vw,24px);box-shadow:var(--shadow)}
+.dashboard .studio-command h1{font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.035em}
+.dashboard .studio-revision,.dashboard .studio-nav,.dashboard .studio-editor{border-color:var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.dashboard .studio-nav{padding:9px}
+.dashboard .studio-nav button{padding:11px;font-size:13px}
+.dashboard .studio-nav button.active{background:#e6eff8;color:var(--blue)}
+.dashboard .studio-toggle{border:1px solid #e0e8f0;background:#f5f8fc;border-radius:8px}
+.dashboard .studio-list-item{border-color:#dce6ef;border-radius:10px}
+.dashboard .studio-field-grid{gap:14px}
+.dashboard :is(a,button,input,select,textarea):focus-visible,.public-shell :is(a,button,input,select,textarea):focus-visible{outline:3px solid #63a4e0;outline-offset:3px}
+@media(max-width:1150px){.portal-user-name{display:none}.dashboard .dashboard-top-actions{gap:8px}.dashboard .cards.four{gap:12px}}
+@media(max-width:750px){.dashboard .dashboard-top{padding:10px 13px;min-height:64px}.dashboard .dashboard-content{padding:15px}.dashboard .dashboard-top-actions{flex-wrap:wrap;justify-content:flex-end}.portal-user{display:none}.dashboard .dashboard-top-actions .btn{font-size:11px;min-height:32px;padding:6px 9px}.portal-breadcrumb strong{font-size:13px}.dashboard .cards.four{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard .stat-card{padding:15px}.dashboard .stat-card strong{font-size:26px}.dashboard .admin-toolbar{padding:11px}.dashboard .table-search>div{max-width:100%}.dashboard .table-search input{min-width:0;max-width:100%}.dashboard .dash-heading{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.dashboard,.dashboard *{scroll-behavior:auto;transition:none!important}}
+.dashboard .studio-contact-group{border:1px solid #d9e5ef;border-radius:11px;padding:19px;margin:16px 0;background:#fff}
+.dashboard .studio-contact-group h3{display:flex;align-items:center;gap:9px;font-size:1.12rem;margin-bottom:7px}
+.dashboard .studio-contact-group h3 svg{color:var(--blue)}
+.dashboard .studio-contact-group>p{font-size:13px;margin:0 0 18px}
+.dashboard .demo-contact-group{background:#f9f6ef;border-color:#e5d6b9}
+.dashboard .demo-contact-group h3 svg{color:#926327}

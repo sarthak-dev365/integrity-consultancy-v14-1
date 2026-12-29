@@ -1,0 +1,47 @@
+/* Shared professional workspace; all existing authorization, page routes and actions stay intact. */
+.dashboard.v14-workspace{--navy:#17243b;--blue:#25394e;--orange:#a91f46;--line:#dfe3e9;--ink:#273449;--muted:#536277;--soft:#f2f5f8;background:#f4f6f9;font-size:15px}
+.dashboard.v14-workspace .sidebar{background:#17243b;border-color:#314157}
+.dashboard.v14-workspace .sidebar-logo{margin:15px 12px;background:#fff;border-radius:9px}
+.dashboard.v14-workspace .sidebar nav a{font-size:14px;min-height:43px;color:#edf1f5;line-height:1.35}
+.dashboard.v14-workspace .sidebar nav a.active{background:#32465d;box-shadow:inset 3px 0 #ee8eab}
+.dashboard.v14-workspace .sidebar nav a:hover{background:#293d56}
+.dashboard.v14-workspace .sidebar nav a svg{color:#c4d0df}
+.dashboard.v14-workspace .portal-label,.dashboard.v14-workspace .sidebar-group-title{color:#b9c9dc}
+.dashboard.v14-workspace .dashboard-top{min-height:70px;background:white}
+.dashboard.v14-workspace .dashboard-content{padding:clamp(20px,3vw,42px)}
+.dashboard.v14-workspace .dashboard-content h1{font-size:clamp(25px,3vw,35px);font-weight:730;letter-spacing:-.03em}
+.dashboard.v14-workspace .dashboard-content .panel{border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 14px #17243b08}
+.dashboard.v14-workspace .stat-card{padding:20px;border-radius:10px;background:white;border:1px solid var(--line)}
+.dashboard.v14-workspace .stat-card strong{font-size:clamp(23px,2.7vw,35px);line-height:1.2}
+.dashboard.v14-workspace .stat-card span{font-size:14px}
+.dashboard.v14-workspace .dashboard-content :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea){font-size:15px;border-color:#cbd3dd}
+.dashboard.v14-workspace .dashboard-content .btn.orange{background:#a91f46;color:white;border-color:#a91f46}
+.dashboard.v14-workspace .dashboard-content :is(.table-scroll,.panel){scroll-margin-top:80px}
+.dashboard.v14-workspace .dashboard-content table{font-size:14px}
+.dashboard.v14-workspace .dashboard-content th{font-size:12px;color:#475569;background:#f2f5f8}
+.dashboard.v14-workspace .dashboard-content td{padding-block:14px}
+.dashboard.v14-workspace .ic-scan-panel{background:white;border-color:#dfe3e9}
+.dashboard.v14-workspace .ic-scan-panel p{font-size:14px}
+@media(max-width:950px){.dashboard.v14-workspace .dashboard-content{padding:20px 15px}.dashboard.v14-workspace .sidebar nav a{min-height:46px}.dashboard.v14-workspace .sidebar-top-actions .btn{min-height:44px}}
+@media(max-width:620px){.dashboard.v14-workspace .dashboard-content{padding:16px 12px}.dashboard.v14-workspace .dashboard-content .panel{padding:16px}.dashboard.v14-workspace .dashboard-content :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea){font-size:16px}.dashboard.v14-workspace .dashboard-top-actions .btn{font-size:13px;min-height:42px}.dashboard.v14-workspace .dashboard-content .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dashboard.v14-workspace .stat-card{padding:13px}.dashboard.v14-workspace .stat-card span{font-size:12px}}
+/* Inner pages keep their existing components but use the V14 palette and more readable form controls. */
+.v14-corporate :is(.auth-card,.form-card,.job-card,.content-card){border-radius:12px}
+.v14-corporate :is(.auth-card,.form-card,.job-card) :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea){min-height:45px;font-size:16px}
+.v14-corporate :is(.auth-card,.form-card) .btn{min-height:45px}
+/* Fix legacy white-on-white portal logo, and fit the five real overview metrics. */
+.dashboard.v14-workspace .sidebar .sidebar-logo .ic-brand-word,
+.dashboard.v14-workspace .sidebar .sidebar-logo .ic-brand-word strong,
+.dashboard.v14-workspace .sidebar .sidebar-logo .ic-brand-word small{color:#17243b!important}
+.dashboard.v14-workspace .dashboard-main{background:#f4f6f9}
+.dashboard.v14-workspace .dashboard-content .ic13-admin-command{background:#17243b;color:white;border:0;padding:22px 24px}
+.dashboard.v14-workspace .dashboard-content .ic13-admin-command h2{color:white}
+.dashboard.v14-workspace .dashboard-content .ic13-admin-command p{color:#e1e7ee}
+.dashboard.v14-workspace .dashboard-content .stat-card::before{background:#a91f46}
+.dashboard.v14-workspace .dashboard-content .stat-icon{background:#eef2f6;color:#25394e}
+.dashboard.v14-workspace .dashboard-content .stats:has(> :nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}
+.dashboard.v14-workspace .dashboard-top-actions .btn.orange{background:#a91f46;color:white;border-color:#a91f46}
+.admin-login-page .admin-login-aside{background:#17243b}
+.admin-login-page .admin-login-aside h2{color:#fff}
+.admin-login-page .auth-card h1{color:#17243b}
+@media(max-width:1250px){.dashboard.v14-workspace .dashboard-content .stats:has(> :nth-child(5)){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.dashboard.v14-workspace .dashboard-content .stats:has(> :nth-child(5)){grid-template-columns:repeat(2,minmax(0,1fr))}}

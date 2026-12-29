@@ -1,0 +1,67 @@
+/* dashboard / widgets-more */
+
+.account-panel {
+  max-width: 650px;
+}
+
+.pipeline-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 30px;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+.bar {
+  height: 8px;
+  background: #e8edf4;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  background: var(--blue);
+  height: 100%;
+  border-radius: 5px;
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.quick-actions a {
+  padding: 18px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.report {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.loading-line {
+  height: 25px;
+  background: #e4edf4;
+  border-radius: 9px;
+  width: 65%;
+  margin-bottom: 14px;
+}
+
+.loading-line.short {
+  width: 40%;
+}

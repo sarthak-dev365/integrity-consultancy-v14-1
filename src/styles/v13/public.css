@@ -1,0 +1,56 @@
+/* V13: compact editorial rhythm, one public hiring board, and purposeful hierarchy. */
+.public-shell.v13-corporate[data-display-mode] .public-header .nav>.ic-brand{
+ gap:11px;align-items:center;min-width:0;
+}
+.public-shell.v13-corporate[data-display-mode] .public-header .nav>.ic-brand img{
+ width:58px;height:58px;object-fit:contain;object-position:center;border-radius:9px;
+ box-shadow:0 0 0 1px var(--ic12-stroke);
+}
+.public-shell.v13-corporate[data-display-mode] .public-header .nav>.ic-brand .ic-brand-word strong{
+ font-size:clamp(19px,1.8vw,27px);font-weight:700;letter-spacing:.035em;line-height:1.05;
+}
+.public-shell.v13-corporate[data-display-mode] .public-header .nav>.ic-brand .ic-brand-word small{
+ font-size:9px;font-weight:650;letter-spacing:.20em;margin-top:4px;
+}
+.public-shell.v13-corporate[data-display-mode] .ic8-hero-grid{align-items:start;gap:clamp(28px,4vw,70px)}
+.public-shell.v13-corporate[data-display-mode] .ic8-hero h1{font-size:clamp(2.65rem,4.1vw,4.9rem);line-height:1.06;letter-spacing:-.035em}
+.public-shell.v13-corporate[data-display-mode] .ic8-recruitment-desk{gap:12px}
+.public-shell.v13-corporate[data-display-mode] .ic8-desk-jobs{padding:16px 18px 12px;border-top:3px solid var(--ic12-action);box-shadow:0 8px 22px #00000006}
+.public-shell.v13-corporate[data-display-mode] .ic8-desk-top h3{font-size:12px;letter-spacing:.1em;line-height:1.3}
+.public-shell.v13-corporate[data-display-mode] .ic8-live-list{max-height:255px;min-height:132px;scrollbar-width:thin;overscroll-behavior:contain;padding-right:5px}
+.public-shell.v13-corporate[data-display-mode] .ic8-desk-job{padding:12px 3px;gap:5px}
+.public-shell.v13-corporate[data-display-mode] .ic8-desk-job:hover{background:var(--ic12-hover)}
+.public-shell.v13-corporate[data-display-mode] .ic8-desk-job strong{font-size:14px;line-height:1.45}
+.public-shell.v13-corporate[data-display-mode] .ic8-desk-empty{display:grid;grid-template-columns:30px 1fr;align-items:start;gap:5px 9px;min-height:112px;padding:17px 0}
+.public-shell.v13-corporate[data-display-mode] .ic8-desk-empty p{margin:0;line-height:1.5}
+.public-shell.v13-corporate[data-display-mode] .ic8-desk-empty .text-link{grid-column:2;font-size:12px}
+.ic13-feed-status{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:25px;color:inherit;font:500 11px/1.4 system-ui,sans-serif}
+.ic13-feed-state{display:inline-flex;align-items:center;gap:7px;color:#5b6579}
+.ic13-feed-state i{width:7px;height:7px;border-radius:50%;background:#8b93a4;flex:none}
+.ic13-feed-state.fresh i{background:#158652;box-shadow:0 0 0 3px #15865220}
+.ic13-feed-state.error i{background:#b64437}
+.ic13-refresh{border:1px solid currentColor;border-radius:5px;background:transparent;color:inherit;width:28px;height:27px;display:grid;place-items:center;cursor:pointer}
+.public-shell.v13-corporate[data-display-mode] .ic13-feed-state{color:var(--muted)}
+.public-shell.v13-corporate[data-display-mode] .ic13-refresh{color:var(--blue);border-color:var(--ic12-stroke)}
+.public-shell.v13-corporate[data-display-mode] .ic13-refresh:hover{background:var(--ic12-hover)}
+.ic13-feed-summary{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;font-size:11px;font-weight:600;margin:6px 0 2px;padding:7px 0;border-bottom:1px solid var(--ic12-stroke)}
+.public-shell.v13-corporate[data-display-mode] .ic13-feed-summary{color:var(--blue)}
+.public-shell.v13-corporate[data-display-mode] .ic13-feed-summary span:last-child{font-weight:400;color:var(--muted)}
+.public-shell.v13-corporate[data-display-mode] .ic13-ticker-refresh{padding:4px 0 8px}
+.public-shell.v13-corporate[data-display-mode] .ic11-vacancy-live .ic11-vacancy-copy{justify-content:center}
+.public-shell.v13-corporate[data-display-mode] .home-block .editorial-section-top{gap:20px;align-items:end}
+.public-shell.v13-corporate[data-display-mode] .home-block .job-card{transition:border-color .15s,transform .15s}
+.public-shell.v13-corporate[data-display-mode] .home-block .job-card:hover{border-color:var(--ic12-input-border);transform:translateY(-2px)}
+.public-shell.v13-corporate[data-display-mode] .ic12-institution-tile{min-height:120px}
+@media(max-width:780px){
+ .public-shell.v13-corporate[data-display-mode] .public-header .nav>.ic-brand img{width:46px;height:46px}
+ .public-shell.v13-corporate[data-display-mode] .public-header .nav>.ic-brand{gap:7px}
+ .public-shell.v13-corporate[data-display-mode] .public-header .nav>.ic-brand .ic-brand-word strong{font-size:19px}
+ .public-shell.v13-corporate[data-display-mode] .public-header .nav>.ic-brand .ic-brand-word small{font-size:8px}
+ .public-shell.v13-corporate[data-display-mode] .ic8-hero-grid{gap:20px}
+ .public-shell.v13-corporate[data-display-mode] .ic8-live-list{max-height:230px}
+ .public-shell.v13-corporate[data-display-mode] .ic8-desk-jobs{padding:14px}
+}
+@media(max-width:360px){.public-shell.v13-corporate[data-display-mode] .public-header .nav>.ic-brand img{width:38px;height:38px}.public-shell.v13-corporate[data-display-mode] .public-header .nav>.ic-brand .ic-brand-word strong{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.public-shell.v13-corporate .job-card{transition:none!important;transform:none!important}}
+.ic13-feed-controls{display:flex;justify-content:flex-end;gap:5px;margin-top:7px}

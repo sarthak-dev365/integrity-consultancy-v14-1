@@ -1,0 +1,20 @@
+/* V5.1 interior public journeys use the homepage's spacing, cards and typography */
+.public-shell .page-intro{padding:clamp(33px,4.6vw,65px) 0;background:linear-gradient(125deg,var(--navy),color-mix(in srgb,var(--blue) 38%,var(--navy)))}
+.public-shell .page-intro h1{font-family:inherit;font-weight:800;font-size:clamp(2.55rem,4.4vw,4.2rem);line-height:1.1;letter-spacing:-.045em;max-width:980px}
+.public-shell .page-intro p{font-size:1.06rem;line-height:1.6}
+.public-shell .page-intro .breadcrumb{font-size:13px}
+.public-shell .page-intro:before{width:310px;height:310px;top:-100px;opacity:.6}
+.public-shell .panel,.public-shell .job-card,.public-shell .category-card{border:1px solid var(--card-line);border-radius:var(--card-radius);box-shadow:var(--card-shadow)}
+.public-shell .panel{padding:clamp(20px,2.6vw,30px)}
+.public-shell .prose h2,.public-shell .service-feature h2{font-family:inherit;font-size:clamp(1.75rem,3vw,2.85rem);line-height:1.13;font-weight:750;letter-spacing:-.04em}
+.public-shell .category-card{padding:25px}
+.public-shell .category-card .category-icon{border-radius:11px;background:#e5eef7;color:var(--blue)}
+.public-shell .form-stack input,.public-shell .form-stack select,.public-shell .form-stack textarea,.public-shell .filter-panel input,.public-shell .filter-panel select{background:#f8fafc;border:1px solid #cedae6;border-radius:8px}
+.public-shell .service-feature{gap:4%;margin-bottom:30px}
+.public-shell .service-feature .page-image-card{aspect-ratio:16/10;min-height:0}
+.public-shell .page-image-card img{object-fit:cover}
+.public-shell .job-card{border-top:3px solid var(--blue)}
+.public-shell .auth-aside{border-radius:var(--card-radius)}
+.public-shell .auth-card{border:1px solid var(--card-line);box-shadow:var(--card-shadow)}
+.public-shell .auth-aside h2{font-family:inherit;font-weight:750}
+@media(max-width:760px){.public-shell .page-intro{padding:27px 0 37px}.public-shell .page-intro h1{font-size:clamp(2.1rem,8vw,3rem)}.public-shell .service-feature{gap:18px}.public-shell .service-feature .page-image-card{min-height:0}.public-shell .category-card{padding:19px}}

@@ -1,0 +1,167 @@
+/* forms / forms */
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.form-stack > button {
+  align-self: flex-start;
+}
+
+.form-stack > button.full {
+  align-self: stretch;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field.wide {
+  grid-column: 1/-1;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--navy);
+}
+
+.form-stack input:not([type='checkbox']),
+.form-stack select,
+.form-stack textarea,
+.table-search input,
+.table-search select {
+  display: block;
+  width: 100%;
+  min-height: 43px;
+  margin-top: 6px;
+  background: white;
+  border: 1px solid #cad7e4;
+  border-radius: 7px;
+  padding: 10px 12px;
+  color: var(--ink);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.form-stack textarea {
+  resize: vertical;
+}
+
+.form-stack input::placeholder {
+  color: #7d8a9a;
+}
+
+.required {
+  color: #ac4500;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-weight: 500;
+  line-height: 1.5;
+  flex-wrap: wrap;
+}
+
+.check input {
+  accent-color: var(--blue);
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 2px;
+}
+
+.check a {
+  color: var(--blue);
+  text-decoration: underline;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.choice {
+  border: 1px solid var(--line);
+  padding: 7px 9px;
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.consent {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.honeypot {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px !important;
+}
+
+.feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #cce2f4;
+  border-radius: 8px;
+  background: #eff6fb;
+  color: var(--navy);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.feedback.error {
+  background: #fff1f0;
+  border-color: #f1c2bd;
+  color: #a32b26;
+}
+
+.feedback.success {
+  background: #eaf6ed;
+  border-color: #c2e3ce;
+  color: #1a6a40;
+}
+
+.feedback svg {
+  flex: none;
+}
+
+.upload-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  border: 2px dashed #b7cadc;
+  background: #f6f9fc;
+  padding: 23px;
+  border-radius: 9px;
+}
+
+.upload-box svg {
+  color: var(--blue);
+}
+
+.upload-box small {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+@media (max-width: 520px) {
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,44 @@
+/* Top bar — verified business contact details only. */
+.topline {
+  background: var(--navy-deep);
+  color: #e6edf8;
+  font-size: 12px;
+}
+.top-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  min-height: 36px;
+}
+.top-reach,
+.top-links,
+.top-links a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.top-reach svg {
+  color: #ffac67;
+  flex: none;
+}
+.top-links {
+  gap: 21px;
+}
+.top-links a:hover {
+  color: #ffc18b;
+}
+@media (max-width: 650px) {
+  .top-inner {
+    justify-content: center;
+    min-height: 32px;
+    font-size: 10px;
+    padding-block: 5px;
+  }
+  .top-reach {
+    gap: 6px;
+  }
+  .top-links {
+    display: none;
+  }
+}

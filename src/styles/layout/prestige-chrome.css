@@ -1,0 +1,45 @@
+/* V5.1 shared header, social directory and contact tiles */
+.public-header .nav{min-height:78px;gap:20px}
+.public-header .brand-logo{width:193px}
+.public-header .top-inner{min-height:34px}
+.public-header .top-links{gap:13px}
+.public-header .top-links>a{white-space:nowrap;font-size:12px}
+.public-header .desktop-nav{gap:20px}
+.public-header .desktop-nav a{font-size:14px;font-weight:680}
+.public-header .nav-actions .btn{border-radius:8px}
+.public-header .nav-actions .login-link:hover{text-decoration:underline}
+.public-shell .prestige-footer{padding:0 0 24px;border-top:3px solid var(--orange);background:linear-gradient(135deg,var(--navy),#071b2e)}
+.footer-contact-directory{padding:37px 0 31px;border-bottom:1px solid #ffffff28;margin:0 0 34px}
+.footer-contact-heading{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:22px}
+.public-shell .footer-contact-heading h2{font-size:clamp(1.4rem,2.4vw,2.15rem);color:white;font-weight:750;letter-spacing:-.025em}
+.public-shell .footer-contact-heading p{max-width:640px;margin:7px 0 0;font-size:14px}
+.public-shell .footer-contact-heading .btn.orange{color:#102638;border-color:transparent}
+.contact-directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.contact-tile{display:flex;align-items:flex-start;gap:11px;min-width:0;padding:16px;border:1px solid #ffffff30;background:#ffffff09;border-radius:12px}
+.contact-tile-icon{flex:none;display:grid;place-items:center;width:39px;height:39px;border:1px solid #ffffff30;background:#ffffff12;color:#ffb57c;border-radius:9px}
+.contact-whatsapp .contact-tile-icon{color:#86e2b7}
+.contact-tile-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.contact-tile-label{color:#cbdbea;font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:.07em;line-height:1.4}
+.contact-tile-copy strong,.contact-tile-copy a{font-weight:650;line-height:1.5;font-size:13px;overflow-wrap:anywhere;color:#fff}
+.contact-tile-copy a{display:flex;gap:5px;align-items:center;text-decoration:underline;text-decoration-color:#ffffff50;text-underline-offset:3px}
+.contact-tile-copy a svg{flex:none}
+.contact-tile-copy .sample-label{color:#f1c99c;font-size:10px;font-weight:600;line-height:1.4}
+.contact-tile-copy .contact-directions{font-size:12px;color:#a7d4ff}
+.contact-directory-page{margin-block:22px;grid-template-columns:1fr;gap:10px}
+.contact-directory-page .contact-tile{border:1px solid #dce5ee;background:#f6f9fc}
+.contact-directory-page .contact-tile-icon{color:var(--blue);background:#e5eef7;border-color:#d5e0eb}
+.contact-directory-page .contact-tile-label{color:#526a81}
+.contact-directory-page .contact-tile-copy strong,.contact-directory-page .contact-tile-copy a{color:var(--navy);text-decoration-color:#6e8fa9}
+.contact-directory-page .contact-tile-copy .sample-label{color:#875917}
+.prestige-footer .footer-grid{gap:clamp(15px,2.7vw,45px);grid-template-columns:1.3fr 1fr 1fr 1fr}
+.prestige-footer .footer-grid h3{font-size:15px;margin-top:4px;margin-bottom:13px}
+.prestige-footer .footer-grid a:not(.brand-logo){font-size:13px;line-height:1.45;margin:9px 0}
+.prestige-footer .footer-grid .footer-brand{max-width:225px}
+.prestige-footer .social-links{gap:7px;margin:15px 0 8px}
+.prestige-footer .social-links a,.social-links .social-preview{margin:0!important;width:35px;height:35px;display:grid;place-items:center;border:1px solid #ffffff38;border-radius:8px}
+.social-links .social-preview{color:#bccddb87;background:#ffffff06;cursor:default}
+.social-preview-label{color:#c0d0df;font-size:11px}
+.prestige-footer .footer-bottom{margin-top:27px}
+@media(max-width:1050px){.public-header .nav{min-height:74px}.prestige-footer .footer-grid{grid-template-columns:1fr 1fr;gap:25px}}
+@media(max-width:700px){.public-header .nav{min-height:68px}.public-header .brand-logo{width:175px}.footer-contact-directory{padding:26px 0}.footer-contact-heading{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:16px}.contact-directory{grid-template-columns:1fr 1fr;gap:9px}.contact-tile{padding:12px;gap:8px}.contact-tile-icon{width:32px;height:32px}.contact-tile-icon svg{width:17px;height:17px}.contact-tile-copy strong,.contact-tile-copy a{font-size:12px}.contact-tile-label{font-size:10px}.contact-directory-page{grid-template-columns:1fr}.prestige-footer .footer-grid{gap:20px}}
+@media(max-width:420px){.contact-directory{grid-template-columns:1fr}.prestige-footer .footer-grid{grid-template-columns:1fr 1fr}}
