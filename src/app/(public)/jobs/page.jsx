@@ -5,12 +5,13 @@ import { PageIntro, JobCard, Empty } from '@/components/site';
 import { publicJobs } from '@/lib/records.mjs';
 import { getCatalog } from '@/lib/catalog-runtime.mjs';
 import { getPublishedSite } from '@/lib/site-store.mjs';
-import { pageMetadata } from '@/lib/site-seo.mjs';
-export async function generateMetadata(){return pageMetadata('jobs');}
+import { jobListMetadata,breadcrumbs } from '@/lib/site-seo.mjs';
+import { jsonLD } from '@/lib/elite.mjs';
+export async function generateMetadata({searchParams}){return jobListMetadata(await getPublishedSite({seo:true}),await searchParams);}
 export const dynamic = 'force-dynamic';
 export default async function Jobs({ searchParams }) {
   const params = await searchParams;
-  const p=(await getPublishedSite()).pages.jobs;
+  const site=await getPublishedSite(),p=site.pages.jobs;
   const { categories: categoryOptions, subjects } = await getCatalog();
   const page = Math.max(1, Math.floor(Number(params.page) || 1));
   let jobs = [],
@@ -43,6 +44,7 @@ export default async function Jobs({ searchParams }) {
     });
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLD(breadcrumbs(site,[[p.title,"/jobs"]]))}}/>
       <PageIntro
         title={p.title}
         eyebrow={p.eyebrow||"Find jobs"}

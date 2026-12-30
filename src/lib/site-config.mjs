@@ -1,3 +1,4 @@
+import { upgradeSeoDefaults } from './seo-defaults.mjs';
 const link=(label,href)=>({label,href});
 const card=(title,text,href='/jobs',image='')=>({title,text,href,image});
 const photo='/images/enterprise-hero.webp', team='/images/education-team.webp';
@@ -66,6 +67,7 @@ export const defaultSite={
  seo:{title:'Integrity Consultancy | Education Recruitment Across India',description:'Find teaching jobs and hire exceptional faculty across India. Build Trust. Achieve More.',socialImage:photo,indexing:true},
  pwa:{enabled:true,name:'Integrity Consultancy',shortName:'Integrity',installLabel:'Install app',description:'Teaching careers and faculty recruitment across India.'}
 };
+upgradeSeoDefaults(defaultSite);
 // Only offer field labels; required fields and validation remain server-defined.
 defaultSite.pages['hire-faculty'].fieldLabels={institute:'Institution name',name:'Contact person',email:'Email',mobile:'Phone',category:'Hiring category',subject:'Subject',location:'Location',positions:'Number of positions',requirements:'Hiring requirements'};
 defaultSite.pages.consultation.fieldLabels={name:'Full name',mobile:'Mobile number',alternateMobile:'Alternative mobile number',email:'Email address',profession:'Current profession',subject:'Subject specialization',purpose:'Consultation topic',preferredDate:'Preferred date',preferredTime:'Preferred time (IST)',message:'Additional information'};

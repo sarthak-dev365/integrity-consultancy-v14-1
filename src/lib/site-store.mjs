@@ -1,3 +1,4 @@
+import { upgradeSeoDefaults } from './seo-defaults.mjs';
 import { query } from './db.mjs';
 import { legacyDefaults } from './v13-defaults.mjs';
 import { previousDefaults } from './v14-defaults.mjs';
@@ -32,10 +33,10 @@ export const parseSiteConfig=s=>{const old=JSON.parse(s),cfg=hydrate(old);const 
  const oldColors={navy:'#22162c',accent:'#ba2143',blue:'#28166b',background:'#fffcea',text:'#35263f'};
  if(Object.entries(oldColors).every(([k,v])=>old.theme?.[k]?.toLowerCase()===v))for(const k of Object.keys(oldColors))cfg.theme[k]=defaultSite.theme[k];
  cfg.home.sections=cfg.home.sections.filter(x=>expected.some(e=>e.key===x.key));for(const s of expected)if(!cfg.home.sections.some(x=>x.key===s.key)){const at=s.key==='institutions'?cfg.home.sections.findIndex(x=>x.key==='community'):-1;if(at>=0)cfg.home.sections.splice(at,0,s);else cfg.home.sections.push(s);}
- return validateSite(cfg);};
+ return validateSite(upgradeSeoDefaults(cfg,old));};
 const parse=parseSiteConfig;
-export async function getPublishedSite(){
- try{const [r]=await query("SELECT published FROM ic_site_state WHERE id='site'");return r?parse(r.published):defaultSite;}catch{return defaultSite;}
+export async function getPublishedSite({seo=false}={}){
+ try{const [r]=await query("SELECT published FROM ic_site_state WHERE id='site'");return r?parse(r.published):defaultSite;}catch{return seo?{...defaultSite,seo:{...defaultSite.seo,indexing:false}}:defaultSite;}
 }
 export async function studioState(){
  await query("INSERT INTO ic_site_state(id,draft,published,draft_rev,published_rev,updated_at) VALUES('site',?,?,0,0,?) ON CONFLICT(id) DO NOTHING",[json(),json(),new Date().toISOString()]);

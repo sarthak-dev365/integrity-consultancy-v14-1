@@ -1,5 +1,6 @@
 import {jobStructuredData,jsonLD} from '@/lib/elite.mjs';
-import {baseURL} from '@/lib/site-seo.mjs';
+import {getPublishedSite} from '@/lib/site-store.mjs';
+import {baseURL,detailMetadata,breadcrumbs} from '@/lib/site-seo.mjs';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import {jobLocation,jobCompensation,jobBenefits} from '@/lib/job-presentation.mjs';
@@ -10,12 +11,13 @@ import { headers } from 'next/headers';
 import { waShare } from '@/lib/security.mjs';
 import { currentUser } from '@/lib/auth.mjs';
 export const dynamic = 'force-dynamic';
-export async function generateMetadata({params}){const {id}=await params,r=await getRecord(id);if(!jobOpen(r))return {title:'Not found',robots:{index:false,follow:false}};return {title:r.title,description:(r.data.summary||r.data.description||r.title).slice(0,160),alternates:{canonical:'/jobs/'+id},openGraph:{title:r.title,description:(r.data.summary||r.data.description||r.title).slice(0,160)}};}
+export async function generateMetadata({params}){const {id}=await params,r=await getRecord(id);return detailMetadata(await getPublishedSite({seo:true}),r,'job');}
 export default async function Job({ params }) {
   const { id } = await params;
   const job = await getRecord(id);
   if (!jobOpen(job)) notFound();
   const d = job.data;
+  const site=await getPublishedSite();
   const related=(await publicJobs({category:d.category,subject:d.subject,limit:4})).rows.filter(r=>r.id!==id).slice(0,3);
   const schema=jobStructuredData(job,baseURL());
   let user = null;
@@ -24,6 +26,7 @@ export default async function Job({ params }) {
   } catch {}
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLD(breadcrumbs(site,[[site.pages.jobs.title,"/jobs"],[job.title,"/jobs/"+id]]))}}/>
       {schema&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLD(schema)}}/>}
       <PageIntro
         title={job.title}

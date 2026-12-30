@@ -11,9 +11,11 @@ import { publicRecords } from '@/lib/records.mjs';
 import { waLink } from '@/lib/security.mjs';
 import { publicSettings } from '@/lib/settings.mjs';
 import { getPublishedSite } from '@/lib/site-store.mjs';
-import { pageMetadata } from '@/lib/site-seo.mjs';
+import { PUBLIC_PAGES } from '@/lib/seo-policy.mjs';
+import { jsonLD } from '@/lib/elite.mjs';
+import { pageMetadata,breadcrumbs } from '@/lib/site-seo.mjs';
 export const dynamic='force-dynamic';
-const routes=['about','services','employer-services','career-services','consultation','demo-lectures','categories','subjects','locations','hire-faculty','process','partners','success-stories','blog','whatsapp','faq','contact','privacy-policy','terms-and-conditions'];
+const routes=PUBLIC_PAGES.filter(key=>key!=='jobs');
 const icons=[GraduationCap,Building2,Users,Search,Handshake,FileText];
 export async function generateMetadata({params}){const {page}=await params;return page.length===1&&routes.includes(page[0])?pageMetadata(page[0]):{title:'Page not found',robots:{index:false,follow:false}};}
 export default async function Page({params}){
@@ -37,5 +39,5 @@ export default async function Page({params}){
  }
  if(key==='faq')content=<div className="content-grid"><FaqAccordion items={p.items} name="page-faq"/><aside className="panel"><h3>{p.sideHeading||'Need more assistance?'}</h3><p>{p.sideText||'Our team can help with your questions.'}</p>{cta||<Action item={{label:'Contact our team',href:'/contact'}}/>}</aside></div>;
  if(['privacy-policy','terms-and-conditions'].includes(key))content=<article className="panel prose"><div className="feedback">Draft — requires client and legal review before launch.</div><h2>{p.heading}</h2><p>{p.body}</p>{p.items.map((x,i)=><div key={i}><h3>{x.title}</h3><p>{x.text}</p></div>)}</article>;
- return <><PageIntro title={p.title} eyebrow={p.eyebrow||p.title} description={p.description}/><section className="section container compact-page">{content}{p.image&&<figure className="compact-page-media"><Picture src={p.image} alt={p.title}/></figure>}</section></>;
+ return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLD(breadcrumbs(site,[[p.title,"/"+key]]))}}/><PageIntro title={p.title} eyebrow={p.eyebrow||p.title} description={p.description}/><section className="section container compact-page">{content}{p.image&&<figure className="compact-page-media"><Picture src={p.image} alt={p.title}/></figure>}</section></>;
 }
