@@ -46,7 +46,7 @@ V12 keeps the compact editorial V11 layout and centered client logo. The public 
 - Institution directory: Aakash Institute, ALLEN, Motion, Pulson, ATC, KAS, MOSA, PW. Verified source logo files are included for Aakash, ALLEN, Motion and PW. The four unresolved marks remain name-only until approved images are supplied. Studio → Media and Homepage sections → Institutions supports uploading logos, changing names/links, reordering and adding/removing entries (up to 24). Listings are neutral career-exploration references, NOT a claim of partnership or vacancies. Review trademark permissions before publishing; see docs/V12_BRAND_ASSETS.md.
 - Footer social strip is icon-only, with accessible platform labels/tooltips and separate installation control. Update official social destinations in Studio.
 
-- Footer and company history have editable client-supplied **Since 2010** and **15+ Jobs** display text, separate from actual live vacancy totals. Verify these claims before publishing.
+- Footer and company history have editable client-supplied **Since 2010** and **15K+ Jobs** display text, separate from actual live vacancy totals. Verify these claims before publishing.
 - New **Career consultation** public intake and administrator scheduling/status workspace. Requests are not confirmed appointments and no payments are taken.
 - Expected joining availability (Immediately, Within one week, Within ten days, or longer) is present in faculty profiles, public hiring requirements and job posts; optional specific date remains compatible.
 - Public demo lecture information page routes educators into their private upload workspace; admins have a searchable video library.

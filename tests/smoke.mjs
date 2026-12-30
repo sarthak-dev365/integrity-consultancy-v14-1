@@ -392,7 +392,7 @@ await request('/employer-services');await request('/career-services');
 console.log('PASS V7 consent, share/revoke, employer review, private demo upload/read/search/removal and new public pages');
 // V9: new enquiry is private and never an automatically confirmed appointment.
 assert((await request('/')).includes('Since 2010'));
-assert((await request('/')).includes('15+'));
+assert((await request('/')).includes('15K+'));
 assert((await request('/demo-lectures')).includes('/faculty/demo-videos'));
 assert((await request('/consultation')).includes('Preferred time'));
 const booking={name:'QA Consultation '+stamp,email:'qa@example.invalid',mobile:'9876543210',alternateMobile:'9123456789',purpose:'Career guidance',preferredDate:'2099-12-31',preferredTime:'11:30',consent:true,staffNote:'Untrusted note'};

@@ -7,7 +7,7 @@ V10 uses the client's reference for the functional hierarchy and palette directi
 - Website Studio → Social media & WhatsApp: until profile URLs are supplied, configured placeholders open their respective platform homepages, not official accounts. Their accessible labels/tooltips identify this. Disable placeholder links if desired.
 - Website Studio → Header & navigation: sticky setting and links are editable. Admin is not advertised in the public navigation.
 - Website Studio → Colors & typography: public light and dark modes; hero uses an intentional ivory surface for readability. Public theme persists on the same browser.
-- Website Studio → Footer: Since 2010 and 15+ Jobs are client-supplied marketing values, separate from actual active job totals.
+- Website Studio → Footer: Since 2010 and 15K+ Jobs are client-supplied marketing values, separate from actual active job totals.
 - Website Studio → Homepage sections: manage enabled blocks, copy, order, motion. Recruitment desk includes live jobs; the standalone ticker is shown only on alternate hero layouts, preventing duplicate live lists.
 
 ## Install and portal

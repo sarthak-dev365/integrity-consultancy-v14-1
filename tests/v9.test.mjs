@@ -6,7 +6,7 @@ import {validateData} from '../src/lib/records.mjs';
 import {jobJoining} from '../src/lib/job-presentation.mjs';
 test('V9 client supplied milestone and consultation and demo links are configurable',()=>{
  const site=structuredClone(defaultSite);
- assert.equal(site.footer.establishedYear,'2010');assert.equal(site.footer.achievementValue,'15+');assert.equal(site.footer.achievementLabel,'Jobs');
+ assert.equal(site.footer.establishedYear,'2010');assert.equal(site.footer.achievementValue,'15K+');assert.equal(site.footer.achievementLabel,'Jobs');
  assert(site.pages.consultation);assert(site.pages['demo-lectures']);
  assert(site.home.sections.some(s=>s.key==='demo'));assert(site.home.sections.some(s=>s.key==='consultation'));
  assert.deepEqual(validateSite(site),site);site.footer.establishedYear='bad';assert.throws(()=>validateSite(site),/year/);

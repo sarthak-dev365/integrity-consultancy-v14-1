@@ -4,7 +4,7 @@
 V9 adds a distinct, editorial plum/cream identity while retaining the approved brand shield. The desktop header includes a centered mark and separate navigation rail; the mobile header keeps the logo centered and uses a compact menu. The original cream recruitment hero contains a consultation request and scrollable live job list. Services, company history, categories, joining workflow, career support, consultation and demo lecture bands, and complete footer use a consistent design. The fixed Help button is a support link drawer, not a live chat service.
 
 ## Admin controls
-- Website Studio → Footer & links: showAchievements, establishedYear (2010), achievementValue (15+), achievementLabel (Jobs). These figures are requested display copy (not automatic active job counts). Verify them before publication. Existing database-based statistics are separate.
+- Website Studio → Footer & links: showAchievements, establishedYear (2010), achievementValue (15K+), achievementLabel (Jobs). These figures are requested display copy (not automatic active job counts). Verify them before publication. Existing database-based statistics are separate.
 - Website Studio → Colors & typography: palette, motion, theme switch; preview saved drafts and publish. Light/dark choice persists in the browser; the light hero and selected CTA bands deliberately retain cream contrast.
 - Website Studio → Header & navigation: menu links, logo under Brand & logo; public admin link excluded.
 - Website Studio → Homepage sections: hero text, independent consultation and demo blocks, order and visibility, live jobs configuration.

@@ -13,7 +13,7 @@ export const controlGuide=[
  g('Website','Coaching institute logos','Studio / Homepage / Institutions',s('home','institutions'),'Upload approved image in Media, then edit logo, name and keyword-search link. This is not the institution private database.','/'),
  g('Website','Services, process and audience content','Studio / Homepage',s('home','services'),'Choose any section in the section selector; edit cards, text and links.','/'),
  g('Website','Public pages and form labels','Studio / Public page content',s('pages',null,'hire-faculty'),'Select a page and edit copy, labels, buttons and supported page images. Mandatory fields and validation remain code-controlled.','/hire-faculty'),
- g('Website','Footer, privacy links and statistics','Studio / Footer & links',s('footer'),'Edit navigation and client-provided Since 2010 and 15+ Jobs text. The active vacancy count is calculated separately.','/'),
+ g('Website','Footer, privacy links and statistics','Studio / Footer & links',s('footer'),'Edit navigation and client-provided Since 2010 and 15K+ Jobs text. The active vacancy count is calculated separately.','/'),
  g('Website','Contact phone, email, WhatsApp','Studio / Business contacts',s('business'),'Enable Use Studio Contacts to override Website Settings; configure verified contact details.','/contact'),
  g('Website','Social media icons','Studio / Social media & WhatsApp',s('social'),'Edit approved social profile URLs. Icon-only footer remains.','/'),
  g('Website','Floating Help & support','Studio / Help',s('help'),'Control buttons, links and available channels.','/'),
