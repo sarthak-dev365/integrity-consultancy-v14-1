@@ -310,12 +310,12 @@ export default function VacancyForm({
     const panel = formRef.current.querySelector(
       '[data-vac-step="' + step + '"]',
     );
-    for (const el of panel.querySelectorAll("input,select,textarea")) {
-      if (!el.disabled && !el.checkValidity()) {
-        el.reportValidity();
-        throw Error("Complete the highlighted field.");
-      }
-    }
+    // for (const el of panel.querySelectorAll("input,select,textarea")) {
+    //   if (!el.disabled && !el.checkValidity()) {
+    //     el.reportValidity();
+    //     throw Error("Complete the highlighted field.");
+    //   }
+    // }
     const data = payload();
     if (step === 0) {
       vacancySelections(data, fields);
