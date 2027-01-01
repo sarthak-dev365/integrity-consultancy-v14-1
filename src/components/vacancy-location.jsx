@@ -236,7 +236,6 @@ export default function VacancyLocation({ value, onChange }) {
               <label>
                 City / Town 
                 <input
-                  required
                   maxLength={120}
                   value={value.city}
                   onChange={(e) => set({ city: e.target.value })}
@@ -247,7 +246,6 @@ export default function VacancyLocation({ value, onChange }) {
                 <label>
                   City / Town / Locality 
                   <select
-                    required
                     disabled={!district}
                     value={customCity ? OTHER : value.city || ""}
                     onChange={(e) =>
@@ -304,7 +302,7 @@ export default function VacancyLocation({ value, onChange }) {
                 )}
                 {customCity && (
                   <label>
-                    Custom city / town <span className="required">*</span>
+                    Custom city / town (optional)
                     <input
                       maxLength={120}
                       value={value.city}

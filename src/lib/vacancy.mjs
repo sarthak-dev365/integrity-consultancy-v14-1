@@ -66,7 +66,7 @@ export function vacancyLocation(raw){
  }
  if(mode==='remote'||mode==='pan-india')return {locationMode:mode,location:mode==='remote'?'Remote / Online':'Pan India',city:'',district:'',state:'',country:'India'};
  const country=t(raw.country),state=t(raw.state),district=t(raw.district),city=t(raw.city);
- if(!country||!state||!district||!city||[country,state,district,city].some(x=>key(x)==='other'))throw Error('Choose country, state, district and city or enter custom names.');
+ if(!country||!state||!district||[country,state,district].some(x=>key(x)==='other'))throw Error('Choose country, state and district or enter custom names.');
  if(country==='India'){
   const known=indiaStates.find(s=>s.name===state);
   if(!known)throw Error('Select a valid Indian state / UT.');
