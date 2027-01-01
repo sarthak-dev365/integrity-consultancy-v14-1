@@ -261,8 +261,8 @@ export default async function Admin({ params, searchParams }) {
                     base +
                     '?' +
                     new URLSearchParams({
-                      category: j.data.category || '',
-                      subject: j.data.subject || '',
+                      category: Array.isArray(j.data.category)?j.data.category.join(', '):j.data.category || '',
+                      subject: Array.isArray(j.data.subject)?j.data.subject.join(', '):j.data.subject || '',
                       location: j.data.location || '',
                       minExperience: j.data.experience || '',
                     })
@@ -292,7 +292,7 @@ export default async function Admin({ params, searchParams }) {
           qualification={sp.qualification} availability={sp.availability} salary={sp.salary}
           catalog={catalog}
           fieldDefs={fieldDefs}
-          siteUrl={process.env.APP_URL || 'http://localhost:3000'}
+          siteUrl={process.env.IC_MODE==='production'?'https://www.integrityconsultancy.in':process.env.APP_URL||'http://localhost:3000'}
         />
       </>
     );

@@ -159,8 +159,8 @@ export async function POST(req) {
           data: {
             facultyId: p.id,
             jobId: job.id,
-            category: job.data.category,
-            subject: job.data.subject,
+            category: Array.isArray(job.data.category)?job.data.category.join(", "):job.data.category,
+            subject: Array.isArray(job.data.subject)?job.data.subject.join(", "):job.data.subject,
             location: job.data.location,
             shareConsentAt:action==='apply'&&raw.shareConsent===true?new Date().toISOString():null,
           },

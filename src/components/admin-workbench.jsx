@@ -15,6 +15,8 @@ import {
   FileText,
 } from 'lucide-react';
 import { RecordForm, action, Feedback } from '@/components/forms';
+import VacancyForm from './vacancy-form';
+import {vacancyShareText,subjectsForJob} from '@/lib/vacancy.mjs';
 import { getStatuses,joiningOptions } from '@/lib/catalog.mjs';
 function Status({ value }) {
   return (
@@ -149,7 +151,7 @@ export default function Workbench({
                 setSelected(null);
               }}
             >
-              <Plus size={18} /> Add record
+              <Plus size={18} /> {kind==='job'?'Add vacancy':'Add record'}
             </button>
           )}
         </div>
@@ -158,19 +160,19 @@ export default function Workbench({
       {creating && (
         <div className="panel form-panel">
           <div className="list-heading">
-            <h2>Add {kind}</h2>
+            <h2>{kind==='job'?'New job vacancy':'Add '+kind}</h2>
             <button className="btn outline sm" onClick={() => setCreating(false)}>
               Cancel
             </button>
           </div>
-          <RecordForm
+          {kind==='job'?<VacancyForm fields={fields.job} siteUrl={siteUrl} after={()=>setCreating(false)}/>:<RecordForm
             fields={fields[kind]}
             operation="admin-create"
             adminKind={kind}
             statusOptions={getStatuses(kind)}
             label="Create record"
             after={() => setCreating(false)}
-          />
+          />}
         </div>
       )}
       <div className="panel table-scroll">
@@ -201,6 +203,7 @@ export default function Workbench({
                       {Array.isArray(r.data.subjects) ? r.data.subjects.join(', ') : ''}
                     </small>
                   )}
+                  {r.kind==='job'&&<small>{subjectsForJob(r.data).join(', ')} · {r.data.location}</small>}
                   {r.kind === 'resume' && <small>{r.displayFaculty}</small>}
                   {deleted && <small>{r.kind}</small>}
                 </td>
@@ -229,17 +232,7 @@ export default function Workbench({
                             title="Share vacancy on WhatsApp"
                             href={
                               'https://wa.me/?text=' +
-                              encodeURIComponent(
-                                r.title +
-                                  ' | ' +
-                                  r.data.category +
-                                  ' | ' +
-                                  r.data.location +
-                                  '\nApply: ' +
-                                  siteUrl +
-                                  '/jobs/' +
-                                  r.id,
-                              )
+                              encodeURIComponent(vacancyShareText(r,siteUrl))
                             }
                             target="_blank"
                             rel="noopener noreferrer"
@@ -326,9 +319,9 @@ export default function Workbench({
               Close
             </button>
           </div>
-          {selected.kind==='job'&&<div className="ic13-record-tools"><button className="btn outline sm" disabled={busy} onClick={()=>run('admin-clone-job',{id:selected.id},'Create a private draft copy?')}>Duplicate as draft</button>{selected.status==='published'&&<a className="btn outline sm" href={'/jobs/'+selected.id} target="_blank" rel="noopener noreferrer">Open public listing</a>}<Link className="btn outline sm" href="/admin/studio?tab=home&section=live">Edit live feed layout</Link></div>}
+          {selected.kind==='job'&&<div className="ic13-record-tools"><button className="btn outline sm" disabled={busy} onClick={()=>run('admin-clone-job',{id:selected.id},'Create a private draft copy?')}>Duplicate as draft</button>{selected.status==='published'&&<a className="btn outline sm" href={siteUrl+'/jobs/'+selected.id} target="_blank" rel="noopener noreferrer">Open public listing</a>}<Link className="btn outline sm" href="/admin/studio?tab=home&section=live">Edit live feed layout</Link></div>}
           {selected.kind==='hiring'&&<section className="ic13-record-tools panel"><div><h3>Create vacancy draft from this enquiry</h3><p>Copy verified role requirements only. Contact details and private requirements are not carried into public copy. Review the draft before publishing.</p></div><form className="form-stack" onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);run('admin-enquiry-draft',{id:selected.id,title:f.get('title'),subject:f.get('subject'),location:f.get('location')});}}><label>Job title<input name="title" required defaultValue={(selected.data.subject||selected.data.category)+' Faculty'}/></label><label>Subject<select name="subject" required defaultValue={selected.data.subject||''}><option value="">Choose subject</option>{subjects.map(x=><option key={x}>{x}</option>)}</select></label><label>Location<input name="location" required defaultValue={selected.data.location||''}/></label><button className="btn navy sm" disabled={busy}>Create private vacancy draft</button></form></section>}
-          {fields[selected.kind] && !readonly.includes(selected.kind) ? (
+          {selected.kind==='job'?<VacancyForm key={selected.id} fields={fields.job} initial={selected.data} initialStatus={selected.status} id={selected.id} siteUrl={siteUrl} after={()=>setSelected(null)}/> : fields[selected.kind] && !readonly.includes(selected.kind) ? (
             <RecordForm
               fields={fields[selected.kind]}
               initial={selected.data}

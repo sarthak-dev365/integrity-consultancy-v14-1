@@ -18,3 +18,9 @@ test('JobPosting omits expired/draft jobs and confidential institution name; esc
  const r={id:'job',title:'Teacher',kind:'job',status:'published',created_at:'2026-01-01T00:00:00Z',data:{description:'<script>',location:'Kota',institution:'Hidden school',confidential:true}};
  const s=jobStructuredData(r,'https://example.invalid');assert.equal(s.hiringOrganization.name,'confidential');assert(!jsonLD(s).includes('<'));r.status='draft';assert.equal(jobStructuredData(r,'https://example.invalid'),null);
 });
+
+test('faculty matching supports jobs with multiple selected subjects and categories',()=>{
+ const j={data:{subject:['Physics','Chemistry'],category:['JEE','JEE Advanced'],experience:'4',location:'Dehradun'}};
+ const p={data:{subjects:['Chemistry'],category:'JEE Advanced',experience:'6',city:'Dehradun',qualification:'MSc',availability:'Immediately'}};
+ assert.equal(matchFaculty(j,p).eligible,true);
+});

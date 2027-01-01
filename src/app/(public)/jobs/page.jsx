@@ -3,6 +3,7 @@ import LiveRefresh from '@/components/home/live-refresh';
 import { ArrowRight, Search } from 'lucide-react';
 import { PageIntro, JobCard, Empty } from '@/components/site';
 import { publicJobs } from '@/lib/records.mjs';
+import {vacancyCategories,vacancyTypes,jobOptions} from '@/lib/vacancy.mjs';
 import { getCatalog } from '@/lib/catalog-runtime.mjs';
 import { getPublishedSite } from '@/lib/site-store.mjs';
 import { jobListMetadata,breadcrumbs } from '@/lib/site-seo.mjs';
@@ -71,7 +72,7 @@ export default async function Jobs({ searchParams }) {
               {p.fieldLabels.category}
               <select name="category" defaultValue={params.category || ''}>
                 <option value="">All categories</option>
-                {categoryOptions.map((v) => (
+                {jobOptions(categoryOptions,vacancyCategories).map((v) => (
                   <option key={v}>{v}</option>
                 ))}
               </select>
@@ -85,7 +86,7 @@ export default async function Jobs({ searchParams }) {
                 ))}
               </select>
             </label>
-            <label>{p.fieldLabels.type}<select name="type" defaultValue={params.type||''}><option value="">Any employment type</option>{['Full-time','Part-time','Contract','Remote'].map(x=><option key={x}>{x}</option>)}</select></label>
+            <label>{p.fieldLabels.type}<select name="type" defaultValue={params.type||''}><option value="">Any employment type</option>{vacancyTypes.map(x=><option key={x}>{x}</option>)}</select></label>
             <label>{p.fieldLabels.mode}<select name="mode" defaultValue={params.mode||''}><option value="">Any teaching mode</option>{['Online','Offline','Hybrid'].map(x=><option key={x}>{x}</option>)}</select></label>
             <label>{p.fieldLabels.experience}<input name="experience" type="number" min={0} max={80} defaultValue={params.experience||''}/></label>
             <label>{p.fieldLabels.qualification}<input name="qualification" defaultValue={params.qualification||''}/></label>

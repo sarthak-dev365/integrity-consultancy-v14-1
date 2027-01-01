@@ -1,11 +1,11 @@
-import { categoryOptions, subjects, locations, fields } from './catalog.mjs';
+import { categoryOptions, jobCategoryOptions, subjects, locations, fields } from './catalog.mjs';
 import { publicRecords } from './records.mjs';
 export async function getCatalog() {
   try {
     const [cats, subs] = await Promise.all([publicRecords('category'), publicRecords('subject')]);
     return {
-      categories: cats.map((r) => r.title).sort(),
-      subjects: subs.map((r) => r.title).sort(),
+      categories: [...new Set([...categoryOptions, ...cats.map((r) => r.title)])].sort(),
+      subjects: [...new Set([...subjects, ...subs.map((r) => r.title)])].sort(),
       locations,
     };
   } catch {
@@ -18,7 +18,9 @@ export function fieldsWithCatalog(catalog) {
       kind,
       definitions.map((f) =>
         f.name === 'category'
-          ? { ...f, options: catalog.categories }
+          ? { ...f, options: kind === 'job'
+              ? [...new Set([...jobCategoryOptions, ...catalog.categories.filter((value) => value !== 'JEE Main & Advanced')])]
+              : catalog.categories }
           : ['subject', 'subjects'].includes(f.name)
             ? { ...f, options: catalog.subjects }
             : f,

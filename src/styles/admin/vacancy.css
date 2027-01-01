@@ -1,0 +1,51 @@
+/* Vacancy workspace: compact step-by-step editor, uses existing admin theme. */
+.vacancy-form{gap:18px;max-width:100%;min-width:0}
+.vacancy-form [hidden]{display:none!important}
+.vac-form-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;scroll-margin-top:90px}
+.vac-form-head h3,.vac-section h3{margin:0;color:var(--navy)}
+.vac-form-head p{margin:5px 0 0;font-size:13px}
+.vac-mode{display:flex;border:1px solid var(--line);border-radius:9px;padding:3px;background:var(--soft);gap:3px}
+.vac-mode button{border:0;border-radius:6px;padding:9px 12px;background:transparent;color:var(--navy);font-weight:650;font-size:13px;cursor:pointer}
+.vac-mode button.is-active{background:var(--navy);color:white}
+.vac-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.vac-steps button{display:flex;align-items:center;gap:7px;text-align:left;min-width:0;background:transparent;color:var(--muted);border:1px solid transparent;border-radius:8px;padding:10px 7px;font-size:12px;font-weight:650;line-height:1.25;cursor:pointer}
+.vac-steps button:disabled{opacity:.75;cursor:default}
+.vac-steps button span{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--soft);font-size:12px}
+.vac-steps button.current{background:#eef2f6;border-color:#dbe3ec;color:var(--navy)}
+.vac-steps button.current span{background:var(--navy);border-color:var(--navy);color:white}
+.vac-steps button.complete span{background:#d9f4e7;color:#126044}
+.vac-section{display:grid;gap:17px;padding:20px;border:1px solid var(--line);border-radius:12px;background:white;min-width:0}
+.vac-section h3{display:flex;align-items:center;gap:8px;font-size:17px;letter-spacing:-.01em}
+.vac-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:start;min-width:0}
+.vac-grid>*{min-width:0}.vac-wide{grid-column:1/-1}
+.vac-label{font-size:13px;color:var(--navy);font-weight:650}
+.vac-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:36px;margin:6px 0;font-size:13px}
+.vac-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #cbd5e1;background:#f0f4f8;color:var(--navy);border-radius:6px;padding:6px 9px;font-size:12px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.vac-chip svg{flex:none}
+.vac-picker,.vac-advanced{border:1px solid var(--line);border-radius:8px;min-width:0}
+.vac-picker summary,.vac-advanced summary{cursor:pointer;padding:12px;color:var(--navy);font-size:13px;font-weight:650;line-height:1.4}
+.vac-picker summary span{float:right;color:var(--muted);font-weight:500;font-size:11px}
+.vac-picker-body{padding:12px;display:grid;gap:10px;border-top:1px solid var(--line)}
+.vac-choice-list{max-height:190px;overflow:auto;display:grid;gap:7px;padding:4px}
+.vac-choice-list label{padding:4px;white-space:normal;word-break:break-word}
+.vac-custom{display:flex;gap:8px;align-items:end}.vac-custom label{flex:1;min-width:0}
+.vac-location{display:grid;gap:14px;min-width:0}
+.vac-location select{max-width:100%;text-overflow:ellipsis}
+.vac-city-field{min-width:0;display:grid;gap:9px}
+.vac-city-search{font-size:12px;color:var(--muted)}
+.vac-hint{color:var(--muted);font-size:13px;line-height:1.5;margin:0}
+.vac-location-summary{display:flex;flex-direction:column;gap:4px;background:var(--soft);border-left:3px solid var(--navy);padding:12px;border-radius:6px;font-size:13px;overflow-wrap:anywhere}
+.vac-location-summary strong{color:var(--navy)}
+.vac-location-error{font-size:12px;color:#9a3412}
+.vac-separator{border-top:1px solid var(--line);margin:2px 0}
+.vac-round{border:1px solid var(--line);border-radius:9px;padding:14px;display:grid;gap:10px}
+.vac-round-head{display:flex;justify-content:space-between;align-items:center;color:var(--navy);font-size:13px}
+.vac-advanced[open]{padding-bottom:14px}.vac-advanced[open]>.field-grid,.vac-advanced[open]>.vac-grid{padding:0 13px;margin-top:12px}
+.vac-preview{border:1px solid var(--line);background:var(--soft);padding:18px;border-radius:10px;display:grid;gap:12px;min-width:0}
+.vac-preview-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--navy);font-size:17px}
+.vac-preview pre{font-family:inherit;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;max-width:100%;color:var(--ink)}
+.vac-preview .btn{justify-self:start}
+.vac-actions{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.vac-actions .btn{min-height:43px}
+@media(max-width:760px){.vac-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.vac-section{padding:16px}.vac-grid,.vacancy-form .field-grid{grid-template-columns:minmax(0,1fr)}.vac-wide{grid-column:auto}}
+@media(max-width:420px){.vac-section{padding:12px}.vac-mode{width:100%}.vac-mode button{flex:1}.vac-steps button{font-size:11px}.vac-actions .btn{flex:1}.vac-picker summary span{float:none;display:block;margin-top:4px}}

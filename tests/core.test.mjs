@@ -53,3 +53,29 @@ test('field validation rejects bad phone and subject', () => {
     }),
   );
 });
+
+test('job vacancies support multiple categories, subjects, modes and selection processes with custom values', () => {
+  const data = validateData('job', {
+    title: 'JEE Faculty',
+    category: ['JEE', 'JEE Main', 'Other'],
+    otherCategory: 'NDA Foundation',
+    subject: ['Physics', 'Chemistry', 'Other'],
+    otherSubject: 'Physical Education',
+    location: 'Dehradun',
+    teachingMode: ['Online', 'Offline / Classroom'],
+    selectionProcess: ['Offline Written Test', 'Classroom Demo'],
+  });
+  assert.deepEqual(data.categories, ['JEE', 'JEE Main', 'NDA Foundation']);
+  assert.equal(data.category, 'JEE, JEE Main, NDA Foundation');
+  assert.deepEqual(data.subjects, ['Physics', 'Chemistry', 'Physical Education']);
+  assert.deepEqual(data.workModes, ['Online', 'Offline']);
+  assert.deepEqual(data.selectionRounds.map(({kind,mode})=>({kind,mode})), [{kind:'Written test',mode:'Offline'},{kind:'Demo lecture',mode:'Offline'}]);
+  assert.equal(data.otherCategory, undefined);
+  assert.equal(data.otherSubject, undefined);
+  assert.throws(() => validateData('job', {
+    title: 'Faculty',
+    category: ['JEE'],
+    subject: ['Other'],
+    location: 'Kota',
+  }), /specify the other subject/i);
+});

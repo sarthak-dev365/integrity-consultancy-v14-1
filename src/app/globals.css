@@ -80,3 +80,5 @@
 
 /* V14.1 complete content edition. */
 @import '../styles/v14/complete.css';
+
+@import "../styles/admin/vacancy.css";

@@ -26,63 +26,77 @@ export function Feedback({ message, error }) {
   ) : null;
 }
 export function Fields({ fields, initial = {} }) {
+  const initialSelections = Object.fromEntries(fields.filter((f) => f.type === 'multi').map((f) => {
+    const value = initial[f.name];
+    return [f.name, Array.isArray(value) ? value : value ? [value] : []];
+  }));
+  const [selections, setSelections] = useState(initialSelections);
   return (
     <div className="field-grid">
-      {fields.map((f) => (
-        <div
-          key={f.name}
-          className={['textarea', 'multi'].includes(f.type) ? 'field wide' : 'field'}
-        >
-          {f.type === 'check' ? (
-            <label className="check">
-              <input type="checkbox" name={f.name} defaultChecked={Boolean(initial[f.name])} />
-              {f.label}
-            </label>
-          ) : (
-            <label>
-              {f.label}
-              {f.required && <span className="required"> *</span>}
-              {f.type === 'textarea' ? (
-                <textarea
-                  name={f.name}
-                  required={f.required}
-                  defaultValue={initial[f.name] || ''}
-                  rows={4}
-                />
-              ) : f.type === 'select' ? (
-                <select name={f.name} required={f.required} defaultValue={initial[f.name] || ''}>
-                  <option value="">Select {f.label.toLowerCase()}</option>
-                  {f.options.map((v) => (
-                    <option key={v}>{v}</option>
-                  ))}
-                </select>
-              ) : f.type === 'multi' ? (
-                <div className="choices">
-                  {f.options.map((v) => (
-                    <label className="check choice" key={v}>
-                      <input
-                        type="checkbox"
-                        name={f.name}
-                        value={v}
-                        defaultChecked={(initial[f.name] || []).includes(v)}
-                      />
-                      {v}
-                    </label>
-                  ))}
-                </div>
-              ) : (
-                <input
-                  type={f.type}
-                  name={f.name}
-                  required={f.required}
-                  defaultValue={initial[f.name] || ''}
-                  min={f.type === 'number' ? 0 : undefined}
-                />
-              )}
-            </label>
-          )}
-        </div>
-      ))}
+      {fields.map((f) => {
+        if (f.type === 'conditional-text' && !selections[f.name === 'otherSubject' ? 'subject' : 'category']?.includes('Other')) return null;
+        const initialValue = f.type === 'multi'
+          ? (Array.isArray(initial[f.name]) ? initial[f.name] : initial[f.name] ? [initial[f.name]] : [])
+          : initial[f.name] || '';
+        const options = f.type === 'multi'
+          ? [...new Set([...(f.options || []), ...initialValue.filter((value) => !(f.options || []).includes(value))])]
+          : f.options || [];
+        return (
+          <div
+            key={f.name}
+            className={['textarea', 'multi', 'conditional-text'].includes(f.type) ? 'field wide' : 'field'}
+          >
+            {f.type === 'check' ? (
+              <label className="check">
+                <input type="checkbox" name={f.name} defaultChecked={Boolean(initial[f.name])} />
+                {f.label}
+              </label>
+            ) : (
+              <label>
+                {f.label}
+                {f.required && <span className="required"> *</span>}
+                {f.type === 'textarea' ? (
+                  <textarea name={f.name} required={f.required} defaultValue={initialValue} rows={4} />
+                ) : f.type === 'select' ? (
+                  <select name={f.name} required={f.required} defaultValue={initialValue}>
+                    <option value="">Select {f.label.toLowerCase()}</option>
+                    {f.options.map((v) => <option key={v}>{v}</option>)}
+                  </select>
+                ) : f.type === 'multi' ? (
+                  <div className="choices">
+                    {options.map((v) => (
+                      <label className="check choice" key={v}>
+                        <input
+                          type="checkbox"
+                          name={f.name}
+                          value={v}
+                          defaultChecked={initialValue.includes(v)}
+                          onChange={(e) => setSelections((current) => ({
+                            ...current,
+                            [f.name]: e.target.checked
+                              ? [...(current[f.name] || []), v]
+                              : (current[f.name] || []).filter((item) => item !== v),
+                          }))}
+                        />
+                        {v}
+                      </label>
+                    ))}
+                  </div>
+                ) : (
+                  <input
+                    type={f.type === 'conditional-text' ? 'text' : f.type}
+                    name={f.name}
+                    required={f.required}
+                    defaultValue={initialValue}
+                    min={f.type === 'number' ? 0 : undefined}
+                    placeholder={f.type === 'conditional-text' ? 'Enter your subject or category' : undefined}
+                  />
+                )}
+              </label>
+            )}
+          </div>
+        );
+      })}
     </div>
   );
 }

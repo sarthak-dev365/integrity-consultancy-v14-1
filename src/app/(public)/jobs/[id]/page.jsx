@@ -3,6 +3,7 @@ import {getPublishedSite} from '@/lib/site-store.mjs';
 import {baseURL,detailMetadata,breadcrumbs} from '@/lib/site-seo.mjs';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import {subjectsForJob,categoriesForJob,selectionSummary,vacancyShareText,modesForJob,contactForJob} from '@/lib/vacancy.mjs';
 import {jobLocation,jobCompensation,jobBenefits} from '@/lib/job-presentation.mjs';
 import { PageIntro,JobCard } from '@/components/site';
 import { getRecord, jobOpen,publicJobs } from '@/lib/records.mjs';
@@ -18,7 +19,7 @@ export default async function Job({ params }) {
   if (!jobOpen(job)) notFound();
   const d = job.data;
   const site=await getPublishedSite();
-  const related=(await publicJobs({category:d.category,subject:d.subject,limit:4})).rows.filter(r=>r.id!==id).slice(0,3);
+  const related=(await publicJobs({category:categoriesForJob(d)[0],subject:subjectsForJob(d)[0],limit:4})).rows.filter(r=>r.id!==id).slice(0,3);
   const schema=jobStructuredData(job,baseURL());
   let user = null;
   try {
@@ -30,7 +31,7 @@ export default async function Job({ params }) {
       {schema&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLD(schema)}}/>}
       <PageIntro
         title={job.title}
-        eyebrow={d.category}
+        eyebrow={categoriesForJob(d).join(" · ")}
         description={[jobLocation(d), d.type, d.confidential ? 'Confidential hiring' : d.institution]
           .filter(Boolean)
           .join(' · ')}
@@ -43,15 +44,18 @@ export default async function Job({ params }) {
           </div>
           <h3>Requirements</h3>
           <dl className="details-list">
-            <dt>Subject</dt>
-            <dd>{d.subject}</dd>
-            {d.qualification&&<><dt>Qualification</dt><dd>{d.qualification}</dd></>}{d.positions&&<><dt>Positions</dt><dd>{d.positions}</dd></>}{d.teachingMode&&<><dt>Teaching mode</dt><dd>{d.teachingMode}</dd></>}{(d.joining||d.joiningWindow)&&<><dt>Expected joining</dt><dd>{[d.joiningWindow,d.joining].filter(Boolean).join(' · ')}</dd></>}<dt>Experience</dt>
-            <dd>{d.experience || 'Not specified'} years</dd>
+            <dt>Subjects</dt>
+            <dd>{subjectsForJob(d).join(', ')}</dd>
+            {d.qualification&&<><dt>Qualification</dt><dd>{d.qualification}</dd></>}{d.positions&&<><dt>Positions</dt><dd>{d.positions}</dd></>}{modesForJob(d).length>0&&<><dt>Teaching / work mode</dt><dd>{modesForJob(d).join(", ")}</dd></>}{(d.joining||d.joiningWindow)&&<><dt>Expected joining</dt><dd>{[d.joiningWindow,d.joining].filter(Boolean).join(' · ')}</dd></>}<dt>Experience</dt>
+            <dd>{d.experiencePolicy==='Any'?'Any':d.experience!==''&&d.experience!=null?d.experience+' years':'Not specified'}</dd>
+            {d.eligibility&&<><dt>Eligibility</dt><dd>{d.eligibility}</dd></>}{selectionSummary(d)&&<><dt>Selection process</dt><dd>{selectionSummary(d)}</dd></>}
             <dt>Compensation</dt>
             <dd>{jobCompensation(d)}</dd>
             <dt>Benefits</dt><dd>{jobBenefits(d)}</dd><dt>Application closes</dt>
             <dd>{d.expiry || 'Until filled'}</dd>
           </dl>
+          {d.responsibilities&&<><h3>Responsibilities</h3><div className="prose-copy">{d.responsibilities}</div></>}
+          {Array.isArray(d.selectionRounds)&&d.selectionRounds.some(r=>r.note)&&<><h3>Selection round details</h3><ol>{d.selectionRounds.map((r,i)=><li key={i}>{r.kind==='Other'?r.name:r.kind} — {r.mode}{r.note?' · '+r.note:''}</li>)}</ol></>}
         </div>
         <aside className="panel">
           <h3>Interested in this role?</h3>
@@ -68,20 +72,13 @@ export default async function Job({ params }) {
               </Link>
             </>
           )}
+          {contactForJob(d)&&<a className="btn outline full" href={'https://wa.me/91'+contactForJob(d)+'?text='+encodeURIComponent('Hello, I would like to apply for '+job.title)} target="_blank" rel="noopener noreferrer">Send CV on WhatsApp</a>}
           <a
             className="btn outline full"
             style={{ marginTop: 12 }}
             target="_blank"
             rel="noopener noreferrer"
-            href={waShare(
-              job.title +
-                ' | ' +
-                jobLocation(d) + '\n' + jobCompensation(d) + '\n' + jobBenefits(d) +
-                '\n' +
-                (process.env.APP_URL || 'http://localhost:3000') +
-                '/jobs/' +
-                id,
-            )}
+            href={waShare(vacancyShareText(job,baseURL().origin))}
           >
             Share on WhatsApp
           </a>

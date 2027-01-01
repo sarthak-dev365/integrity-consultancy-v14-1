@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { query, isLocal } from './db.mjs';
 import { clean, normalizePhone } from './security.mjs';
 import { fields, getStatuses } from './catalog.mjs';
+import { vacancySelections, vacancyLocation, vacancySalary, vacancyRounds, vacancyTypes, teachingModes, vacancyModes, vacancyCategories, jobOptions } from './vacancy.mjs';
 
 const parse = (r) => (r ? { ...r, data: JSON.parse(r.data) } : null);
 export async function getRecord(id, includeDeleted = false) {
@@ -69,9 +70,9 @@ export async function listRecords({
           jsonField('category') +
           ') LIKE ? OR LOWER(' +
           jsonField('description') +
-          ') LIKE ? OR (COALESCE(LOWER(CAST(' + jsonField('confidential') + " AS TEXT)), 'false') NOT IN ('true','1') AND LOWER(" + jsonField('institution') + ') LIKE ?))',
+          ') LIKE ? OR LOWER(' + jsonField('location') + ') LIKE ? OR (COALESCE(LOWER(CAST(' + jsonField('confidential') + " AS TEXT)), 'false') NOT IN ('true','1') AND LOWER(" + jsonField('institution') + ') LIKE ?))',
       );
-      args.push(s, s, s, s, s);
+      args.push(s, s, s, s, s, s);
     } else if (kind === 'resume'||kind==='demo-video') {
       where.push(
         "(LOWER(title) LIKE ? OR LOWER(data) LIKE ? OR LOWER(id) LIKE ? OR EXISTS (SELECT 1 FROM ic_records p WHERE p.kind='profile' AND p.deleted_at IS NULL AND (p.id=ic_records.related_id OR p.owner_id=ic_records.owner_id) AND (LOWER(p.title) LIKE ? OR LOWER(p.data) LIKE ? OR LOWER(p.id) LIKE ?)))",
@@ -83,13 +84,25 @@ export async function listRecords({
     }
   }
 
+  // Match a selected value exactly, including multiple values stored as JSON arrays.
+  function jobChoice(column, plural, values) {
+    const marks=values.map(()=>'?').join(',');
+    const array=(key)=>isLocal()?`EXISTS (SELECT 1 FROM json_each(CASE WHEN json_type(data,'$.${key}')='array' THEN json_extract(data,'$.${key}') ELSE '[]' END) v WHERE LOWER(CAST(v.value AS TEXT)) IN (${marks}))`:`EXISTS (SELECT 1 FROM jsonb_array_elements_text(CASE WHEN jsonb_typeof(CAST(data AS jsonb)->'${key}')='array' THEN CAST(data AS jsonb)->'${key}' ELSE '[]'::jsonb END) v(value) WHERE LOWER(v.value) IN (${marks}))`;
+    where.push(`(LOWER(${jsonField(column)}) IN (${marks}) OR ${array(plural)} OR ${array(column)})`);
+    args.push(...values,...values,...values);
+  }
+  const filterValues=value=>[...new Set((Array.isArray(value)?value:[value]).map(v=>clean(v).toLowerCase()).filter(Boolean))].slice(0,20);
   if (category) {
-    where.push('LOWER(' + jsonField('category') + ')=?');
-    args.push(clean(category).toLowerCase());
+    const values=filterValues(category);
+    if(values.length&&kind==='job'){
+      const aliases={'jee':['jee','jee main','jee advanced','jee main & advanced'],'jee main':['jee','jee main','jee main & advanced'],'jee advanced':['jee','jee advanced','jee main & advanced'],'jee main & advanced':['jee','jee main','jee advanced','jee main & advanced']};
+      jobChoice('category','categories',[...new Set(values.flatMap(v=>Object.hasOwn(aliases,v)?aliases[v]:[v]))]);
+    }else if(values.length){where.push('LOWER(' + jsonField('category') + ') IN ('+values.map(()=>'?').join(',')+')');args.push(...values);}
   }
   if (subject) {
-    where.push('LOWER(' + jsonField(kind === 'profile' ? 'subjects' : 'subject') + ') LIKE ?');
-    args.push('%' + clean(subject).toLowerCase() + '%');
+    const values=filterValues(subject);
+    if(values.length&&kind==='job')jobChoice('subject','subjects',values);
+    else if(values.length){where.push('('+values.map(()=> 'LOWER(' + jsonField(kind === 'profile' ? 'subjects' : 'subject') + ') LIKE ?').join(' OR ')+')');args.push(...values.map(v=>'%'+v+'%'));}
   }
   if (location) {
     const key = kind === 'profile' ? 'locations' : 'location';
@@ -109,7 +122,8 @@ export async function listRecords({
     if(kind==='profile'&&value){where.push('LOWER('+jsonField(key)+') LIKE ?');args.push('%'+clean(value).toLowerCase()+'%');}
   }
   if(kind==='job'&&publicOnly){
-    for(const [key,value] of [['teachingMode',teachingMode],['type',employmentType]])if(value){where.push('LOWER('+jsonField(key)+')=?');args.push(clean(value).toLowerCase());}
+    if(teachingMode){const modes=filterValues(teachingMode).flatMap(v=>['offline','offline / classroom'].includes(v)?['offline','offline / classroom']:[v]);if(modes.length)jobChoice('teachingMode','workModes',[...new Set(modes)]);}
+    if(employmentType){where.push('LOWER('+jsonField('type')+')=?');args.push(clean(employmentType).toLowerCase());}
     if(qualification){where.push('LOWER('+jsonField('qualification')+') LIKE ?');args.push('%'+clean(qualification).toLowerCase()+'%');}
     if(salary){where.push('LOWER('+jsonField('salary')+') LIKE ?');args.push('%'+clean(salary).toLowerCase()+'%');}
     if(candidateExperience!==undefined&&candidateExperience!==''&&Number.isFinite(Number(candidateExperience))&&Number(candidateExperience)>=0){where.push('CAST(COALESCE(NULLIF('+jsonField('experience')+",''),'0') AS REAL)<=?");args.push(Number(candidateExperience));}
@@ -179,8 +193,25 @@ export async function audit(actor, action, target) {
 }
 export function validateData(kind, raw, definitions = fields) {
   const out = {};
+  if(kind==='job'){
+    const defs=definitions.job||fields.job;
+    Object.assign(out,vacancySelections(raw,defs),vacancyLocation(raw),vacancySalary(raw));
+    out.customSubjects=out.subjects.filter(x=>!(defs.find(f=>f.name==='subject')?.options||[]).includes(x));
+    out.customCategories=out.categories.filter(x=>!jobOptions(defs.find(f=>f.name==='category')?.options,vacancyCategories).includes(x));
+    out.selectionRounds=vacancyRounds(raw);
+    out.eligibility=clean(raw.eligibility,2000);
+    out.responsibilities=clean(raw.responsibilities,4000);
+    const phone=Object.hasOwn(raw,'applicationWhatsapp')?raw.applicationWhatsapp:raw.contactWhatsapp;
+    out.applicationWhatsapp=phone?normalizePhone(phone):'';
+    if(phone&&!/^[6-9]\d{9}$/.test(out.applicationWhatsapp))throw Error('Enter a valid Indian WhatsApp number.');
+    out.experiencePolicy=raw.experiencePolicy==='Any'?'Any':'Minimum';
+    const modes=vacancyModes(raw),type=clean(raw.type);
+    if(type&&!vacancyTypes.includes(type)&&raw.customEmploymentType!==true)throw Error('Invalid employment type.');
+    out.workModes=modes;out.teachingMode=modes.join(', ');out.customTeachingModes=modes.filter(x=>!teachingModes.includes(x));out.type=type;out.customEmploymentType=Boolean(type&&!vacancyTypes.includes(type));
+  }
   for (const field of definitions[kind] || []) {
-    let value = raw[field.name];
+    if(kind==='job'&&['category','subject','location','city','state','salary','salaryPeriod','teachingMode','type'].includes(field.name))continue;
+    let value = kind==='job'&&field.name==='experience'&&out.experiencePolicy==='Any'?'0':raw[field.name];
     if (field.type === 'check') value = value === true || value === 'true' || value === 'on';
     else if (field.type === 'multi') {
       value = Array.isArray(value)

@@ -2,6 +2,7 @@ import { query } from './db.mjs';
 import { clean, normalizePhone } from './security.mjs';
 import { validateData, listRecords, createRecord, jobOpen } from './records.mjs';
 import { getCatalog, fieldsWithCatalog } from './catalog-runtime.mjs';
+import { subjectsForJob,categoriesForJob,categoryMatches,modesForJob } from './vacancy.mjs';
 export const publicMetricPath=(path)=>{
  if(path==='/')return '/';
  if(/^\/jobs\/[a-f0-9-]{36}$/i.test(path)) return path;
@@ -11,10 +12,10 @@ export const publicMetricPath=(path)=>{
 const normalize=x=>String(x??'').toLowerCase().trim();
 export function matchFaculty(job,profile){
  const j=job.data,p=profile.data;
- const subject=Array.isArray(p.subjects)&&p.subjects.some(x=>normalize(x)===normalize(j.subject));
- const category=normalize(p.category)===normalize(j.category);
+ const subject=Array.isArray(p.subjects)&&p.subjects.some(x=>subjectsForJob(j).some(y=>normalize(x)===normalize(y)));
+ const category=categoriesForJob(j).some(x=>categoryMatches(p.category,x));
  const experience=Number(p.experience||0)>=Number(j.experience||0);
- const location=[p.city,...(p.locations||[])].some(x=>normalize(x)===normalize(j.location)||normalize(x)==='pan india')||p.relocate===true;
+ const location=[p.city,...(p.locations||[])].some(x=>[j.location,j.city,j.district,j.state].some(y=>normalize(y)&&normalize(x)===normalize(y))||normalize(x)==='pan india')||p.relocate===true;
  const qualification=!j.qualification||normalize(p.qualification).includes(normalize(j.qualification));
  const days={'Immediately':0,'Within one week':7,'Within ten days':10,'Within 30 days':30,'Within 60 days':60};
  const deadline=days[j.joiningWindow]??(j.joiningWindow==='Open to discussion'?Infinity:30);
@@ -67,12 +68,12 @@ export function jobStructuredData(job,base){
  const actualLocation=v=>v&&!/^(?:pan[ -]?india|india|anywhere|remote|online|work from home|tbd|location to be confirmed|not specified|multiple locations|other)$/i.test(v);
  // Do not infer an on-site address or applicant geography for remote/online jobs.
  // Such vacancies are still public and included in the sitemap.
- if(/^remote$/i.test(text(d.type))||/^online$/i.test(text(d.teachingMode)))return null;
+ if(/^remote$/i.test(text(d.type))||modesForJob(d).some(mode=>/^online$/i.test(mode))||['remote','pan-india'].includes(d.locationMode))return null;
  const date=text(job.created_at).slice(0,10);
  if(!text(job.title)||!text(d.description)||(!text(d.institution)&&!d.confidential)||
     (!actualLocation(locality)&&!actualLocation(region))||
     !/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date)))return null;
- const address={'@type':'PostalAddress',...(actualLocation(locality)?{addressLocality:locality}:{}),...(actualLocation(region)?{addressRegion:region}:{}),addressCountry:'IN'};
+ const address={'@type':'PostalAddress',...(actualLocation(locality)?{addressLocality:locality}:{}),...(actualLocation(region)?{addressRegion:region}:{}),addressCountry:(!d.country||d.country==='India')?'IN':d.country};
  return {'@context':'https://schema.org','@type':'JobPosting',title:job.title,description:d.description,datePosted:date,...(d.expiry&&/^\d{4}-\d{2}-\d{2}$/.test(d.expiry)?{validThrough:d.expiry+'T23:59:59+05:30'}:{}),hiringOrganization:{'@type':'Organization',name:d.confidential?'confidential':d.institution},jobLocation:{'@type':'Place',address},...(d.type==='Full-time'?{employmentType:'FULL_TIME'}:d.type==='Part-time'?{employmentType:'PART_TIME'}:d.type==='Contract'?{employmentType:'CONTRACTOR'}:{}),url:new URL('/jobs/'+encodeURIComponent(job.id),base).href,identifier:{'@type':'PropertyValue',name:'Integrity Consultancy',value:job.id}};
 }
 export const jsonLD=value=>JSON.stringify(value).replaceAll('<','\\u003c');

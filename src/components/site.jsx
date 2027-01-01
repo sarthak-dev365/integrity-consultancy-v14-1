@@ -1,3 +1,4 @@
+import {subjectsForJob,categoriesForJob,modesForJob} from '@/lib/vacancy.mjs';
 import Link from 'next/link';
 import {jobLocation,jobCompensation,jobBenefits,jobJoining} from '@/lib/job-presentation.mjs';
 import {
@@ -68,7 +69,8 @@ export function JobCard({ job }) {
           {d.urgent && <span className="pill urgent">Urgent</span>}
         </div>
       </div>
-      <p className="muted small">{d.category}</p>
+      <p className="muted small">{categoriesForJob(d).join(' · ')}</p>
+      {subjectsForJob(d).length>0&&<p className="small">{subjectsForJob(d).join(', ')}</p>}
       <h3>
         <Link href={'/jobs/' + job.id}>{job.title}</Link>
       </h3>
@@ -81,7 +83,7 @@ export function JobCard({ job }) {
           <Clock size={16} /> {d.type || 'Teaching role'}
         </span>
       </div>
-      <div className="job-meta">{d.teachingMode&&<span>{d.teachingMode}</span>}{d.experience!==''&&d.experience!=null&&<span>{d.experience}+ years</span>}{d.positions&&<span>{d.positions} openings</span>}</div>{d.salary && <p className="salary">{jobCompensation(d)}</p>}{jobJoining(d)&&<p className="small job-joining">Joining: {jobJoining(d)}</p>}<p className="small job-benefits">{jobBenefits(d)}</p>
+      <div className="job-meta">{modesForJob(d).length>0&&<span>{modesForJob(d).join(' · ')}</span>}{d.experiencePolicy==='Any'?<span>Any experience</span>:d.experience!==''&&d.experience!=null&&<span>{d.experience}+ years</span>}{d.positions&&<span>{d.positions} openings</span>}</div>{d.salary && <p className="salary">{jobCompensation(d)}</p>}{jobJoining(d)&&<p className="small job-joining">Joining: {jobJoining(d)}</p>}<p className="small job-benefits">{jobBenefits(d)}</p>
       <Link className="text-link" href={'/jobs/' + job.id}>
         View opportunity <ArrowRight size={16} />
       </Link>
