@@ -24,8 +24,7 @@ export default async function Page() {
           <p>{page.description}</p>
           <AuthForm mode="login" labels={page.fieldLabels} submitLabel={page.submitLabel} />
           <div className="auth-footer">
-            <Link href="/login">Faculty login</Link>
-            <span>·</span>
+            <span>New to Integrity?</span>
             <Link href="/register">Create an account</Link>
           </div>
         </div>

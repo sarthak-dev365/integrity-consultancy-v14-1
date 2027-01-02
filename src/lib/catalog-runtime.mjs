@@ -1,6 +1,7 @@
 import { categoryOptions, jobCategoryOptions, subjects, locations, fields } from './catalog.mjs';
+import { cache } from 'react';
 import { publicRecords } from './records.mjs';
-export async function getCatalog() {
+export const getCatalog=cache(async function getCatalog() {
   try {
     const [cats, subs] = await Promise.all([publicRecords('category'), publicRecords('subject')]);
     return {
@@ -11,7 +12,7 @@ export async function getCatalog() {
   } catch {
     return { categories: categoryOptions, subjects, locations };
   }
-}
+});
 export function fieldsWithCatalog(catalog) {
   return Object.fromEntries(
     Object.entries(fields).map(([kind, definitions]) => [

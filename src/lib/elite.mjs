@@ -64,7 +64,7 @@ export async function importCandidates(input,commit,actor){
 export function jobStructuredData(job,base){
  if(!jobOpen(job))return null;const d=job.data;
  const text=v=>typeof v==='string'?v.trim():'';
- const locality=text(d.city)||text(d.location),region=text(d.state);
+ const locality=text(d.city)||(d.locationMode==='structured'?'':text(d.location)),region=text(d.state);
  const actualLocation=v=>v&&!/^(?:pan[ -]?india|india|anywhere|remote|online|work from home|tbd|location to be confirmed|not specified|multiple locations|other)$/i.test(v);
  // Do not infer an on-site address or applicant geography for remote/online jobs.
  // Such vacancies are still public and included in the sitemap.

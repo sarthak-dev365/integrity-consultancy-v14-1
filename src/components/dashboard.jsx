@@ -2,7 +2,9 @@ import Link from 'next/link';
 import PortalShell from '@/components/layout/portal-shell';
 import { modules } from '@/lib/catalog.mjs';
 import {ConsentButton} from './candidate-sharing';
-import * as Icons from 'lucide-react';
+import { Activity, Bookmark, BriefcaseBusiness, CalendarDays, ChartNoAxesColumn, CheckCircle2, ClipboardList, FileText, HardDrive, Inbox, UserRound, Users } from 'lucide-react';
+import { getPublishedSite } from '@/lib/site-store.mjs';
+const Icons={Activity,Bookmark,BriefcaseBusiness,CalendarDays,ChartNoAxesColumn,CheckCircle2,ClipboardList,FileText,HardDrive,Inbox,UserRound,Users};
 export const facultyNav = [
   ['dashboard', 'Overview', 'LayoutDashboard'],
   ['profile', 'My profile', 'UserRound'],
@@ -13,13 +15,15 @@ export const facultyNav = [
   ['saved', 'Saved jobs', 'Bookmark'],
   ['applications', 'Applications', 'ClipboardList'],
   ['interviews', 'Interviews & offers', 'CalendarDays'],
+  ['feedback', 'Share feedback', 'MessageSquareQuote'],
   ['availability', 'Availability', 'Clock'],
   ['account', 'Account settings', 'Settings'],
 ];
-export function DashboardShell({user,role,active,children}){
+export async function DashboardShell({user,role,active,children}){
+ const {brand}=await getPublishedSite();
  const nav=modules.map(m=>[m.slug,m.label,m.icon]);
  const groups=role==='admin'?[['Overview',[nav[0],['studio','Website Studio','Palette'],['monitor','Website monitor','Activity'],['guide','Control centre guide','BookOpenCheck']]],['Recruitment',[...nav.slice(1,12),nav.find(x=>x[0]==='consultations')]],['Content & catalogue',nav.slice(12,20)],['Intelligence',[['matching','Smart matching','ScanSearch'],['imports','Faculty imports','FileUp'],['talent-library','Talent document centre','LibraryBig'],['demo-videos','Demo lecture library','Video'],['candidate-sharing','Candidate sharing','Share2'],['employers','Employer accounts','Building2']]],['Operations',nav.slice(20).filter(x=>x[0]!=='consultations')]]:[['My workspace',facultyNav]];
- return <PortalShell user={{name:user.name}} role={role} active={active} groups={groups}>{children}</PortalShell>;
+ return <PortalShell user={{name:user.name}} role={role} active={active} groups={groups} brand={brand}>{children}</PortalShell>;
 }
 export function DashHeader({ title, description, children }) {
   return (

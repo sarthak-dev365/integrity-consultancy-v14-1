@@ -1,0 +1,16 @@
+'use client';
+import {useEffect,useRef,useState} from 'react';
+import {ArrowLeft,ArrowRight,MessageSquareQuote,Pause,Play,Star} from 'lucide-react';
+import Link from 'next/link';
+import Image from 'next/image';
+export function ReviewCard({record}){
+ const d=record.data,initials=d.person.trim().split(/\s+/).slice(0,2).map(x=>x[0]?.toUpperCase()).join('');
+ return <figure className="ic-review-card"><figcaption><div className="ic-review-avatar">{d.photo?<Image src={d.photo} alt="" width={54} height={54} unoptimized/>:initials}</div><div><strong>{d.person}</strong>{d.facultyRole&&<span>{d.facultyRole}</span>}{d.feedbackStage&&<small>{d.feedbackStage}</small>}</div></figcaption>{d.rating&&<div className="ic-review-stars" aria-label={d.rating+' out of 5 stars'}>{[1,2,3,4,5].map(i=><Star aria-hidden="true" key={i} size={17} fill={i<=d.rating?'currentColor':'none'}/>)}</div>}<blockquote>{d.body}</blockquote></figure>;
+}
+export default function Reviews({stories,data,motion}){
+ const rail=useRef(null),[paused,setPaused]=useState(false),[hover,setHover]=useState(false);
+ const shift=d=>{const el=rail.current;if(!el)return;const w=el.firstElementChild?.getBoundingClientRect().width||320;const max=el.scrollWidth-el.clientWidth;const left=d>0&&el.scrollLeft>=max-2?0:d<0&&el.scrollLeft<2?max:el.scrollLeft+d*(w+16);el.scrollTo({left,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});};
+ useEffect(()=>{if(stories.length<2||paused||hover||motion==='off'||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const timer=setInterval(()=>{if(!document.hidden&&rail.current?.matches(':hover')===false)shift(1)},6500);return()=>clearInterval(timer)},[stories.length,paused,hover,motion]);
+ return <section className="v14-section compact-feedback ic-review-section" aria-labelledby="faculty-feedback-title"><div className="v14-wrap"><div className="compact-section-head"><div><p className="v14-eyebrow">{data.eyebrow}</p><h2 id="faculty-feedback-title">{data.title}</h2><p>{data.description}</p></div><div className="compact-feedback-actions"><Link className="v14-text-link" href="/faculty/feedback">Share feedback <ArrowRight size={17}/></Link><Link className="v14-text-link" href="/success-stories">View all feedback <ArrowRight size={17}/></Link></div></div>
+ {stories.length?<div onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)} onFocus={()=>setHover(true)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setHover(false)}}><div className="ic-review-rail" ref={rail} tabIndex={0} aria-label="Faculty reviews; scroll horizontally">{stories.slice(0,12).map(r=><ReviewCard key={r.id} record={r}/>)}</div>{stories.length>1&&<div className="ic-review-controls"><button aria-label="Previous feedback" onClick={()=>shift(-1)}><ArrowLeft size={19}/></button><button aria-label={paused?'Play feedback':'Pause feedback'} onClick={()=>setPaused(x=>!x)}>{paused?<Play size={17}/>:<Pause size={17}/>}</button><button aria-label="Next feedback" onClick={()=>shift(1)}><ArrowRight size={19}/></button></div>}</div>:<div className="compact-feedback-empty"><MessageSquareQuote size={26}/><p>{data.emptyText}</p></div>}</div></section>;
+}

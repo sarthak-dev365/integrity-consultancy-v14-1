@@ -3,7 +3,7 @@ import {TalentUpload} from './talent-library';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowRight, Upload, CheckCircle2, AlertCircle, Bookmark, LogOut } from 'lucide-react';
+import { ArrowRight, Upload, CheckCircle2, AlertCircle, Bookmark, LogOut, Eye, EyeOff } from 'lucide-react';
 import { createAuthClient } from 'better-auth/react';
 const auth = createAuthClient();
 export async function action(name, data) {
@@ -189,6 +189,7 @@ export function RecordForm({
 }
 export function AuthForm({ mode,labels={},submitLabel }) {
   const router = useRouter();
+  const [passwordVisible,setPasswordVisible]=useState(false);
   const [busy, setBusy] = useState(false),
     [feedback, setFeedback] = useState(null);
   async function submit(e) {
@@ -196,6 +197,7 @@ export function AuthForm({ mode,labels={},submitLabel }) {
     const data = new FormData(e.currentTarget);
     setBusy(true);
     setFeedback(null);
+    setPasswordVisible(false);
     try {
       let r;
       const email = String(data.get('email') || '')
@@ -225,7 +227,7 @@ export function AuthForm({ mode,labels={},submitLabel }) {
         setFeedback({ message: 'Password reset. You can now sign in.' });
         router.push('/login');
       } else {
-        router.push(mode === 'admin' ? '/admin' : mode === 'employer' ? '/employer' : '/faculty');
+        router.push(mode === 'admin' ? '/admin' : mode === 'employer' ? '/employer' : mode==='login'&&new URLSearchParams(window.location.search).get('next')==='feedback'?'/faculty/feedback':'/faculty');
         router.refresh();
       }
     } catch (e) {
@@ -255,20 +257,17 @@ export function AuthForm({ mode,labels={},submitLabel }) {
         </label>
       )}
       {mode !== 'forgot' && (
-        <label>
-          {labels.password||(mode === 'reset' ? 'New password' : 'Password')}
-          <input
-            name="password"
-            required
-            type="password"
-            minLength={12}
-            maxLength={128}
-            autoComplete={
-              ['register', 'reset'].includes(mode) ? 'new-password' : 'current-password'
-            }
-            placeholder="At least 12 characters"
-          />
-        </label>
+        <div className="password-field">
+          <label htmlFor={'ic-password-'+mode}>{labels.password||(mode === 'reset' ? 'New password' : 'Password')}</label>
+          <div className="password-input-wrap">
+            <input id={'ic-password-'+mode} name="password" required
+              type={passwordVisible?'text':'password'}
+              minLength={['register','reset'].includes(mode)?12:undefined} maxLength={128}
+              autoComplete={['register','reset'].includes(mode)?'new-password':'current-password'}
+              placeholder={['register','reset'].includes(mode)?'At least 12 characters':'Enter your password'}/>
+            <button type="button" className="password-toggle" aria-label={passwordVisible?'Hide password':'Show password'} aria-pressed={passwordVisible} onClick={()=>setPasswordVisible(v=>!v)}>{passwordVisible?<EyeOff size={20}/>:<Eye size={20}/>}</button>
+          </div>
+        </div>
       )}
       {mode === 'register' && (
         <label className="check">

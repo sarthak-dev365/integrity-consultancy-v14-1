@@ -1,0 +1,1 @@
+export default function Loading(){return <main className="ic-admin-loading" role="status" aria-live="polite"><div className="ic-admin-loading-sidebar"/><div className="ic-admin-loading-main"><p>Loading workspace…</p><div className="ic-admin-loading-grid">{[1,2,3,4].map(i=><div key={i}/>)}</div><div className="ic-admin-loading-table"/></div></main>}

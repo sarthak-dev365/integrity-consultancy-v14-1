@@ -217,7 +217,13 @@ export const fields = {
   testimonial: [
     title,
     f('person', 'Verified person or organisation', 'text', null, true),
-    f('body', 'Approved testimonial', 'textarea', null, true),
+    f('facultyRole', 'Public faculty subject / role (optional)'),
+    f('feedbackStage', 'Feedback about', 'select', ['Interview experience','Selected for role','Joined institution','Recruitment experience','Institution hiring','Other']),
+    f('rating', 'Rating (1–5; only if supplied by faculty)', 'select', ['1','2','3','4','5']),
+    f('photo', 'Public portrait (Website Studio media URL; optional)'),
+    f('photoConsent', 'Faculty explicitly approved public display of this portrait', 'check'),
+    f('body', 'Approved public feedback (no private interview notes or contact details)', 'textarea', null, true),
+    f('publicationConsent', 'Faculty / contributor approved this exact public feedback and display name', 'check'),
   ],
   partner: [title, f('url', 'Website URL', 'url'), desc],
   setting: [
@@ -295,7 +301,7 @@ export const modules = [
   ['whatsapp-groups', 'WhatsApp groups', 'group', 'MessageCircle'],
   ['content', 'Website content', 'content', 'FilePenLine'],
   ['blog', 'Career blog', 'blog', 'Newspaper'],
-  ['testimonials', 'Testimonials', 'testimonial', 'Quote'],
+  ['testimonials', 'Faculty feedback', 'testimonial', 'Quote'],
   ['partners', 'Partner institutions', 'partner', 'Building2'],
   ['contacts', 'Contact enquiries', 'contact', 'Mail'],
   ['recruitment-analytics', 'Recruitment analytics', null, 'ChartNoAxesCombined'],

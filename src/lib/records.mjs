@@ -1,3 +1,4 @@
+import {publicFeedbackRecord} from './public-feedback.mjs';
 import {todayIndia} from './live-jobs.mjs';
 import { randomUUID } from 'node:crypto';
 import { query, isLocal } from './db.mjs';
@@ -39,6 +40,7 @@ export async function listRecords({
   sort,
   limit = 50,
   page = 1,
+  withTotal = true,
 } = {}) {
   const where = [deleted ? 'deleted_at IS NOT NULL' : 'deleted_at IS NULL'],
     args = [];
@@ -121,7 +123,7 @@ export async function listRecords({
   for(const [key,value] of [['qualification',qualification],['availability',availability],['salary',salary]]){
     if(kind==='profile'&&value){where.push('LOWER('+jsonField(key)+') LIKE ?');args.push('%'+clean(value).toLowerCase()+'%');}
   }
-  if(kind==='job'&&publicOnly){
+  if(kind==='job'){
     if(teachingMode){const modes=filterValues(teachingMode).flatMap(v=>['offline','offline / classroom'].includes(v)?['offline','offline / classroom']:[v]);if(modes.length)jobChoice('teachingMode','workModes',[...new Set(modes)]);}
     if(employmentType){where.push('LOWER('+jsonField('type')+')=?');args.push(clean(employmentType).toLowerCase());}
     if(qualification){where.push('LOWER('+jsonField('qualification')+') LIKE ?');args.push('%'+clean(qualification).toLowerCase()+'%');}
@@ -143,16 +145,26 @@ export async function listRecords({
   const offset = (Math.max(1, Math.floor(Number(page) || 1)) - 1) * lim;
   const clause = ' WHERE ' + where.join(' AND ');
   const order = kind==='job'&&publicOnly&&sort==='featured' ? "CASE WHEN LOWER(CAST("+jsonField('featured')+" AS TEXT)) IN ('true','1') THEN 0 ELSE 1 END, created_at DESC, id DESC" : kind==='job'&&publicOnly&&sort==='oldest'?'created_at ASC, id ASC':'created_at DESC, id DESC';
-  const rows = (
-    await query(
-      'SELECT * FROM ic_records' + clause + ' ORDER BY '+order+' LIMIT ? OFFSET ?',
-      [...args, lim, offset],
-    )
-  ).map(parse);
-  const total = Number(
-    (await query('SELECT COUNT(*) AS n FROM ic_records' + clause, args))[0]?.n || 0,
-  );
-  return { rows, total };
+  const [result,counts] = await Promise.all([
+    query('SELECT * FROM ic_records' + clause + ' ORDER BY '+order+' LIMIT ? OFFSET ?', [...args, lim, offset]),
+    withTotal ? query('SELECT COUNT(*) AS n FROM ic_records' + clause, args) : Promise.resolve(null),
+  ]);
+  const rows=result.map(parse);
+  return {rows,total:counts?Number(counts[0]?.n||0):rows.length};
+}
+// Admin-only callers: bounded batch reads preserve per-profile note/resume limits.
+export async function adminProfileDetails(ids){
+  const keys=[...new Set(ids.filter(Boolean))].slice(0,200),notesById=Object.fromEntries(keys.map(id=>[id,[]])),resumeById={};
+  if(!keys.length)return {notesById,resumeById};
+  const rows=await query(`SELECT * FROM (SELECT ic_records.*, ROW_NUMBER() OVER(PARTITION BY kind,related_id ORDER BY created_at DESC,id DESC) AS rank_no FROM ic_records WHERE deleted_at IS NULL AND kind IN ('note','resume') AND related_id IN (${keys.map(()=>'?').join(',')})) ranked WHERE (kind='note' AND rank_no<=20) OR (kind='resume' AND rank_no=1) ORDER BY rank_no`,keys);
+  for(const row of rows.map(parse)){if(row.kind==='note')notesById[row.related_id].push(row);else resumeById[row.related_id]={id:row.id,filename:row.data.filename,ext:row.data.ext,scanStatus:row.data.scanStatus};}
+  return {notesById,resumeById};
+}
+export async function adminProfileTitles(ids){
+  const keys=[...new Set(ids.filter(Boolean))].slice(0,200);
+  if(!keys.length)return {};
+  const rows=await query(`SELECT id,title FROM ic_records WHERE kind='profile' AND deleted_at IS NULL AND id IN (${keys.map(()=>'?').join(',')})`,keys);
+  return Object.fromEntries(rows.map(r=>[r.id,r.title]));
 }
 export const jobOpen = (r) =>
   r?.kind === 'job' &&
@@ -170,9 +182,10 @@ export async function publicJobs(options = {}) {
     })),
   };
 }
-export async function publicRecords(kind) {
-  if (kind === 'job') return (await publicJobs({ limit: 200 })).rows;
-  const { rows } = await listRecords({ kind, status: 'published', limit: 200 });
+export async function publicRecords(kind,limit=200) {
+  if (kind === 'job') return (await publicJobs({ limit })).rows;
+  const { rows } = await listRecords({ kind, status: 'published', limit, withTotal:false });
+  if(kind==='testimonial')return rows.map(publicFeedbackRecord).filter(Boolean);
   return kind === 'job'
     ? rows
         .filter(jobOpen)

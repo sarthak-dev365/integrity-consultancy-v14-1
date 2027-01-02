@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { RecordForm, action, Feedback } from '@/components/forms';
 import VacancyForm from './vacancy-form';
-import {vacancyShareText,subjectsForJob} from '@/lib/vacancy.mjs';
+import {vacancyShareText,subjectsForJob,teachingModes,vacancyTypes} from '@/lib/vacancy.mjs';
 import { getStatuses,joiningOptions } from '@/lib/catalog.mjs';
 function Status({ value }) {
   return (
@@ -46,7 +46,7 @@ export default function Workbench({
   subject,
   location,
   minExperience,
-  qualification, availability, salary,
+  qualification, availability, salary,teachingMode,employmentType,
   fieldDefs,
   catalog,
   siteUrl,
@@ -68,7 +68,7 @@ export default function Workbench({
       category: category || '',
       subject: subject || '',
       location: location || '',
-      minExperience: minExperience || '',qualification:qualification||'',availability:availability||'',salary:salary||'',
+      minExperience: minExperience || '',qualification:qualification||'',availability:availability||'',salary:salary||'',teachingMode:teachingMode||'',employmentType:employmentType||'',
       page: String(p),
     });
   async function run(name, data, confirmText) {
@@ -93,10 +93,10 @@ export default function Workbench({
         <form action={base} className="table-search">
           <div>
             <Search size={19} />
-            <input name="q" placeholder="Search title, ID or details" defaultValue={q || ''} />
+            <input type="search" aria-label="Search records" name="q" placeholder="Search title, ID or details" defaultValue={q || ''} />
           </div>
           {kind && (
-            <select name="status" defaultValue={status || ''}>
+            <select aria-label="Status" name="status" defaultValue={status || ''}>
               <option value="">All statuses</option>
               {getStatuses(kind).map((v) => (
                 <option key={v}>{v}</option>
@@ -135,11 +135,19 @@ export default function Workbench({
               <select name="availability" defaultValue={availability||''}><option value="">All joining availability</option>{joiningOptions.map(x=><option key={x}>{x}</option>)}</select>
             </>
           )}
+          {kind==='job'&&<>
+            <select aria-label="Category" name="category" defaultValue={category||''}><option value="">All categories</option>{[...new Set([...(fields.job.find(f=>f.name==='category')?.options||[]),...(category?[category]:[])])].map(v=><option key={v}>{v}</option>)}</select>
+            <select aria-label="Subject" name="subject" defaultValue={subject||''}><option value="">All subjects</option>{[...new Set([...subjects,...(subject?[subject]:[])])].map(v=><option key={v}>{v}</option>)}</select>
+            <input aria-label="Location" name="location" placeholder="District, city or state" defaultValue={location||''}/>
+            <select aria-label="Teaching mode" name="teachingMode" defaultValue={teachingMode||''}><option value="">All teaching modes</option>{teachingModes.map(v=><option key={v}>{v}</option>)}</select>
+            <select aria-label="Employment type" name="employmentType" defaultValue={employmentType||''}><option value="">All employment types</option>{vacancyTypes.map(v=><option key={v}>{v}</option>)}</select>
+          </>}
           <button className="btn navy sm">Search</button>
+          {(q||status||category||subject||location||teachingMode||employmentType||minExperience||qualification||availability||salary)&&<Link prefetch={false} href={base} className="btn outline sm">Clear filters</Link>}
         </form>
         <div className="button-row">
           {kind && kind !== 'resume' && !deleted && (
-            <a href={'/api/export?'+new URLSearchParams({kind,q:q||'',status:status||'',category:category||'',subject:subject||'',location:location||'',minExperience:minExperience||'',qualification:qualification||'',availability:availability||'',salary:salary||''})} className="btn outline sm">
+            <a href={'/api/export?'+new URLSearchParams({kind,q:q||'',status:status||'',category:category||'',subject:subject||'',location:location||'',minExperience:minExperience||'',qualification:qualification||'',availability:availability||'',salary:salary||'',teachingMode:teachingMode||'',employmentType:employmentType||''})} className="btn outline sm">
               <Download size={16} /> CSV
             </a>
           )}
@@ -151,21 +159,22 @@ export default function Workbench({
                 setSelected(null);
               }}
             >
-              <Plus size={18} /> {kind==='job'?'Add vacancy':'Add record'}
+              <Plus size={18} /> {kind==='job'?'Add vacancy':kind==='testimonial'?'Add faculty feedback':'Add record'}
             </button>
           )}
         </div>
       </div>
+      <div className="master-result-count" role="status">{total.toLocaleString("en-IN")} {total===1?"record":"records"}{total>0&&" · Page "+page}</div>
       <Feedback {...feedback} />
       {creating && (
         <div className="panel form-panel">
           <div className="list-heading">
-            <h2>{kind==='job'?'New job vacancy':'Add '+kind}</h2>
+            <h2>{kind==='job'?'New job vacancy':kind==='testimonial'?'New public faculty feedback':'Add '+kind}</h2>
             <button className="btn outline sm" onClick={() => setCreating(false)}>
               Cancel
             </button>
           </div>
-          {kind==='job'?<VacancyForm fields={fields.job} siteUrl={siteUrl} after={()=>setCreating(false)}/>:<RecordForm
+          {kind==='testimonial'&&<p className="muted">Use only genuine feedback explicitly approved for public display. A first name or initials may be used with permission. Faculty submissions appear as drafts here. Verify the experience and exact display consent before publishing; never enter confidential interview assessment notes.</p>}{kind==='job'?<VacancyForm fields={fields.job} siteUrl={siteUrl} after={()=>setCreating(false)}/>:<RecordForm
             fields={fields[kind]}
             operation="admin-create"
             adminKind={kind}
@@ -357,7 +366,7 @@ export default function Workbench({
               >
                 <label>
                   Status
-                  <select name="status" defaultValue={selected.status}>
+                  <select aria-label="Status" name="status" defaultValue={selected.status}>
                     {getStatuses(selected.kind).map((v) => (
                       <option key={v}>{v}</option>
                     ))}

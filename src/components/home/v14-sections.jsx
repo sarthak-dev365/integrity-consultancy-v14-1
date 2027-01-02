@@ -19,7 +19,7 @@ export function V14Live({home,jobs,motion,revision,preview,unavailable,activeCou
  return <section className="v14-live-section"><div className={'v14-wrap v141-live-grid'+(!showDesk?' v141-single':'')}>
  <div className="v14-live-inner">
  <LiveJobs jobs={listed} config={{...home.live,emptyText:unavailable?'Vacancies are temporarily unavailable. Please try again later.':home.live.emptyText}} motion={motion}/>
- <div className="v141-live-meta"><span>{unavailable?'Vacancies temporarily unavailable':activeCount===null?null:activeCount+' active '+(activeCount===1?'role':'roles')}</span><span>{home.live.publicBrowseLabel}</span></div>
+ <div className="v141-live-meta"><span>{unavailable?'Vacancies temporarily unavailable':activeCount===null?null:activeCount+' active '+(activeCount===1?'role':'roles')}</span>{home.live.publicBrowseLabel&&<span>{home.live.publicBrowseLabel}</span>}</div>
  {!preview&&<LiveRefresh intervalSeconds={home.live.refreshSeconds} initialRevision={revision}/>}
  </div>{showDesk&&<V14Desk hero={home.hero}/>}
  </div></section>;
@@ -28,11 +28,13 @@ export function V14Audiences({data}){
  return <Section><Title data={data}/><div className="v14-audience-grid">{data.cards.map((x,i)=>{const Icon=i%2?Building2:GraduationCap;return <article key={i} className="v14-audience"><div className="v14-audience-icon"><Icon size={30}/></div>{data.showImages&&<Photo src={x.image} alt={x.title}/>}<h3>{x.title}</h3><p>{x.text}</p>{x.points&&<ul>{x.points.split('\n').filter(Boolean).map((point,j)=><li key={j}><Check size={16}/>{point}</li>)}</ul>}<V14Action item={{label:x.label,href:x.href}} secondary={i%2===1}/></article>;})}</div></Section>;
 }
 export function V14Institutions({data}){
- return <Section kind="v14-directory" tint><Heading data={data}/><div className="v14-institution-grid">{data.items.map((x,i)=><Link key={i} href={x.href} className="v14-institution" aria-label={'Search published roles at '+x.title}>{x.image&&<div className="v14-institution-image"><Image src={x.image} alt="" fill sizes="180px" unoptimized={x.image.startsWith('/api/')}/></div>}<strong>{x.title}</strong><ArrowUpRight size={16}/></Link>)}</div><p className="v14-directory-note">{data.notice}</p></Section>;
+ const items=data.items.filter(x=>x.image);
+ if(!items.length)return null;
+ return <Section kind="v14-directory" tint><Heading data={data}/><div className="v14-institution-grid">{items.map((x,i)=><Link key={i} href={x.href} className="v14-institution v14-institution-logo-only" aria-label={'Search published roles at '+x.title} title={x.title}><div className="v14-institution-image"><Image src={x.image} alt={x.title} fill sizes="180px" unoptimized={x.image.startsWith('/api/')}/></div></Link>)}</div><p className="v14-directory-note">{data.notice}</p></Section>;
 }
 export function V14Services({data}){return <Section><Heading data={data}/><TileList items={data.cards} icons={[GraduationCap,Building2,Handshake,ShieldCheck,Users,BookOpen]}/></Section>;}
 export function V14Story({data,footer}){
- return <Section kind="v14-story" tint><div className={'v14-story-grid'+(!data.showImage||!data.image?' v14-no-photo':'')}>{data.showImage&&<Photo src={data.image} alt={data.imageAlt}/>}<div><Title data={data}/>{footer.showAchievements&&<div className="v14-history"><div><strong>{footer.establishedYear}</strong>Established</div><div><strong>{footer.achievementValue}</strong>{footer.achievementLabel}</div></div>}<V14Action item={data.link} secondary/></div></div></Section>;
+ return <Section kind="v14-story" tint><div className={'v14-story-grid'+(!data.showImage||!data.image?' v14-no-photo':'')}>{data.showImage&&<Photo src={data.image} alt={data.imageAlt}/>}<div><Title data={data}/>{footer.showAchievements&&<div className="v14-history"><div><strong>{footer.establishedYear}</strong>Established</div><div><strong>{footer.achievementValue}</strong>{footer.achievementLabel}{footer.achievementValue==='15K+'&&footer.achievementLabel==='Jobs'&&<small className="v14-cumulative">Cumulative job opportunities</small>}</div></div>}<V14Action item={data.link} secondary/></div></div></Section>;
 }
 export function V14Consultation({data}){
  return <Section kind="v14-consult" tint><div className="v14-consult-grid"><div><Title data={data}/><div className="v14-actions"><V14Action item={data.link}/><V14Action item={data.secondary} secondary/></div></div><div className="v141-consult-aside"><Photo src={data.image} alt={data.imageAlt}/><div><CalendarClock size={24}/><div><h3>Career guidance team</h3><p>Request a preferred date and time. The team confirms your appointment separately.</p></div></div></div></div></Section>;

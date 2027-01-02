@@ -1,7 +1,9 @@
 import Link from 'next/link';
+import Reviews from './reviews';
+import CompactHome from './compact-home';
 import Image from 'next/image';
 import {ArrowUpRight} from 'lucide-react';
-import {V14Live,V14Audiences,V14Institutions,V14Services,V14Story,V14Consultation,V14Desk,V14Outcomes,V14Categories,V14Locations,V14Process,V14Intelligence,V14Career,V14Demo,V14Partners,V14Success,V14Insights,V14Questions,V14Community,V14Cta,V14Trust,V14Vacancies} from './v14-sections';
+import {V14Live,V14Audiences,V14Institutions,V14Services,V14Story,V14Consultation,V14Desk,V14Outcomes,V14Categories,V14Locations,V14Process,V14Intelligence,V14Career,V14Demo,V14Partners,V14Insights,V14Questions,V14Community,V14Cta,V14Trust,V14Vacancies} from './v14-sections';
 import LiveRefresh from './live-refresh';
 import PreviewEditLink from '../studio/preview-edit-link';
 import RecruitmentDesk from './recruitment-desk';
@@ -11,6 +13,7 @@ import {visibleBanners} from '@/lib/enterprise.mjs';
 export function Action({item,variant='navy'}){return item?.label&&<Link className={'btn '+variant} href={item.href}>{item.label}<ArrowUpRight size={18}/></Link>;}
 export function Picture({src,alt='',className='',priority=false}){return src?<Image className={className} src={src} alt={alt} fill sizes="(max-width: 770px) 100vw, 50vw" priority={priority} unoptimized={src.startsWith('/api/')}/>:null;}
 export default function Experience({site,jobs=[],partners=[],articles=[],stories=[],demo=false,unavailable=false,placed=null,activeCount=null,revision=null,preview=false}){
+ if(site.home.presentation==='compact')return <CompactHome {...{site,jobs,stories,unavailable,activeCount,revision,preview}}/>;
  const home=site.home,liveEnabled=home.sections.some(s=>s.key==='live'&&s.enabled),showDesk=home.hero.layout==='recruitment-desk'&&home.sections.some(s=>s.key==='hero'&&s.enabled);
  const blocks={
  hero:()=> <>{home.hero.layout==='recruitment-desk'?<RecruitmentDesk site={site} slides={visibleBanners(site)}/>:<BannerCarousel slides={visibleBanners(site)} settings={site.banners} hero={home.hero} motion={site.theme.motion} jobs={jobs}/>} {showDesk&&!liveEnabled&&<div className="v14-wrap v141-standalone-desk"><V14Desk hero={home.hero}/></div>}</>,
@@ -28,7 +31,7 @@ export default function Experience({site,jobs=[],partners=[],articles=[],stories
  consultation:()=> <V14Consultation data={home.consultation}/>,
  demo:()=> <V14Demo data={home.demo}/>,
  partners:()=> <V14Partners data={home.partners} partners={partners}/>,
- success:()=> <V14Success data={home.success} stories={stories}/>,
+ success:()=> <Reviews data={home.success} stories={stories} motion={site.theme.motion}/>,
  insights:()=> <V14Insights data={home.insights} articles={articles}/>,
  questions:()=> <V14Questions data={home.questions}/>,
  institutions:()=> <V14Institutions data={home.institutions}/>,

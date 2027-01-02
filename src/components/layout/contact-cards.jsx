@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Phone,Mail,MapPin,Clock3,MessageCircle,ExternalLink } from 'lucide-react';
 import {waLink} from '@/lib/security.mjs';
+import OfficeMapPreview from './office-map-preview';
 export function ContactCards({site,settings,context='footer'}){
   const p=settings.preview;
   const f=site.footer;
@@ -16,7 +17,7 @@ export function ContactCards({site,settings,context='footer'}){
   ].filter(r=>r.real||r.example);
   if(!rows.length&&context==='page')return null;
   return <div className={'contact-directory contact-directory-'+context}>
-    {rows.map(({key,Icon,label,real,example,href,caption,external,extra,extraHref})=><div className={'contact-tile contact-'+key} key={key}><div className="contact-tile-icon"><Icon size={21} strokeWidth={1.8}/></div><div className="contact-tile-copy"><span className="contact-tile-label">{label}</span>{real?<>{href&&!caption?<a href={href} {...(external?{target:'_blank',rel:'noopener noreferrer'}:{})}>{real}{external&&<ExternalLink size={13}/>}</a>:<strong>{real}</strong>}{href&&caption&&<a className="contact-directions" href={href} target="_blank" rel="noopener noreferrer">{caption}<ExternalLink size={12}/></a>}{extra&&<a href={extraHref}>{extra}</a>}</>:<><strong>{example}</strong><span className="sample-label">Sample · not connected</span></>}</div></div>)}
+    {rows.map(({key,Icon,label,real,example,href,caption,external,extra,extraHref})=><div className={'contact-tile contact-'+key} key={key}><div className="contact-tile-icon"><Icon size={21} strokeWidth={1.8}/></div><div className="contact-tile-copy"><span className="contact-tile-label">{label}</span>{real?<>{href&&!caption?<a href={href} {...(external?{target:'_blank',rel:'noopener noreferrer'}:{})}>{real}{external&&<ExternalLink size={13}/>}</a>:<strong>{real}</strong>}{key==='address'&&href&&<OfficeMapPreview address={real} mapUrl={href} embedUrl={settings.office_map_embed_url} directionsLabel={caption}/>}{extra&&<a href={extraHref}>{extra}</a>}</>:<><strong>{example}</strong><span className="sample-label">Sample · not connected</span></>}</div></div>)}
     {!rows.length&&<Link href="/contact" className="btn outline">Send an enquiry</Link>}
   </div>
 }

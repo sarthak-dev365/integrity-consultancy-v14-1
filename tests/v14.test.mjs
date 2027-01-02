@@ -44,7 +44,7 @@ test('untouched previous V14 settings restore all sections and original content'
  assert.deepEqual(cfg.home.sections,defaultSite.home.sections);
  for(const key of ['hero','audiences','story','consultation','institutions','services','live'])assert.deepEqual(cfg.home[key],defaultSite.home[key]);
  assert.equal(cfg.header.showIndiaClock,true);
- assert.equal(cfg.footer.contactStrip,true);
+ assert.equal(cfg.footer.contactStrip,false);
  s.home.sections[1].enabled=false;s.home.hero.description='Custom published content';
  const custom=parseSiteConfig(JSON.stringify(s));
  assert.deepEqual(custom.home.sections,s.home.sections);assert.equal(custom.home.hero.description,'Custom published content');

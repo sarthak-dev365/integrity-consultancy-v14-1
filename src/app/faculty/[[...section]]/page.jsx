@@ -10,6 +10,7 @@ import { getCatalog, fieldsWithCatalog } from '@/lib/catalog-runtime.mjs';
 import { matchFaculty } from '@/lib/elite.mjs';
 import { JobCard } from '@/components/site';
 import DemoVideos from '@/components/demo-videos';
+import FacultyFeedback from '@/components/faculty-feedback';
 import ProfileWizard from '@/components/profile-wizard';
 import {fastResumeEnabled} from '@/lib/fast-resume.mjs';
 import { AccountForm, RecordForm, ResumeForm } from '@/components/forms';
@@ -25,24 +26,27 @@ import { ArrowRight, FileText, Download, Eye, CheckCircle2 } from 'lucide-react'
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Faculty workspace', robots: { index: false, follow: false } };
 export default async function Faculty({ params }) {
+  const { section } = await params;
   const u = await currentUser(await headers());
-  if (!u) redirect('/login');
+  if (!u) redirect(section?.[0]==='feedback'?'/login?next=feedback':'/login');
   if (u.role === 'admin') redirect('/admin');
   if (u.role === 'employer') redirect('/employer');
   if (u.role !== 'faculty') redirect('/login');
-  const { section } = await params;
   const active = section?.[0] || 'dashboard';
   if (!facultyNav.some((x) => x[0] === active) || section?.length > 1) notFound();
-  const fields = fieldsWithCatalog(await getCatalog());
-  const profile = await profileFor(u.id),
-    resume = (await listRecords({ kind: 'resume', owner: u.id, limit: 1 })).rows[0];
-  const items = await Promise.all(
-    ['application', 'saved', 'interview', 'offer', 'placement'].map((kind) =>
-      listRecords({ kind, owner: u.id, limit: 100 }),
-    ),
-  );
+  const dashboard=active==='dashboard',profileNeeded=['dashboard','profile','availability','recommended','resume','demo-videos'].includes(active);
+  const [catalog,profile,resumeResult,items,live]=await Promise.all([
+    ['dashboard','profile','availability'].includes(active)?getCatalog():Promise.resolve(null),
+    profileNeeded?profileFor(u.id):Promise.resolve(null),
+    ['dashboard','resume'].includes(active)?listRecords({kind:'resume',owner:u.id,limit:1,withTotal:false}):Promise.resolve({rows:[]}),
+    Promise.all(['application','saved','interview','offer','placement'].map((kind,i)=>{
+      const needed=(dashboard&&i<3)||(active==='applications'&&i===0)||(active==='saved'&&i===1)||(active==='interviews'&&i>=2);
+      return needed?listRecords({kind,owner:u.id,limit:dashboard?(i===0?5:1):100,withTotal:dashboard}):Promise.resolve({rows:[],total:0});
+    })),
+    dashboard||active==='live-jobs'?Promise.all([liveJobRevision(),publicJobs({limit:active==='live-jobs'?24:6})]):Promise.resolve(null),
+  ]);
+  const fields=catalog?fieldsWithCatalog(catalog):null,resume=resumeResult.rows[0];
   let body;
-  const live=(active==='dashboard'||active==='live-jobs')?await Promise.all([liveJobRevision(),publicJobs({limit:active==='live-jobs'?24:6})]):null;
   if(active==='live-jobs')body=<><DashHeader title="Live teaching vacancies" description="New and updated published opportunities refresh automatically."/><FacultyLive jobs={live[1].rows} total={live[1].total} revision={live[0].revision} expanded/></>;
   if (active === 'dashboard') {
     const completion = profile
@@ -194,6 +198,7 @@ export default async function Faculty({ params }) {
         <FacultyRecords rows={items[4].rows} type="placement" />
       </>
     );
+  if(active==='feedback')body=<><DashHeader title="Share your experience" description="Share genuine feedback about your interview, selection or recruitment experience."/><FacultyFeedback rows={(await listRecords({kind:'testimonial',owner:u.id,limit:20})).rows}/></>;
   if (active === 'account')
     body = (
       <>

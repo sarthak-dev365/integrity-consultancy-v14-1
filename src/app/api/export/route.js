@@ -6,7 +6,7 @@ export async function GET(req) {
   const user = await currentUser(req.headers);
   if (user?.role !== 'admin') return new Response('Forbidden', { status: 403 });
   const params=new URL(req.url).searchParams;const kind=params.get('kind');
-  const filters=Object.fromEntries(['q','status','category','subject','location','minExperience','qualification','availability','salary'].map(k=>[k,params.get(k)||undefined]));
+  const filters=Object.fromEntries(['q','status','category','subject','location','minExperience','qualification','availability','salary','teachingMode','employmentType'].map(k=>[k,params.get(k)||undefined]));
   if (!modules.some((m) => m.kind === kind) || kind === 'resume')
     return new Response('Invalid report', { status: 400 });
   const lines = [['ID', 'Title', 'Status', 'Created', 'Details'].map(safeCSV).join(',')];

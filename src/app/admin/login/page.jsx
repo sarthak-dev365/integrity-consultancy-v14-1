@@ -1,4 +1,5 @@
-import Image from 'next/image';
+import {Logo} from '@/components/layout/logo';
+import {getPublishedSite} from '@/lib/site-store.mjs';
 import { ShieldCheck, LockKeyhole } from 'lucide-react';
 import InstallButton from '@/components/layout/install-button';
 import { AuthForm } from '@/components/forms';
@@ -8,20 +9,14 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function AdminLogin() {
+export default async function AdminLogin() {
+  const {brand}=await getPublishedSite();
   return (
     <main className="auth-page admin-login-page">
       <div className="auth-shell">
         <div className="auth-aside admin-login-aside">
           <div className="admin-logo">
-            <Image
-              src="/branding/ic-shield-modern.webp"
-              alt="Integrity Consultancy"
-              width={64}
-              height={64}
-              priority
-            />
-            <div><strong>Integrity</strong><small>Consultancy</small></div>
+            <Logo brand={brand} href="/admin/login"/>
           </div>
           <ShieldCheck size={28} aria-hidden="true" />
           <h2>

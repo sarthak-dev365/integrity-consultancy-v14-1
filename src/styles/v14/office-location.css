@@ -1,0 +1,19 @@
+/* Office location and footer legal notice. Map content loads only on request. */
+.footer-office-location{margin:16px 0 12px;padding:12px 0;border-block:1px solid currentColor;border-color:color-mix(in srgb,currentColor 25%,transparent);min-width:0}
+.footer-office-heading{display:flex;align-items:center;gap:7px;font-size:13px;margin-bottom:5px}
+.footer-office-heading svg,.office-map-actions svg{flex:none}
+.footer-office-location address{font-style:normal;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.office-map{min-width:0;max-width:100%;margin-top:8px}
+.office-map-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.office-map-actions .office-map-link,.office-map-toggle{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:13px;min-height:36px;line-height:1.4;max-width:100%;overflow-wrap:anywhere}
+.footer-grid .office-map-actions .office-map-link{margin:0;text-decoration:underline;text-underline-offset:3px}
+.office-map-toggle{border:1px solid currentColor;background:transparent;color:inherit;padding:6px 10px;border-radius:6px;cursor:pointer}
+.office-map-toggle:focus-visible,.office-map-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.office-map-frame{margin-top:10px;width:100%;max-width:100%;overflow:hidden;border-radius:8px}
+.office-map-frame[hidden]{display:none}
+.office-map-frame iframe{display:block;width:100%;height:220px;border:0;background:#edf0f3}
+.contact-address .contact-tile-copy{flex:1;min-width:0}
+.footer-copyright{max-width:100%;overflow-wrap:anywhere;white-space:pre-line}
+.studio-copyright-preview{display:grid;gap:8px;margin:12px 0;padding:14px;border:1px solid var(--border,#dce5ee);border-radius:8px;overflow-wrap:anywhere}
+.studio-copyright-preview span{white-space:pre-line}
+@media(max-width:600px){.office-map-actions .office-map-link,.office-map-toggle{min-height:44px}.office-map-frame iframe{height:200px}}

@@ -1,0 +1,123 @@
+/* Compact public release — no changes to admin workspace layout. */
+.v14-corporate .v14-nav{min-height:72px;gap:16px}
+.v14-corporate .v14-nav .ic-brand img{width:48px;height:48px}
+.v14-corporate .v14-nav .ic-brand-word strong{font-size:21px}
+.v14-corporate .v14-nav .ic-brand-word small{font-size:10px}
+.v14-corporate .v14-desktop-nav{gap:clamp(10px,1.3vw,19px)}
+.v14-corporate .v14-desktop-nav>a{padding-block:11px}
+.v14-corporate .v14-nav-actions{gap:10px}
+.v14-corporate .v14-menu>div{max-height:min(65vh,520px);overflow-y:auto}
+.compact-home .v14-section{padding:clamp(38px,5vw,72px) 0}
+.compact-hero{padding:clamp(28px,4vw,57px) 0 14px}
+.compact-hero .v14-hero-grid{gap:clamp(24px,4vw,64px)}
+.v14-corporate .compact-hero h1{font-size:clamp(39px,4.6vw,65px);line-height:1.08;letter-spacing:-.035em}
+.v14-corporate .compact-hero .v14-lead{font-size:18px;margin:17px 0 24px;line-height:1.65;max-width:42ch}
+.compact-hero .v14-hero-visual{border-radius:16px;box-shadow:0 10px 32px #17243b15}
+.compact-hero .v14-search{margin-top:22px}
+.compact-hero .v141-advanced{font-size:14px}
+.compact-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
+.v14-corporate .compact-section-head h2{font-family:Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:-.025em;font-size:clamp(28px,3.6vw,43px);line-height:1.2;color:var(--v14-heading);margin:0}
+.compact-section-head p{color:var(--v14-muted);font-size:15px;line-height:1.5;margin:8px 0 0}
+.compact-section-head .compact-live-label{display:flex;align-items:center;gap:7px;color:var(--v14-accent);font-size:13px;font-weight:700;margin:0 0 8px}
+.compact-job-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.compact-job-grid .job-card{min-width:0;box-shadow:none}
+.compact-job-empty,.compact-feedback-empty{display:flex;align-items:center;gap:18px;background:var(--v14-surface);border:1px solid var(--v14-border);border-radius:12px;padding:22px}
+.compact-job-empty>div{flex:1;min-width:0}
+.compact-job-empty h3{font-size:19px;color:var(--v14-heading);margin:0 0 5px}
+.compact-job-empty p,.compact-feedback-empty p{color:var(--v14-muted);font-size:15px;margin:0;line-height:1.55}
+.compact-icon{display:grid;place-items:center;flex:none;color:var(--v14-accent);width:48px;height:48px;background:var(--ic12-tint);border-radius:12px}
+.compact-audiences{border-top:1px solid var(--v14-border)}
+.compact-audience-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.compact-audience{display:flex;align-items:flex-start;gap:16px;min-width:0;padding:24px;background:var(--v14-surface);border:1px solid var(--v14-border);border-radius:12px}
+.compact-audience h3{font-family:inherit;color:var(--v14-heading);font-size:22px;line-height:1.3;margin:0}
+.compact-audience p{font-size:15px;color:var(--v14-muted);margin:7px 0 10px;line-height:1.55}
+.compact-home .v14-directory{border-top:1px solid var(--v14-border)}
+.compact-home .v14-institution{min-height:112px;padding:16px 12px;gap:9px}
+.compact-home .v14-institution-image{max-width:160px;height:64px}
+.compact-home .v14-directory-note{font-size:12px;line-height:1.5}
+.compact-demo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(25px,5vw,64px);align-items:center}
+.compact-demo-grid .v14-section-photo{aspect-ratio:1.7}
+.compact-demo-grid .compact-icon{margin-bottom:14px}
+.compact-demo-grid .v14-text-link{margin-left:14px}
+.compact-feedback{background:var(--ic12-tint);border-top:1px solid var(--v14-border)}
+.compact-feedback-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.compact-feedback-card{margin:0;padding:26px;background:var(--v14-surface);border:1px solid var(--v14-border);border-radius:12px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.compact-feedback-card svg,.compact-feedback-empty svg{color:var(--v14-accent);flex:none}
+.compact-feedback-card blockquote{padding:0;margin:0;color:var(--v14-text);font-size:16px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.compact-feedback-card figcaption,.feedback-attribution{display:grid;gap:3px;margin-top:auto;color:var(--v14-muted);font-size:14px}
+.compact-feedback-card figcaption strong,.feedback-attribution strong{color:var(--v14-heading);font-size:15px}
+.compact-feedback-empty p{flex:1}
+.ic-about{display:grid;gap:28px;max-width:1130px;margin:auto}
+.ic-about-lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.ic-about .editorial-article{padding:0;border:0;background:transparent;box-shadow:none}
+.ic-about-photo{position:relative;margin:0;aspect-ratio:1.4;border-radius:16px;overflow:hidden;background:var(--v14-surface)}
+.ic-about-photo img{object-fit:cover}
+.ic-about-values{background:var(--v14-surface);border:1px solid var(--v14-border);border-radius:14px;padding:clamp(20px,4vw,36px)}
+.ic-about-values>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}
+.ic-about-values .value-row{margin:0}
+.password-field{display:grid;gap:7px;min-width:0}
+.password-field label{font-weight:650}
+.password-input-wrap{position:relative;min-width:0}
+.password-input-wrap input{width:100%;padding-right:54px!important}
+.password-toggle{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;min-height:0;border:0;background:transparent;color:inherit;border-radius:7px;cursor:pointer}
+.password-toggle:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+@media(max-width:1190px){.v14-corporate .v14-nav-actions>.v14-hire{display:none}.v14-corporate .v14-desktop-nav{gap:12px}}
+@media(max-width:760px){
+ .v14-corporate{--v14-space:18px}
+ .v14-corporate .v14-nav{min-height:60px;gap:8px}
+ .v14-corporate .v14-nav .ic-brand img{width:38px;height:38px}
+ .v14-corporate .v14-nav .ic-brand-word strong{font-size:18px}
+ .v14-corporate .v14-nav .ic-brand-word small{font-size:8px;letter-spacing:.12em}
+ .v14-corporate .v14-nav-actions{gap:6px}
+ .v14-corporate .v14-menu-trigger{width:44px;height:44px}
+ .compact-hero{padding:25px 0 12px}
+ .compact-hero .v14-hero-grid{gap:18px}
+ .v14-corporate .compact-hero h1{font-size:clamp(32px,8.4vw,43px);line-height:1.12}
+ .v14-corporate .compact-hero .v14-eyebrow{font-size:11px;letter-spacing:.04em;margin-bottom:9px}
+ .v14-corporate .compact-hero .v14-lead{font-size:16px;margin:13px 0 17px;line-height:1.55}
+ .compact-hero .v14-actions{flex-direction:row;align-items:stretch;gap:8px}
+ .compact-hero .v14-actions a{flex:1;min-width:0;font-size:13px;padding:10px}
+ .compact-hero .v14-actions svg{width:15px;flex:none}
+ .compact-hero .v14-hero-visual{aspect-ratio:1.85;border-radius:12px}
+ .compact-hero .v14-private{margin:12px 0 7px;font-size:13px}
+ .compact-hero .v14-carousel{gap:9px}
+ .compact-hero .v14-carousel button{width:44px;height:44px}
+ .compact-hero .v14-search{padding:12px;margin-top:16px}
+ .compact-home .v14-section{padding:32px 0}
+ .compact-section-head{align-items:flex-start;flex-direction:column;gap:8px;margin-bottom:17px}
+ .v14-corporate .compact-section-head h2{font-size:29px}
+ .compact-section-head .v14-text-link{padding:6px 0}
+ .compact-job-grid,.compact-audience-grid,.compact-feedback-grid,.compact-demo-grid,.ic-about-lead{grid-template-columns:minmax(0,1fr);gap:12px}
+ .compact-audience{padding:18px;gap:13px}
+ .compact-audience h3{font-size:20px}
+ .compact-job-empty,.compact-feedback-empty{flex-wrap:wrap;gap:13px;padding:16px}
+ .compact-job-empty>div,.compact-feedback-empty p{flex:1 1 65%}
+ .compact-feedback-card{padding:20px}
+ .compact-demo-grid .v14-text-link{margin:10px 0 0}
+ .compact-home .v14-institution{min-height:94px;padding:12px 6px 8px}
+ .compact-home .v14-institution-image{height:46px}
+ .ic-about-values>div{grid-template-columns:1fr}
+ .ic-about-photo{aspect-ratio:1.7}
+ .v14-corporate .auth-page{padding:24px 16px}
+ .v14-corporate .auth-aside{display:none}
+ .v14-corporate .auth-shell{grid-template-columns:1fr}
+ .v14-corporate .auth-card{padding:24px 20px}
+}
+@media(max-width:360px){.v14-corporate{--v14-space:14px}.v14-corporate .v14-nav .ic-brand-word strong{font-size:16px}.v14-corporate .v14-nav .ic-brand img{width:34px;height:34px}.compact-hero .v14-actions a{padding:9px 7px;font-size:12px}}
+.v14-corporate .v14-institution-logo-only{justify-content:center;align-items:center;min-height:108px}
+.v14-corporate .v14-institution-logo-only .v14-institution-image{width:100%;max-width:190px;height:66px}
+.compact-feedback-actions{display:flex;flex-wrap:wrap;gap:14px}
+.faculty-feedback-workspace{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}
+.faculty-feedback-entry{padding:14px;border:1px solid var(--border,#d8dee7);border-radius:9px;overflow-wrap:anywhere}
+.faculty-feedback-entry p{white-space:pre-wrap}
+@media(max-width:760px){.faculty-feedback-workspace{grid-template-columns:1fr}.v14-corporate .v14-institution-logo-only{min-height:86px}.v14-corporate .v14-institution-logo-only .v14-institution-image{height:52px}}
+.v14-cumulative{display:block;font-size:11px;line-height:1.4;font-weight:400;color:var(--v14-muted);margin-top:3px}
+.compact-job-card{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:20px;border:1px solid var(--v14-border);background:var(--v14-surface);border-radius:12px;min-width:0;overflow-wrap:anywhere}
+.compact-card-category{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:12px;font-weight:650;color:var(--v14-accent)}
+.v14-corporate .compact-job-card h3{font-family:inherit;font-size:21px;line-height:1.3;color:var(--v14-heading);margin:2px 0}
+.compact-job-card p{margin:0;font-size:14px;color:var(--v14-muted);line-height:1.5}
+.compact-card-place{display:flex;gap:6px;align-items:flex-start}
+.compact-card-place svg{flex:none;margin-top:2px}
+.compact-card-salary{color:var(--v14-heading);font-size:15px}
+.compact-job-card .v14-text-link{margin-top:auto;padding-top:9px}
+@media(max-width:760px){.v14-corporate .v14-header.compact-public-header .topline{display:none}.compact-job-card{padding:16px;gap:5px}.v14-corporate .compact-job-card h3{font-size:19px}}

@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { Download, HardDrive, Search, FileText, BriefcaseBusiness, Users, Palette } from 'lucide-react';
 import { getCatalog, fieldsWithCatalog } from '@/lib/catalog-runtime.mjs';
 import { currentUser } from '@/lib/auth.mjs';
-import { modules } from '@/lib/catalog.mjs';
-import { listRecords, countKinds, getRecord } from '@/lib/records.mjs';
+import { modules, categoryOptions, subjects, locations, fields } from '@/lib/catalog.mjs';
+import { listRecords, countKinds, adminProfileDetails, adminProfileTitles } from '@/lib/records.mjs';
 import { query } from '@/lib/db.mjs';
 import { DashboardShell, DashHeader, Stats, Status } from '@/components/dashboard';
 import Workbench from '@/components/admin-workbench';
@@ -22,21 +22,20 @@ export default async function Admin({ params, searchParams }) {
   const m = modules.find((x) => x.slug === active);
   if (!m || section?.length > 1) notFound();
   const sp = await searchParams;
-  const catalog = await getCatalog();
-  const fieldDefs = fieldsWithCatalog(catalog);
   const page = Math.max(1, Math.floor(Number(sp.page) || 1));
   const base = '/admin/' + active;
   let body;
   if (active === 'overview' || active === 'recruitment-analytics') {
-    const counts = await countKinds();
+    const [counts,revision,recentJobs,recentHiring]=await Promise.all([countKinds(),liveJobRevision(),listRecords({kind:"job",limit:5}),listRecords({kind:"hiring",status:"new",limit:5})]);
     const count = (k) =>
       counts.filter((r) => r.kind === k).reduce((n, r) => n + Number(r.count), 0);
-    const jobs=(await liveJobRevision()).total;
-    const [recentJobs,recentHiring]=await Promise.all([listRecords({kind:'job',limit:5}),listRecords({kind:'hiring',status:'new',limit:5})]);
+    const jobs=revision.total;
+    const countStatus=(kind,status)=>Number(counts.find(r=>r.kind===kind&&r.status===status)?.count||0);
+    const attention=[['New applications','/admin/applications?status=submitted',countStatus('application','submitted')],['Hiring enquiries','/admin/hiring-enquiries?status=new',countStatus('hiring','new')],['Scheduled interviews','/admin/interviews?status=scheduled',countStatus('interview','scheduled')],['Faculty feedback','/admin/testimonials?status=draft',countStatus('testimonial','draft')],['Draft vacancies','/admin/jobs?status=draft',countStatus('job','draft')]];
     body = (
       <>
         <DashHeader title={m.label} description="Live recruitment records and workflow status." />
-        <section className="ic13-admin-command"><div><h2>Recruitment operations</h2><p>Review enquiries, publish vacancies and manage your hiring pipeline.</p></div><div className="button-row"><Link className="btn orange" href="/admin/jobs">Manage live hiring</Link><Link className="btn outline" href="/admin/guide">Control centre guide</Link><Link className="btn outline" href="/admin/studio">Visual website editor</Link></div></section>
+        <section className="ic13-admin-command master-command"><div><h2>Recruitment operations</h2><p>Review enquiries, publish vacancies and manage your hiring pipeline.</p></div><div className="button-row"><Link className="btn orange" href="/admin/jobs">Manage vacancies</Link><Link className="btn outline" href="/admin/guide">Control centre guide</Link><Link className="btn outline" href="/admin/studio">Website Studio</Link></div></section>
         <Stats
           items={[
             { label: 'Faculty profiles', value: count('profile'), icon: 'Users' },
@@ -46,6 +45,7 @@ export default async function Admin({ params, searchParams }) {
             { label: 'Consultation requests', value: count('consultation'), icon: 'CalendarDays' },
           ]}
         />
+        <section className="panel master-attention"><div className="ic13-workspace-heading"><h2>Work requiring attention</h2></div><div className="master-attention-list">{attention.map(([label,url,value])=><Link prefetch={false} href={url} key={url}><span>{label}</span><strong>{value}</strong></Link>)}</div></section>
         <div className="cards two ic13-admin-workqueue">
           <section className="panel"><div className="ic13-workspace-heading"><h2>New hiring enquiries</h2><Link href="/admin/hiring-enquiries?status=new" className="text-link">View queue ({recentHiring.total}) →</Link></div>{recentHiring.rows.length?recentHiring.rows.map(r=><Link key={r.id} className="ic13-queue-row" href={'/admin/hiring-enquiries?q='+r.id}><strong>{r.title}</strong><span>{r.data.subject||r.data.category} · {r.data.location||'Location to verify'}</span></Link>):<p>No new enquiries.</p>}</section>
           <section className="panel"><div className="ic13-workspace-heading"><h2>Recent vacancies</h2><Link className="text-link" href="/admin/jobs">Open manager →</Link></div>{recentJobs.rows.length?recentJobs.rows.map(r=><Link key={r.id} className="ic13-queue-row" href={'/admin/jobs?q='+r.id}><strong>{r.title}</strong><Status value={r.status}/></Link>):<p>No vacancy records yet. Add a draft to get started.</p>}</section>
@@ -199,7 +199,7 @@ export default async function Admin({ params, searchParams }) {
   } else {
     const deleted = active === 'recycle-bin';
     const status = active === 'shortlisting' ? sp.status || 'shortlisted' : sp.status;
-    const { rows, total } = await listRecords({
+    const [{rows,total}, catalog, matchResult] = await Promise.all([listRecords({
       kind: m.kind || undefined,
       q: sp.q,
       status: status || undefined,
@@ -207,29 +207,19 @@ export default async function Admin({ params, searchParams }) {
       subject: sp.subject,
       location: sp.location,
       minExperience: sp.minExperience,
-      qualification:sp.qualification,availability:sp.availability,salary:sp.salary,
+      qualification:sp.qualification,availability:sp.availability,salary:sp.salary,teachingMode:sp.teachingMode,employmentType:sp.employmentType,
       deleted,
       limit: 20,
       page,
-    });
-    const matchJobs =
-      active === 'faculty-search'
-        ? (await listRecords({ kind: 'job', status: 'published', limit: 100 })).rows
-        : [];
-    const notesById = {},
-      resumeById = {};
-    if (m.kind === 'profile') {
-      for (const r of rows) {
-        notesById[r.id] = (await listRecords({ kind: 'note', related: r.id, limit: 20 })).rows;
-        const doc = (await listRecords({ kind: 'resume', related: r.id, limit: 1 })).rows[0];
-        if (doc) resumeById[r.id] = { id: doc.id, filename: doc.data.filename, ext: doc.data.ext, scanStatus:doc.data.scanStatus };
-      }
-    }
-    if (m.kind === 'resume') {
-      for (const r of rows) {
-        const profile = await getRecord(r.related_id);
-        r.displayFaculty = profile?.title || r.related_id;
-      }
+    }),
+      (fields[m.kind]||[]).some(f=>["category","subject","subjects"].includes(f.name))||m.kind==="hiring"?getCatalog():Promise.resolve({categories:categoryOptions,subjects,locations}),
+      active==="faculty-search"?listRecords({kind:"job",status:"published",limit:12,withTotal:false}):Promise.resolve({rows:[]})
+    ]);
+    const fieldDefs=fieldsWithCatalog(catalog),matchJobs=matchResult.rows;
+    const {notesById,resumeById}=m.kind==='profile'?await adminProfileDetails(rows.map(r=>r.id)):{notesById:{},resumeById:{}};
+    if(m.kind==='resume'){
+      const titles=await adminProfileTitles(rows.map(r=>r.related_id));
+      for(const r of rows)r.displayFaculty=Object.hasOwn(titles,r.related_id)?titles[r.related_id]:r.related_id;
     }
     body = (
       <>
@@ -289,7 +279,7 @@ export default async function Admin({ params, searchParams }) {
           subject={sp.subject}
           location={sp.location}
           minExperience={sp.minExperience}
-          qualification={sp.qualification} availability={sp.availability} salary={sp.salary}
+          qualification={sp.qualification} availability={sp.availability} salary={sp.salary} teachingMode={sp.teachingMode} employmentType={sp.employmentType}
           catalog={catalog}
           fieldDefs={fieldDefs}
           siteUrl={process.env.IC_MODE==='production'?'https://www.integrityconsultancy.in':process.env.APP_URL||'http://localhost:3000'}

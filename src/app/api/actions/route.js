@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import {assertFeedbackPublication} from '@/lib/public-feedback.mjs';
 import { currentUser } from '@/lib/auth.mjs';
 import { query } from '@/lib/db.mjs';
 import { getCatalog, fieldsWithCatalog } from '@/lib/catalog-runtime.mjs';
@@ -98,6 +99,25 @@ export async function POST(req) {
       return ok();
     }
     const raw = z.record(z.string(), z.unknown()).parse(await req.json());
+    if(action==='faculty-feedback'){
+      requireFaculty(user);
+      if(process.env.REQUIRE_EMAIL_VERIFICATION==='true'&&!user.emailVerified)throw deny('Verify your email before sharing feedback.');
+      if(raw.publicationConsent!==true)throw Error('Public display consent is required.');
+      const data=validateData('testimonial',{title:'Faculty feedback',person:raw.person,facultyRole:raw.facultyRole,feedbackStage:raw.feedbackStage,rating:raw.rating,body:raw.body,publicationConsent:true});
+      if(!data.feedbackStage||!data.rating||data.body.length<15||data.body.length>1500||data.person.length>100||data.facultyRole.length>100)throw Error('Choose the experience and enter feedback of 15–1500 characters with a short display name and role.');
+      assertFeedbackPublication(data,'published');
+      const existing=await listRecords({kind:'testimonial',owner:user.id,limit:5});
+      if(existing.total>=5)throw Error('You have reached the feedback submission limit. Contact our team if you need to submit another.');
+      const r=await createRecord('testimonial',{owner:user.id,data,status:'draft'},user.id);
+      return ok({id:r.id});
+    }
+    if(action==='faculty-feedback-withdraw'){
+      requireFaculty(user);
+      const r=await getRecord(clean(raw.id));
+      if(r?.kind!=='testimonial'||r.owner_id!==user.id)throw deny();
+      await updateRecord(r.id,{status:'archived',data:{...r.data,publicationConsent:false}},user.id);
+      return ok();
+    }
     if (action === 'profile') {
       requireFaculty(user);
       const data = validateData('profile', raw, fieldsWithCatalog(await getCatalog()));
@@ -239,6 +259,7 @@ export async function POST(req) {
       }
       const status = raw.status || getStatuses(kind)[0];
       if (!getStatuses(kind).includes(status)) throw new Error('Invalid status');
+      if(kind==='testimonial')assertFeedbackPublication(data,status);
       const r = await createRecord(
         kind,
         {
@@ -268,6 +289,7 @@ export async function POST(req) {
         if (data.facultyId !== r.data.facultyId || data.jobId !== r.data.jobId)
           throw new Error('Create a new record to change faculty or vacancy links.');
       }
+      if(r.kind==='testimonial')assertFeedbackPublication(data,raw.status||r.status);
       if(r.kind==='consultation'&&raw.status==='scheduled'&&!data.scheduled)throw Error('Enter the confirmed appointment date and time before scheduling.');
       await updateRecord(r.id, { data, status: raw.status, title: data.title || data.name || r.title }, user.id);
       return ok();
